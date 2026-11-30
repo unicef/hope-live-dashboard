@@ -729,15 +729,18 @@ document.addEventListener('DOMContentLoaded', function () {
             if (el) el.style.width = `${Math.max(0, Math.min(100, pct))}%`;
         };
 
+        const deliveredPct = totalValue > 0 ? (deliveredValue / totalValue) * 100 : 0;
+        const outstandingPct = totalValue > 0 ? Math.max(0, 100 - deliveredPct) : 0;
+
         setText('pipeline-total', formatExactMetric(totalValue, field));
         setText('pipeline-delivered', formatExactMetric(deliveredValue, field));
+        setText('pipeline-delivered-pct', `${deliveredPct.toFixed(1)}%`);
         setText('pipeline-outstanding', formatExactMetric(outstandingValue, field));
+        setText('pipeline-outstanding-pct', `${outstandingPct.toFixed(1)}%`);
         setText('pipeline-reconciled', formatExactMetric(reconciledValue, field));
         setText('pipeline-reconciled-detail', formatExactMetric(reconciledValue, field));
         setText('pipeline-rate', `${(rate * 100).toFixed(1)}%`);
 
-        const deliveredPct = totalValue > 0 ? (deliveredValue / totalValue) * 100 : 0;
-        const outstandingPct = totalValue > 0 ? Math.max(0, 100 - deliveredPct) : 0;
         setWidth('pipeline-delivered-bar', deliveredPct);
         setWidth('pipeline-outstanding-bar', outstandingPct);
         setWidth('pipeline-reconciled-bar', rate * 100);
