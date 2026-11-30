@@ -6,11 +6,19 @@ document.addEventListener('DOMContentLoaded', function () {
     let countryView = 'absolute'; // Country chart: 'absolute' or 'share' (100% stacked)
     let activeCohort = 'ALL';
 
-    // Shared semantic colours: green = reconciled, amber = still open,
-    // blue = delivered (matches the financial dashboard's Delivered stage).
+    // Shared semantic colours: green = reconciled, amber = pending reconciliation,
+    // red = unsuccessful delivery, blue = delivered (matches financial Delivered).
     const RECONCILED_COLOR = '#004C45';
     const OPEN_COLOR = '#FFB500';
+    const UNSUCCESSFUL_COLOR = '#E2231A';
     const DELIVERY_COLOR = '#00AEEF';
+
+    const isReconciledKey = key => key.includes('RECONCILED') || key.includes('PAID');
+    const isPartialRemainderKey = key => key === 'PARTIAL REMAINDER' || key === 'PARTIAL_REMAINDER';
+    const isUnsuccessfulOnlyKey = key => key === 'UNSUCCESSFUL';
+    const isNotDeliveredKey = key => key === 'NOT DELIVERED' || key === 'NOT_DELIVERED' || key === 'NOT DISTRIBUTED' || key === 'NOT_DISTRIBUTED';
+    const isUnsuccessfulDeliveryKey = key => isPartialRemainderKey(key) || isUnsuccessfulOnlyKey(key) || isNotDeliveredKey(key);
+    const isPendingReconKey = key => !isReconciledKey(key) && !isUnsuccessfulDeliveryKey(key) && (key.includes('OPEN') || key.includes('PENDING'));
 
     const formatCompact = (val) => {
         if (currentMetric === 'usd') {
@@ -72,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                if (key.includes('RECONCILED') || key.includes('PAID')) {
+                if (isReconciledKey(key)) {
                     p.payments += v.payment_count;
                     p.usd += +v.total_usd;
                 }
@@ -82,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                if (key.includes('RECONCILED') || key.includes('PAID')) {
+                if (isReconciledKey(key)) {
                     p.payments -= v.payment_count;
                     p.usd -= +v.total_usd;
                 }
@@ -96,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                if (key.includes('OPEN') || key.includes('PENDING')) {
+                if (isPendingReconKey(key)) {
                     p.payments += v.payment_count;
                     p.usd += +v.total_usd;
                 }
@@ -106,7 +114,31 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                if (key.includes('OPEN') || key.includes('PENDING')) {
+                if (isPendingReconKey(key)) {
+                    p.payments -= v.payment_count;
+                    p.usd -= +v.total_usd;
+                }
+            }
+            return p;
+        },
+        () => ({ payments: 0, usd: 0 })
+    );
+
+    const unsuccessfulMonthGroup = moveMonths.reduce(
+        (p, v) => {
+            if (primaryDimFilter(v) && v.dimension_value) {
+                const key = String(v.dimension_value).toUpperCase();
+                if (isUnsuccessfulDeliveryKey(key)) {
+                    p.payments += v.payment_count;
+                    p.usd += +v.total_usd;
+                }
+            }
+            return p;
+        },
+        (p, v) => {
+            if (primaryDimFilter(v) && v.dimension_value) {
+                const key = String(v.dimension_value).toUpperCase();
+                if (isUnsuccessfulDeliveryKey(key)) {
                     p.payments -= v.payment_count;
                     p.usd -= +v.total_usd;
                 }
@@ -120,12 +152,13 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                const isReconciled = (key.includes('RECONCILED') || key.includes('PAID'));
-                const isOpened = (key.includes('OPEN') || key.includes('PENDING'));
-                if (isReconciled) {
+                if (isReconciledKey(key)) {
                     p.reconciled_payments += v.payment_count;
                     p.reconciled_usd += +v.total_usd;
-                } else if (isOpened) {
+                } else if (isUnsuccessfulDeliveryKey(key)) {
+                    p.unsuccessful_payments += v.payment_count;
+                    p.unsuccessful_usd += +v.total_usd;
+                } else if (isPendingReconKey(key)) {
                     p.opened_payments += v.payment_count;
                     p.opened_usd += +v.total_usd;
                 }
@@ -135,19 +168,27 @@ document.addEventListener('DOMContentLoaded', function () {
         (p, v) => {
             if (primaryDimFilter(v) && v.dimension_value) {
                 const key = String(v.dimension_value).toUpperCase();
-                const isReconciled = (key.includes('RECONCILED') || key.includes('PAID'));
-                const isOpened = (key.includes('OPEN') || key.includes('PENDING'));
-                if (isReconciled) {
+                if (isReconciledKey(key)) {
                     p.reconciled_payments -= v.payment_count;
                     p.reconciled_usd -= +v.total_usd;
-                } else if (isOpened) {
+                } else if (isUnsuccessfulDeliveryKey(key)) {
+                    p.unsuccessful_payments -= v.payment_count;
+                    p.unsuccessful_usd -= +v.total_usd;
+                } else if (isPendingReconKey(key)) {
                     p.opened_payments -= v.payment_count;
                     p.opened_usd -= +v.total_usd;
                 }
             }
             return p;
         },
-        () => ({ reconciled_payments: 0, reconciled_usd: 0, opened_payments: 0, opened_usd: 0 })
+        () => ({
+            reconciled_payments: 0,
+            reconciled_usd: 0,
+            opened_payments: 0,
+            opened_usd: 0,
+            unsuccessful_payments: 0,
+            unsuccessful_usd: 0
+        })
     );
 
     // Verification rows (dimension_type = verification) are summed by their
@@ -197,35 +238,56 @@ document.addEventListener('DOMContentLoaded', function () {
         if (ratesChart) ratesChart.resize();
     });
 
-    const pendingList = ["SENT TO PAYMENT GATEWAY", "SENT TO FSP", "PENDING"];
     const successfulList = [
         "DISTRIBUTION SUCCESSFUL",
         "PARTIALLY DISTRIBUTED",
         "TRANSACTION SUCCESSFUL",
-    ].map(s => s.toUpperCase());
+    ];
+    const isPaidFinancialStatus = key => successfulList.includes(key);
+    const isOutstandingFinancialStatus = key => Boolean(key) && !isPaidFinancialStatus(key);
 
     // Financial rows are used only for the delivery success rate chart.
     let financialRows = [];
     let activeRange = null;
 
     function updateTotals() {
+        const valueOf = d => (currentMetric === 'usd' ? +d.total_usd : d.payment_count);
+
         const totalReconciled = ndx.groupAll().reduceSum(d => {
             if (!primaryDimFilter(d) || !d.dimension_value) return 0;
             const key = String(d.dimension_value).toUpperCase();
-            const match = (key.includes('RECONCILED') || key.includes('PAID'));
-            return match ? (currentMetric === 'usd' ? +d.total_usd : d.payment_count) : 0;
+            return isReconciledKey(key) ? valueOf(d) : 0;
         }).value();
 
         const totalOpened = ndx.groupAll().reduceSum(d => {
             if (!primaryDimFilter(d) || !d.dimension_value) return 0;
             const key = String(d.dimension_value).toUpperCase();
-            const match = (key.includes('OPEN') || key.includes('PENDING'));
-            return match ? (currentMetric === 'usd' ? +d.total_usd : d.payment_count) : 0;
+            return isPendingReconKey(key) ? valueOf(d) : 0;
         }).value();
 
-        const total = totalReconciled + totalOpened;
+        const partialRemainder = ndx.groupAll().reduceSum(d => {
+            if (!primaryDimFilter(d) || !d.dimension_value) return 0;
+            const key = String(d.dimension_value).toUpperCase();
+            return isPartialRemainderKey(key) ? valueOf(d) : 0;
+        }).value();
+
+        const unsuccessfulOnly = ndx.groupAll().reduceSum(d => {
+            if (!primaryDimFilter(d) || !d.dimension_value) return 0;
+            const key = String(d.dimension_value).toUpperCase();
+            return isUnsuccessfulOnlyKey(key) ? valueOf(d) : 0;
+        }).value();
+
+        const notDelivered = ndx.groupAll().reduceSum(d => {
+            if (!primaryDimFilter(d) || !d.dimension_value) return 0;
+            const key = String(d.dimension_value).toUpperCase();
+            return isNotDeliveredKey(key) ? valueOf(d) : 0;
+        }).value();
+
+        const totalUnsuccessful = partialRemainder + unsuccessfulOnly + notDelivered;
+        const total = totalReconciled + totalOpened + totalUnsuccessful;
         const reconciledPct = total > 0 ? (totalReconciled / total * 100).toFixed(1) : 0;
         const openedPct = total > 0 ? (totalOpened / total * 100).toFixed(1) : 0;
+        const unsuccessfulPct = total > 0 ? (totalUnsuccessful / total * 100).toFixed(1) : 0;
         const completionRate = total > 0 ? (totalReconciled / total * 100) : 0;
 
         const outOfReconciled = interpolate(gettext('%s out of %s total'), [reconciledPct + '%', formatFullVal(total)]);
@@ -233,6 +295,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const outOfOpened = interpolate(gettext('%s out of %s total'), [openedPct + '%', formatFullVal(total)]);
         document.getElementById('total-opened').textContent = `${formatFullVal(totalOpened)} (${outOfOpened})`;
+
+        const unsuccessfulEl = document.getElementById('total-unsuccessful-delivery');
+        if (unsuccessfulEl) {
+            const outOfUnsuccessful = interpolate(gettext('%s out of %s total'), [unsuccessfulPct + '%', formatFullVal(total)]);
+            unsuccessfulEl.textContent = `${formatFullVal(totalUnsuccessful)} (${outOfUnsuccessful})`;
+        }
+
+        const breakdownEl = document.getElementById('unsuccessful-delivery-breakdown');
+        if (breakdownEl) {
+            const parts = [];
+            if (currentMetric === 'usd') {
+                parts.push(`${gettext('Partial remainder')}: ${formatFullVal(partialRemainder)}`);
+            }
+            parts.push(`${gettext('Unsuccessful')}: ${formatFullVal(unsuccessfulOnly)}`);
+            parts.push(`${gettext('Not delivered')}: ${formatFullVal(notDelivered)}`);
+            breakdownEl.textContent = parts.join(' · ');
+        }
+
         document.getElementById('completion-rate-text').textContent = `${completionRate.toFixed(1)}%`;
 
         updateVerificationPanel();
@@ -324,6 +404,10 @@ document.addEventListener('DOMContentLoaded', function () {
             .filter(d => d.key !== null)
             .map(d => [d.key.getTime(), d.value[currentMetric]]);
 
+        const unsuccessfulData = unsuccessfulMonthGroup.all()
+            .filter(d => d.key !== null)
+            .map(d => [d.key.getTime(), d.value[currentMetric]]);
+
         const timelineOption = {
             tooltip: {
                 trigger: 'axis',
@@ -339,7 +423,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             },
             legend: {
-                data: [gettext('Reconciled'), gettext('Pending Reconciliation')],
+                data: [gettext('Reconciled'), gettext('Pending Reconciliation'), gettext('Unsuccessful delivery')],
                 top: 0,
                 right: 20,
                 icon: 'roundRect'
@@ -378,6 +462,14 @@ document.addEventListener('DOMContentLoaded', function () {
                     color: OPEN_COLOR,
                     barMaxWidth: 35,
                     data: openedData
+                },
+                {
+                    name: gettext('Unsuccessful delivery'),
+                    type: 'bar',
+                    stack: 'total',
+                    color: UNSUCCESSFUL_COLOR,
+                    barMaxWidth: 35,
+                    data: unsuccessfulData
                 }
             ]
         };
@@ -391,11 +483,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 .map(d => {
                     const reconciled = currentMetric === 'usd' ? d.value.reconciled_usd : d.value.reconciled_payments;
                     const opened = currentMetric === 'usd' ? d.value.opened_usd : d.value.opened_payments;
+                    const unsuccessful = currentMetric === 'usd' ? d.value.unsuccessful_usd : d.value.unsuccessful_payments;
                     return {
                         key: d.key,
                         reconciled: reconciled,
                         opened: opened,
-                        total: reconciled + opened
+                        unsuccessful: unsuccessful,
+                        total: reconciled + opened + unsuccessful
                     };
                 })
                 .filter(d => d.key !== '' && d.key !== null && d.total > 0)
@@ -405,6 +499,7 @@ document.addEventListener('DOMContentLoaded', function () {
             rest => ({
                 reconciled: rest.reduce((sum, d) => sum + d.reconciled, 0),
                 opened: rest.reduce((sum, d) => sum + d.opened, 0),
+                unsuccessful: rest.reduce((sum, d) => sum + d.unsuccessful, 0),
                 total: rest.reduce((sum, d) => sum + d.total, 0)
             })
         );
@@ -412,6 +507,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const isShareView = countryView === 'share';
         const hasAnyCountrySelection = selectedCountries.size > 0;
         const reconciledShare = d => d.total > 0 ? (d.reconciled / d.total) * 100 : 0;
+        const openedShare = d => d.total > 0 ? (d.opened / d.total) * 100 : 0;
+        const unsuccessfulShare = d => d.total > 0 ? Math.max(0, 100 - reconciledShare(d) - openedShare(d)) : 0;
 
         const countrySeriesDataReconciled = countryData.map(d => {
             const isSelected = selectedCountries.has(d.key);
@@ -422,7 +519,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 isOther: !!d.isOther,
                 itemStyle: { color: RECONCILED_COLOR, opacity: opacity },
                 label: {
-                    show: isShareView ? reconciledShare(d) >= 8 : true,
+                    show: isShareView ? reconciledShare(d) >= 8 : d.reconciled > 0,
                     position: 'insideRight',
                     formatter: isShareView ? `${reconciledShare(d).toFixed(1)}%` : formatCompact(d.reconciled),
                     color: '#ffffff',
@@ -436,14 +533,33 @@ document.addEventListener('DOMContentLoaded', function () {
             const isSelected = selectedCountries.has(d.key);
             const opacity = isSelected ? 1 : (hasAnyCountrySelection ? 0.35 : 1);
             return {
-                value: isShareView ? 100 - reconciledShare(d) : d.opened,
+                value: isShareView ? openedShare(d) : d.opened,
                 slug: d.key,
                 isOther: !!d.isOther,
                 itemStyle: { color: OPEN_COLOR, opacity: opacity },
                 label: {
-                    show: !isShareView && d.opened > 0 && (d.opened / d.total) >= 0.05,
+                    show: isShareView ? openedShare(d) >= 8 : (d.opened > 0 && (d.opened / d.total) >= 0.05),
                     position: 'insideRight',
-                    formatter: formatCompact(d.opened),
+                    formatter: isShareView ? `${openedShare(d).toFixed(1)}%` : formatCompact(d.opened),
+                    color: '#ffffff',
+                    fontWeight: 600,
+                    fontSize: 9
+                }
+            };
+        });
+
+        const countrySeriesDataUnsuccessful = countryData.map(d => {
+            const isSelected = selectedCountries.has(d.key);
+            const opacity = isSelected ? 1 : (hasAnyCountrySelection ? 0.35 : 1);
+            return {
+                value: isShareView ? unsuccessfulShare(d) : d.unsuccessful,
+                slug: d.key,
+                isOther: !!d.isOther,
+                itemStyle: { color: UNSUCCESSFUL_COLOR, opacity: opacity },
+                label: {
+                    show: isShareView ? unsuccessfulShare(d) >= 8 : (d.unsuccessful > 0 && (d.unsuccessful / d.total) >= 0.05),
+                    position: 'insideRight',
+                    formatter: isShareView ? `${unsuccessfulShare(d).toFixed(1)}%` : formatCompact(d.unsuccessful),
                     color: '#ffffff',
                     fontWeight: 600,
                     fontSize: 9
@@ -466,9 +582,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (!d) return '';
                     let tooltipHtml = `${formatCountryName(d.key)}<br/>`;
                     if (isShareView) {
-                        const pct = reconciledShare(d);
-                        tooltipHtml += `${params[0].marker} ${gettext('Reconciled')}: <b>${pct.toFixed(1)}%</b> (${formatFullVal(d.reconciled)} ${unitName})<br/>`;
-                        tooltipHtml += `${params[1].marker} ${gettext('Pending Reconciliation')}: <b>${(100 - pct).toFixed(1)}%</b> (${formatFullVal(d.opened)} ${unitName})<br/>`;
+                        const rPct = reconciledShare(d);
+                        const oPct = openedShare(d);
+                        const uPct = unsuccessfulShare(d);
+                        tooltipHtml += `${params[0].marker} ${gettext('Reconciled')}: <b>${rPct.toFixed(1)}%</b> (${formatFullVal(d.reconciled)} ${unitName})<br/>`;
+                        tooltipHtml += `${params[1].marker} ${gettext('Pending Reconciliation')}: <b>${oPct.toFixed(1)}%</b> (${formatFullVal(d.opened)} ${unitName})<br/>`;
+                        tooltipHtml += `${params[2].marker} ${gettext('Unsuccessful delivery')}: <b>${uPct.toFixed(1)}%</b> (${formatFullVal(d.unsuccessful)} ${unitName})<br/>`;
                         tooltipHtml += `${gettext('Total')}: ${formatFullVal(d.total)} ${unitName}`;
                     } else {
                         params.forEach(p => {
@@ -480,7 +599,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             },
             legend: {
-                data: [gettext('Reconciled'), gettext('Pending Reconciliation')],
+                data: [gettext('Reconciled'), gettext('Pending Reconciliation'), gettext('Unsuccessful delivery')],
                 top: 0,
                 right: 20
             },
@@ -520,6 +639,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     barMaxWidth: 18,
                     color: OPEN_COLOR,
                     data: countrySeriesDataOpened,
+                    itemStyle: { borderRadius: [0, 0, 0, 0] }
+                },
+                {
+                    name: gettext('Unsuccessful delivery'),
+                    type: 'bar',
+                    stack: 'total',
+                    barMaxWidth: 18,
+                    color: UNSUCCESSFUL_COLOR,
+                    data: countrySeriesDataUnsuccessful,
                     itemStyle: { borderRadius: [0, 4, 4, 0] }
                 }
             ]
@@ -540,7 +668,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!d.key) return;
             const reconciled = currentMetric === 'usd' ? d.value.reconciled_usd : d.value.reconciled_payments;
             const opened = currentMetric === 'usd' ? d.value.opened_usd : d.value.opened_payments;
-            reconciliation[d.key] = { reconciled: reconciled, opened: opened };
+            const unsuccessful = currentMetric === 'usd' ? d.value.unsuccessful_usd : d.value.unsuccessful_payments;
+            reconciliation[d.key] = { reconciled: reconciled, opened: opened, unsuccessful: unsuccessful };
         });
 
         const delivery = {};
@@ -551,10 +680,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (activeCohort !== 'ALL' && (r.program_type || 'STANDARD') !== activeCohort) return;
 
             const key = String(r.dimension_value || '').toUpperCase();
-            if (!pendingList.includes(key) && !successfulList.includes(key)) return;
+            if (!isPaidFinancialStatus(key) && !isOutstandingFinancialStatus(key)) return;
 
             if (!delivery[r.country_slug]) delivery[r.country_slug] = { delivered: 0, pending: 0 };
-            if (successfulList.includes(key)) {
+            if (isPaidFinancialStatus(key)) {
                 delivery[r.country_slug].delivered += currentMetric === 'usd'
                     ? (+r.total_usd || 0)
                     : (+r.payment_count || 0);
@@ -568,7 +697,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const points = [];
         Object.keys(reconciliation).forEach(country => {
             const rec = reconciliation[country];
-            const totalReconciled = rec.reconciled + rec.opened;
+            const totalReconciled = rec.reconciled + rec.opened + rec.unsuccessful;
             const deliv = delivery[country];
             if (!deliv || totalReconciled <= 0) return;
             const totalDelivery = deliv.delivered + deliv.pending;
@@ -738,6 +867,7 @@ document.addEventListener('DOMContentLoaded', function () {
             rows.forEach(r => {
                 r.date = dateFormat(r.date);
                 r.total_usd = +r.total_usd || 0;
+                r.entitlement_usd = +r.entitlement_usd || 0;
                 r.payment_count = +r.payment_count || 0;
             });
             financialRows = rows;
@@ -780,17 +910,20 @@ document.addEventListener('DOMContentLoaded', function () {
             // Update card and chart titles
             const reconciledTitle = document.getElementById('reconciled-card-title');
             const openedTitle = document.getElementById('opened-card-title');
+            const unsuccessfulTitle = document.getElementById('unsuccessful-card-title');
             const timelineTitle = document.getElementById('timeline-title');
             const countryTitle = document.getElementById('country-chart-title');
 
             if (currentMetric === 'usd') {
                 if (reconciledTitle) reconciledTitle.textContent = gettext('Reconciled amount (USD)');
                 if (openedTitle) openedTitle.textContent = gettext('Pending Reconciliation amount (USD)');
+                if (unsuccessfulTitle) unsuccessfulTitle.textContent = gettext('Unsuccessful delivery (USD)');
                 if (timelineTitle) timelineTitle.textContent = gettext('Reconciliation timeline (USD)');
                 if (countryTitle) countryTitle.textContent = gettext('Reconciliation status by country (USD)');
             } else {
                 if (reconciledTitle) reconciledTitle.textContent = gettext('Reconciled payments');
                 if (openedTitle) openedTitle.textContent = gettext('Pending Reconciliation payments');
+                if (unsuccessfulTitle) unsuccessfulTitle.textContent = gettext('Unsuccessful delivery');
                 if (timelineTitle) timelineTitle.textContent = gettext('Reconciliation timeline');
                 if (countryTitle) countryTitle.textContent = gettext('Reconciliation status by country');
             }

@@ -21,6 +21,7 @@ from hope_live.analysis.tasks import (
     _find_dataset_id_for_year,
     _invalidate_aggregates_cache,
     _is_year_partitioned,
+    _transform_completion_rows,
     clear_daily_aggregates,
     save_aggregates,
     sync_daily_aggregates,
@@ -500,3 +501,77 @@ def test_clear_daily_aggregates_non_superuser(user_factory, factory_cls, model_c
 def test_clear_daily_aggregates_invalid_user():
     with pytest.raises(ValueError, match="Error: User not found."):
         clear_daily_aggregates(9999)
+
+
+@pytest.mark.django_db
+def test_transform_and_save_completion_split_statuses():
+    """Schema-6 completion statuses map onto split reconciled, pending, and unsuccessful rows."""
+    raw_rows = [
+        {
+            "date": "2024-02-01",
+            "time_grain": "monthly",
+            "country_slug": "kenya",
+            "dimension_type": "reconciliation_status",
+            "dimension_value": "reconciled",
+            "payment_count": 12,
+            "total_usd": 10500,
+        },
+        {
+            "date": "2024-02-01",
+            "time_grain": "monthly",
+            "country_slug": "kenya",
+            "dimension_type": "reconciliation_status",
+            "dimension_value": "pending",
+            "payment_count": 4,
+            "total_usd": 4000,
+        },
+        {
+            "date": "2024-02-01",
+            "time_grain": "monthly",
+            "country_slug": "kenya",
+            "dimension_type": "reconciliation_status",
+            "dimension_value": "partial_remainder",
+            "payment_count": 0,
+            "total_usd": 500,
+        },
+        {
+            "date": "2024-02-01",
+            "time_grain": "monthly",
+            "country_slug": "kenya",
+            "dimension_type": "reconciliation_status",
+            "dimension_value": "unsuccessful",
+            "payment_count": 2,
+            "total_usd": 2000,
+        },
+        {
+            "date": "2024-02-01",
+            "time_grain": "monthly",
+            "country_slug": "kenya",
+            "dimension_type": "reconciliation_status",
+            "dimension_value": "not_delivered",
+            "payment_count": 1,
+            "total_usd": 1000,
+        },
+    ]
+
+    transformed = _transform_completion_rows([dict(r) for r in raw_rows])
+    assert [r["dimension_type"] for r in transformed] == ["status"] * 5
+    assert [r["dimension_value"] for r in transformed] == [
+        "Reconciled",
+        "Open",
+        "Partial remainder",
+        "Unsuccessful",
+        "Not delivered",
+    ]
+
+    save_aggregates(raw_rows, 2024, "CompletionAggregate", ["payment_count", "total_usd"])
+    stored = {
+        agg.dimension_value: (agg.payment_count, float(agg.total_usd)) for agg in CompletionAggregate.objects.all()
+    }
+    assert stored == {
+        "RECONCILED": (12, 10500.0),
+        "OPEN": (4, 4000.0),
+        "PARTIAL REMAINDER": (0, 500.0),
+        "UNSUCCESSFUL": (2, 2000.0),
+        "NOT DELIVERED": (1, 1000.0),
+    }

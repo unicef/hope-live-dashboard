@@ -767,3 +767,18 @@ msgstr "Descargar PNG"
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No matching results"
 msgstr "No hay resultados coincidentes"
+
+msgid "Not delivered"
+msgstr "No entregado"
+
+msgid "Partial remainder"
+msgstr "Resto parcial"
+
+msgid "Unsuccessful"
+msgstr "Fallido"
+
+msgid "Unsuccessful delivery"
+msgstr "Entrega fallida"
+
+msgid "Unsuccessful delivery (USD)"
+msgstr "Entrega fallida (USD)"

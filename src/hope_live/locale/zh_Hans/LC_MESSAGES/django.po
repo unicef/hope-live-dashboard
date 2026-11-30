@@ -197,9 +197,7 @@ msgid ""
 "HOPE is UNICEF’s solution to collect and process personal data from "
 "beneficiaries and frontline workers to deliver humanitarian cash transfers "
 "safely"
-msgstr ""
-"HOPE 是联合国儿童基金会用于收集和处理受益人及一线工作人员个人数据、以安全开展"
-"人道主义现金转移支付的解决方案"
+msgstr "HOPE 是联合国儿童基金会用于收集和处理受益人及一线工作人员个人数据、以安全开展人道主义现金转移支付的解决方案"
 
 #: src/hope_live/templates/pages/completion.html:8
 msgid "Payment reconciliation dashboard"
@@ -353,8 +351,8 @@ msgstr "按国家的对账与发放成功率"
 
 #: src/hope_live/templates/pages/completion.html:119
 msgid ""
-"Two rates per country, sorted by reconciliation rate. The dashed line is the "
-"80 percent reference."
+"Two rates per country, sorted by reconciliation rate. The dashed line is the"
+" 80 percent reference."
 msgstr "每个国家两项比率，按对账率排序。虚线为百分之八十的参考线。"
 
 #: src/hope_live/templates/pages/dashboard.html:9
@@ -398,9 +396,7 @@ msgid ""
 "Sum of delivered quantity (USD) for successful payment statuses "
 "(Distribution Successful, Partially Distributed, Transaction Successful); "
 "entitlement quantity is used when delivery is not recorded."
-msgstr ""
-"成功付款状态（发放成功、部分发放、交易成功）下的已发放金额（美元）总和；未记"
-"录发放金额时使用应享金额。"
+msgstr "成功付款状态（发放成功、部分发放、交易成功）下的已发放金额（美元）总和；未记录发放金额时使用应享金额。"
 
 #: src/hope_live/templates/pages/dashboard.html:63
 msgid "Number of Payment Records"
@@ -414,9 +410,7 @@ msgstr "所选周期内的付款记录数量。"
 msgid ""
 "Count of payment records under the active metric, cohort and filters — not "
 "payment plans, unique recipients, or only completed payments."
-msgstr ""
-"当前指标、群体及筛选条件下的付款记录数——而非付款计划数、唯一收款人数或仅已完"
-"成付款数。"
+msgstr "当前指标、群体及筛选条件下的付款记录数——而非付款计划数、唯一收款人数或仅已完成付款数。"
 
 #: src/hope_live/templates/pages/dashboard.html:68
 msgid "Outstanding payments"
@@ -430,9 +424,7 @@ msgstr "尚未支付的金额。"
 msgid ""
 "Sum of entitlement (USD) for payments still in pending statuses: SENT TO "
 "PAYMENT GATEWAY, SENT TO FSP and PENDING."
-msgstr ""
-"仍处于待处理状态（已发送至支付网关、已发送至金融服务提供商及待处理）的付款应"
-"享金额（美元）总和。"
+msgstr "仍处于待处理状态（已发送至支付网关、已发送至金融服务提供商及待处理）的付款应享金额（美元）总和。"
 
 #: src/hope_live/templates/pages/dashboard.html:76
 msgid "Spending timeline"
@@ -464,8 +456,8 @@ msgid ""
 "Europe & Central Asia · WCAR: West & Central Africa · LACR: Latin America & "
 "Caribbean · EAPR: East Asia & Pacific · SAR: South Asia"
 msgstr ""
-"MENAR：中东和北非 · ESAR：东部和南部非洲 · ECAR：欧洲和中亚 · WCAR：西部和中"
-"部非洲 · LACR：拉丁美洲和加勒比地区 · EAPR：东亚和太平洋地区 · SAR：南亚"
+"MENAR：中东和北非 · ESAR：东部和南部非洲 · ECAR：欧洲和中亚 · WCAR：西部和中部非洲 · LACR：拉丁美洲和加勒比地区 · "
+"EAPR：东亚和太平洋地区 · SAR：南亚"
 
 #: src/hope_live/templates/pages/dashboard.html:115
 msgid "Cash disbursed (paid) by country"
@@ -612,12 +604,7 @@ msgid ""
 "date. Missing composition or dates of birth may understate children and "
 "disability figures."
 msgstr ""
-"各项指标基于所选周期内至少有一笔合格付款的收款人计算。合格付款必须属于已接"
-"受、已完成或已关闭的付款计划；失败、已移除、冲突及已排除的付款不计入内。家庭"
-"指标（个人、儿童和残障人士）使用登记的家庭构成数据；社会工作者项目单独报告人"
-"员数量，机构收款人仅在具备收款人层级人口统计数据时才予纳入。时间线依次采用付"
-"款发放日期、应享日期及付款状态日期。家庭构成或出生日期缺失可能导致儿童和残障"
-"人士数据偏低。"
+"各项指标基于所选周期内至少有一笔合格付款的收款人计算。合格付款必须属于已接受、已完成或已关闭的付款计划；失败、已移除、冲突及已排除的付款不计入内。家庭指标（个人、儿童和残障人士）使用登记的家庭构成数据；社会工作者项目单独报告人员数量，机构收款人仅在具备收款人层级人口统计数据时才予纳入。时间线依次采用付款发放日期、应享日期及付款状态日期。家庭构成或出生日期缺失可能导致儿童和残障人士数据偏低。"
 
 #: src/hope_live/templates/pages/grievance.html:8
 msgid "Grievance dashboard"
@@ -692,8 +679,7 @@ msgstr "工单时间线"
 msgid ""
 "Open & Active covers New, Assigned, In Progress, On Hold and For Approval; "
 "Closed is shown separately."
-msgstr ""
-"“开启及处理中”涵盖新建、已分配、处理中、挂起和待审批状态；“已关闭”单独显示。"
+msgstr "“开启及处理中”涵盖新建、已分配、处理中、挂起和待审批状态；“已关闭”单独显示。"
 
 #: src/hope_live/templates/pages/grievance.html:88
 msgid "Tickets by status"
@@ -728,10 +714,9 @@ msgstr "按子类别分列的工单"
 
 #: src/hope_live/templates/pages/grievance.html:118
 msgid ""
-"Subcategories apply to Data Change, Sensitive Grievance, Grievance Complaint "
-"and Needs Adjudication; other categories have no subcategory."
-msgstr ""
-"子类别适用于数据变更、敏感申诉、申诉投诉和需要裁定；其他类别没有子类别。"
+"Subcategories apply to Data Change, Sensitive Grievance, Grievance Complaint"
+" and Needs Adjudication; other categories have no subcategory."
+msgstr "子类别适用于数据变更、敏感申诉、申诉投诉和需要裁定；其他类别没有子类别。"
 
 #: src/hope_live/templates/pages/grievance.html:128
 msgid "Tickets by status and country"
@@ -745,8 +730,7 @@ msgstr "现金援助"
 msgid ""
 "Data and evidence to deliver cash assistance safely — and to show where it "
 "reaches children and families."
-msgstr ""
-"通过数据与实证安全地提供现金援助，并清晰展示援助惠及儿童与家庭的覆盖情况。"
+msgstr "通过数据与实证安全地提供现金援助，并清晰展示援助惠及儿童与家庭的覆盖情况。"
 
 #: src/hope_live/templates/pages/landing.html:30
 msgid "Explore the evidence"
@@ -1354,18 +1338,14 @@ msgid ""
 "delivered quantity when present, otherwise entitlement quantity. Payments "
 "count counts payment records."
 msgstr ""
-"付款日期依次采用发放日期、应享日期和状态日期。仅纳入已接受、已完成或已关闭付"
-"款计划中的付款；排除失败、已移除和冲突的付款。美元金额优先采用已发放金额，未"
-"记录时采用应享金额。付款笔数统计付款记录条数。"
+"付款日期依次采用发放日期、应享日期和状态日期。仅纳入已接受、已完成或已关闭付款计划中的付款；排除失败、已移除和冲突的付款。美元金额优先采用已发放金额，未记录时采用应享金额。付款笔数统计付款记录条数。"
 
 #: src/hope_live/web/chart_metadata.py:24
 msgid ""
 "The metric toggle switches between USD and payment count. The selected "
 "programme cohort and chart filters apply. Quantity (QTY) is retained for "
 "reconciliation and is not displayed as a separate metric on this page."
-msgstr ""
-"指标切换按钮可在美元金额与付款笔数之间切换。所选项目群体和图表筛选条件均适"
-"用。数量 (QTY) 保留用于对账，不在本页作为独立指标显示。"
+msgstr "指标切换按钮可在美元金额与付款笔数之间切换。所选项目群体和图表筛选条件均适用。数量 (QTY) 保留用于对账，不在本页作为独立指标显示。"
 
 #: src/hope_live/web/chart_metadata.py:30
 msgid ""
@@ -1378,20 +1358,18 @@ msgstr "HOPE 付款数据及完成情况对账率。"
 
 #: src/hope_live/web/chart_metadata.py:33
 msgid ""
-"In pipeline is the total payment volume for the active metric — the funnel's "
-"starting population, not only pending payments. Delivered counts "
+"In pipeline is the total payment volume for the active metric — the funnel's"
+" starting population, not only pending payments. Delivered counts "
 "Distribution Successful, Partially Distributed and Transaction Successful. "
 "Reconciled is delivered multiplied by the reconciliation rate from the "
 "completion dataset for the same period and cohort."
 msgstr ""
-"“处理中”为当前指标下的付款总量（即漏斗起始总量，而非仅待处理付款）。“已发"
-"放”统计发放成功、部分发放和交易成功状态。“已对账”为已发放量乘以同一周期和群体"
-"下完成数据集中的对账率。"
+"“处理中”为当前指标下的付款总量（即漏斗起始总量，而非仅待处理付款）。“已发放”统计发放成功、部分发放和交易成功状态。“已对账”为已发放量乘以同一周期和群体下完成数据集中的对账率。"
 
 #: src/hope_live/web/chart_metadata.py:40
 msgid ""
-"Pending in pipeline is shown below the chart as a subset of in-pipeline, not "
-"as a separate failure stage."
+"Pending in pipeline is shown below the chart as a subset of in-pipeline, not"
+" as a separate failure stage."
 msgstr "“待处理”在图表下方作为“处理中”的子集显示，而非独立的失败阶段。"
 
 #: src/hope_live/web/chart_metadata.py:44
@@ -1401,11 +1379,9 @@ msgstr "按项目部门分列的已发放现金或付款。"
 #: src/hope_live/web/chart_metadata.py:47
 msgid ""
 "Payment rows are grouped by programme sector using the same date and status "
-"filters as the financial timeline. USD uses delivered quantity when present, "
-"otherwise entitlement quantity; payments count counts payment records."
-msgstr ""
-"付款记录采用与财务时间线相同的日期和状态筛选条件按项目部门分组。美元金额优先"
-"采用已发放金额，否则采用应享金额；付款笔数统计付款记录条数。"
+"filters as the financial timeline. USD uses delivered quantity when present,"
+" otherwise entitlement quantity; payments count counts payment records."
+msgstr "付款记录采用与财务时间线相同的日期和状态筛选条件按项目部门分组。美元金额优先采用已发放金额，否则采用应享金额；付款笔数统计付款记录条数。"
 
 #: src/hope_live/web/chart_metadata.py:53
 msgid "Cash disbursed or payments by delivery mechanism."
@@ -1425,17 +1401,14 @@ msgstr "按联合国儿童基金会地区分列的已发放现金或付款。"
 msgid ""
 "Payment rows are grouped by the business area region name using the same "
 "date and status filters as the financial timeline."
-msgstr ""
-"付款记录采用与财务时间线相同的日期和状态筛选条件按业务区域所属地区名称分组。"
+msgstr "付款记录采用与财务时间线相同的日期和状态筛选条件按业务区域所属地区名称分组。"
 
 #: src/hope_live/web/chart_metadata.py:68
 msgid ""
 "Bars are ordered by value and shaded from dark (highest) to light (lowest). "
 "Axis abbreviations are defined in the footnote below the chart; full region "
 "names appear in the tooltip."
-msgstr ""
-"柱状条按数值排序，颜色由深（最高）至浅（最低）渐变。坐标轴缩写说明见图表下方"
-"脚注；完整地区名称显示在悬浮提示框中。"
+msgstr "柱状条按数值排序，颜色由深（最高）至浅（最低）渐变。坐标轴缩写说明见图表下方脚注；完整地区名称显示在悬浮提示框中。"
 
 #: src/hope_live/web/chart_metadata.py:74
 msgid "Cash disbursed (paid) or payments by country."
@@ -1445,8 +1418,7 @@ msgstr "按国家分列的已发放（已支付）现金或付款。"
 msgid ""
 "Payment rows are grouped by the business area country slug using the same "
 "date and status filters as the financial timeline."
-msgstr ""
-"付款记录采用与财务时间线相同的日期和状态筛选条件按业务区域国家标识分组。"
+msgstr "付款记录采用与财务时间线相同的日期和状态筛选条件按业务区域国家标识分组。"
 
 #: src/hope_live/web/chart_metadata.py:81
 msgid ""
@@ -1476,8 +1448,7 @@ msgstr "按金融服务提供商分列的已发放现金或付款。"
 msgid ""
 "Payment rows are grouped by financial service provider name using the same "
 "date and status filters as the financial timeline."
-msgstr ""
-"付款记录采用与财务时间线相同的日期和状态筛选条件按金融服务提供商名称分组。"
+msgstr "付款记录采用与财务时间线相同的日期和状态筛选条件按金融服务提供商名称分组。"
 
 #: src/hope_live/web/chart_metadata.py:100
 msgid "The chart shows the top 10 providers, plus an Other bucket."
@@ -1496,16 +1467,13 @@ msgid ""
 "Sums the entitlement quantity in USD for payments still in pending statuses "
 "(SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING), grouped by country. "
 "Payments in successful statuses have already been paid and are excluded."
-msgstr ""
-"按国家汇总仍处于待处理状态（已发送至支付网关、已发送至金融服务提供商、待处"
-"理）的付款应享金额（美元）。处于成功状态的付款已支付，不计入内。"
+msgstr "按国家汇总仍处于待处理状态（已发送至支付网关、已发送至金融服务提供商、待处理）的付款应享金额（美元）。处于成功状态的付款已支付，不计入内。"
 
 #: src/hope_live/web/chart_metadata.py:111
 msgid ""
 "Always shown in USD, independent of the amount/payment-count toggle. All "
 "countries with outstanding amounts are shown."
-msgstr ""
-"始终以美元显示，不受金额/付款笔数切换按钮影响。显示所有存在待付款项的国家。"
+msgstr "始终以美元显示，不受金额/付款笔数切换按钮影响。显示所有存在待付款项的国家。"
 
 #: src/hope_live/web/chart_metadata.py:116
 msgid "Cash disbursed or payments by implementing partner."
@@ -1521,9 +1489,7 @@ msgstr "付款记录采用与财务时间线相同的日期和状态筛选条件
 msgid ""
 "The card appears once the financial feed provides the implementing-partner "
 "dimension. Top 10 partners plus an Other bucket."
-msgstr ""
-"当财务数据流提供执行伙伴维度时显示此卡片。展示排名前 10 的执行伙伴及“其他”汇"
-"总项。"
+msgstr "当财务数据流提供执行伙伴维度时显示此卡片。展示排名前 10 的执行伙伴及“其他”汇总项。"
 
 #: src/hope_live/web/chart_metadata.py:131
 msgid ""
@@ -1542,20 +1508,16 @@ msgid ""
 "Individuals, children and persons with disabilities come from the "
 "household's recorded composition. Date basis: payment delivery date, then "
 "entitlement date, then payment status date. Only accepted, finished or "
-"closed plans are included; failed, removed, conflicted and excluded payments "
-"are excluded."
+"closed plans are included; failed, removed, conflicted and excluded payments"
+" are excluded."
 msgstr ""
-"家庭在周期内有合格付款时计入一次。个人、儿童和残障人士数据来自登记的家庭构"
-"成。日期基准依次为付款发放日期、应享日期和付款状态日期。仅纳入已接受、已完成"
-"或已关闭的计划；排除失败、已移除、冲突和已排除的付款。"
+"家庭在周期内有合格付款时计入一次。个人、儿童和残障人士数据来自登记的家庭构成。日期基准依次为付款发放日期、应享日期和付款状态日期。仅纳入已接受、已完成或已关闭的计划；排除失败、已移除、冲突和已排除的付款。"
 
 #: src/hope_live/web/chart_metadata.py:141
 msgid ""
 "Children and PWD figures rely on recorded household fields, so missing "
 "composition or dates of birth understate the totals."
-msgstr ""
-"儿童和残障人士数据依赖于登记的家庭字段，因此家庭构成或出生日期缺失会导致总计"
-"偏低。"
+msgstr "儿童和残障人士数据依赖于登记的家庭字段，因此家庭构成或出生日期缺失会导致总计偏低。"
 
 #: src/hope_live/web/chart_metadata.py:146
 msgid ""
@@ -1568,18 +1530,14 @@ msgid ""
 "Sums each household's recorded children count (the household composition "
 "count where available, otherwise the beneficiary-recorded children count). "
 "Households with no recorded count contribute zero."
-msgstr ""
-"汇总每个家庭登记的儿童人数（优先采用家庭构成中的儿童数，否则采用受益人记录中"
-"的儿童数）。未登记儿童数的家庭计为零。"
+msgstr "汇总每个家庭登记的儿童人数（优先采用家庭构成中的儿童数，否则采用受益人记录中的儿童数）。未登记儿童数的家庭计为零。"
 
 #: src/hope_live/web/chart_metadata.py:154
 msgid ""
-"Where household composition has not been recalculated or children's dates of "
-"birth are missing, the figure is understated. An improved estimate based on "
-"household members is being added to the feed."
-msgstr ""
-"若家庭构成尚未重新计算或儿童出生日期缺失，该数值会偏低。基于家庭成员的改进估"
-"算正逐步纳入数据流。"
+"Where household composition has not been recalculated or children's dates of"
+" birth are missing, the figure is understated. An improved estimate based on"
+" household members is being added to the feed."
+msgstr "若家庭构成尚未重新计算或儿童出生日期缺失，该数值会偏低。基于家庭成员的改进估算正逐步纳入数据流。"
 
 #: src/hope_live/web/chart_metadata.py:160
 msgid ""
@@ -1609,12 +1567,7 @@ msgid ""
 "demographic data is available. Date basis: payment delivery date, then "
 "entitlement date, then payment status date."
 msgstr ""
-"各项指标根据所选周期内至少有一笔合格付款的收款人计算。合格付款必须属于已接"
-"受、已完成或已关闭的付款计划；失败、已移除、冲突及已排除的付款不计入内。对于"
-"家庭收款人，个人、儿童和残障人士数量源自登记的家庭构成。对于社会工作者收款"
-"人，一条记录代表一名工作人员，因此受益人数即工作人员数量，不适用家庭、儿童和"
-"残障指标。机构收款人仅在具备收款人层级人口统计数据时纳入。日期基准依次为付款"
-"发放日期、应享日期和付款状态日期。"
+"各项指标根据所选周期内至少有一笔合格付款的收款人计算。合格付款必须属于已接受、已完成或已关闭的付款计划；失败、已移除、冲突及已排除的付款不计入内。对于家庭收款人，个人、儿童和残障人士数量源自登记的家庭构成。对于社会工作者收款人，一条记录代表一名工作人员，因此受益人数即工作人员数量，不适用家庭、儿童和残障指标。机构收款人仅在具备收款人层级人口统计数据时纳入。日期基准依次为付款发放日期、应享日期和付款状态日期。"
 
 #: src/hope_live/web/chart_metadata.py:174
 msgid ""
@@ -1624,9 +1577,7 @@ msgid ""
 "composition or dates of birth understate the totals, and PWD figures may be "
 "under-reported where programmes do not collect them."
 msgstr ""
-"在现行旧版计算逻辑下，同月内有多笔合格付款的家庭可能按付款笔数重复计入家庭规"
-"模、儿童和残障人士数；但家庭总数仍保持去重。家庭构成或出生日期缺失会导致总计"
-"偏低，未收集残障数据的项目其残障人士数字可能偏低。"
+"在现行旧版计算逻辑下，同月内有多笔合格付款的家庭可能按付款笔数重复计入家庭规模、儿童和残障人士数；但家庭总数仍保持去重。家庭构成或出生日期缺失会导致总计偏低，未收集残障数据的项目其残障人士数字可能偏低。"
 
 #: src/hope_live/web/chart_metadata.py:182
 msgid "Share of the reached population by programme sector."
@@ -1640,9 +1591,7 @@ msgid ""
 "metrics use recorded composition; social-worker programmes report workforce "
 "counts separately."
 msgstr ""
-"采用与覆盖人数时间线相同的收款人和合格付款基准，并按项目部门分组。占比根据当"
-"前激活指标（个人、家庭、儿童或残障人士）计算。家庭指标使用登记的家庭构成；社"
-"会工作者项目单独报告人员数量。"
+"采用与覆盖人数时间线相同的收款人和合格付款基准，并按项目部门分组。占比根据当前激活指标（个人、家庭、儿童或残障人士）计算。家庭指标使用登记的家庭构成；社会工作者项目单独报告人员数量。"
 
 #: src/hope_live/web/chart_metadata.py:190
 msgid "Children and PWD under-reporting caveats also apply here."
@@ -1656,12 +1605,10 @@ msgstr "按国家分列的受益人口占比。"
 msgid ""
 "Uses the same payee and qualifying-payment base as the reach timeline, "
 "grouped by business area country. Shares are calculated from the active "
-"metric. Household metrics use recorded composition; social-worker programmes "
-"report workforce counts separately."
+"metric. Household metrics use recorded composition; social-worker programmes"
+" report workforce counts separately."
 msgstr ""
-"采用与覆盖人数时间线相同的收款人和合格付款基准，并按业务区域国家分组。占比根"
-"据当前激活指标计算。家庭指标使用登记的家庭构成；社会工作者项目单独报告人员数"
-"量。"
+"采用与覆盖人数时间线相同的收款人和合格付款基准，并按业务区域国家分组。占比根据当前激活指标计算。家庭指标使用登记的家庭构成；社会工作者项目单独报告人员数量。"
 
 #: src/hope_live/web/chart_metadata.py:201
 msgid ""
@@ -1678,9 +1625,7 @@ msgid ""
 "Uses the same payee and qualifying-payment base as the reach timeline, "
 "grouped by business-area region. Shares are calculated from the active "
 "metric (individuals, households, children or persons with disabilities)."
-msgstr ""
-"采用与覆盖人数时间线相同的收款人和合格付款基准，并按业务区域所属地区分组。占"
-"比根据当前激活指标（个人、家庭、儿童或残障人士）计算。"
+msgstr "采用与覆盖人数时间线相同的收款人和合格付款基准，并按业务区域所属地区分组。占比根据当前激活指标（个人、家庭、儿童或残障人士）计算。"
 
 #: src/hope_live/web/chart_metadata.py:211
 msgid ""
@@ -1704,9 +1649,7 @@ msgid ""
 "finished or closed plans are included; failed, removed and conflicted "
 "payments are excluded. USD is entitlement USD."
 msgstr ""
-"“已对账”包括已发送至支付网关、已发送至金融服务提供商、发放成功、部分发放和交"
-"易成功。所有其他非失败状态归为“待对账”。仅纳入已接受、已完成或已关闭计划中的"
-"付款；排除失败、已移除和冲突的付款。美元金额为应享美元金额。"
+"“已对账”包括已发送至支付网关、已发送至金融服务提供商、发放成功、部分发放和交易成功。所有其他非失败状态归为“待对账”。仅纳入已接受、已完成或已关闭计划中的付款；排除失败、已移除和冲突的付款。美元金额为应享美元金额。"
 
 #: src/hope_live/web/chart_metadata.py:226
 msgid ""
@@ -1714,9 +1657,7 @@ msgid ""
 "and country charts. The status mapping is applied when the report rows are "
 "loaded; Pending Reconciliation includes pending and other non-reconciled "
 "statuses."
-msgstr ""
-"在时间线和国家图表中，“已对账”以绿色显示，“待对账”以琥珀色显示。状态映射在加"
-"载报告记录时应用；“待对账”包含待处理及其他未对账状态。"
+msgstr "在时间线和国家图表中，“已对账”以绿色显示，“待对账”以琥珀色显示。状态映射在加载报告记录时应用；“待对账”包含待处理及其他未对账状态。"
 
 #: src/hope_live/web/chart_metadata.py:232
 msgid "Reconciled and still-open payments by country."
@@ -1725,11 +1666,9 @@ msgstr "按国家分列的已对账与待对账付款。"
 #: src/hope_live/web/chart_metadata.py:235
 msgid ""
 "Uses the same completion base as the reconciliation timeline, grouped by "
-"business area country. Each bar is the stacked total of reconciled and still-"
-"open values for the active metric."
-msgstr ""
-"采用与对账时间线相同的完成情况数据基准，并按业务区域国家分组。每个柱状条为当"
-"前激活指标下已对账与待对账数值的堆叠总计。"
+"business area country. Each bar is the stacked total of reconciled and "
+"still-open values for the active metric."
+msgstr "采用与对账时间线相同的完成情况数据基准，并按业务区域国家分组。每个柱状条为当前激活指标下已对账与待对账数值的堆叠总计。"
 
 #: src/hope_live/web/chart_metadata.py:241
 #, fuzzy, python-format
@@ -1741,9 +1680,7 @@ msgid ""
 "All countries with completion data are shown. Absolute values is the "
 "default; 100% share shows each country's reconciled and pending split as "
 "percentages."
-msgstr ""
-"显示所有具有完成情况数据的国家。默认显示绝对值；100% 占比模式以百分比显示各国"
-"已对账与待对账的比例。"
+msgstr "显示所有具有完成情况数据的国家。默认显示绝对值；100% 占比模式以百分比显示各国已对账与待对账的比例。"
 
 #: src/hope_live/web/chart_metadata.py:246
 msgid "Reconciliation and delivery success rates by country."
@@ -1760,9 +1697,7 @@ msgid ""
 "statuses divided by successful plus pending statuses in the financial feed. "
 "Only countries present in both feeds are shown."
 msgstr ""
-"对账率等于完成数据流中已对账数量除以已对账与待对账之和。发放成功率等于财务数"
-"据流中成功状态数量除以成功与待处理状态之和。仅显示同时存在于两个数据流中的国"
-"家。"
+"对账率等于完成数据流中已对账数量除以已对账与待对账之和。发放成功率等于财务数据流中成功状态数量除以成功与待处理状态之和。仅显示同时存在于两个数据流中的国家。"
 
 #: src/hope_live/web/chart_metadata.py:256
 #, fuzzy, python-format
@@ -1772,13 +1707,12 @@ msgstr ""
 msgid ""
 "All countries present in both feeds are shown, sorted by reconciliation "
 "rate. The dashed 80% line is a reference guide, not a threshold."
-msgstr ""
-"显示同时存在于两个数据流中的所有国家，并按对账率排序。80% 虚线为参考基准线，"
-"而非强制阈值。"
+msgstr "显示同时存在于两个数据流中的所有国家，并按对账率排序。80% 虚线为参考基准线，而非强制阈值。"
 
 #: src/hope_live/web/chart_metadata.py:261
 msgid ""
-"Payment verification outcomes: selected, verified, pending and discrepancies."
+"Payment verification outcomes: selected, verified, pending and "
+"discrepancies."
 msgstr "付款核查结果：已抽选、核查通过、待核查及存在差异。"
 
 #: src/hope_live/web/chart_metadata.py:262
@@ -1788,27 +1722,23 @@ msgstr "HOPE 付款核查计划——国家报告完成情况数据流。"
 #: src/hope_live/web/chart_metadata.py:264
 msgid ""
 "Uses the verification-plan summaries: selected is the sample size, verified "
-"is the received count, pending is the sample size minus the responded count, "
-"and discrepancies are not-received plus received-with-issues. The date basis "
-"is the verification-plan activation date, falling back to the completion "
-"date."
+"is the received count, pending is the sample size minus the responded count,"
+" and discrepancies are not-received plus received-with-issues. The date "
+"basis is the verification-plan activation date, falling back to the "
+"completion date."
 msgstr ""
-"采用核查计划汇总数据：“已抽选”为样本量，“核查通过”为确认收到数，“待核查”为样"
-"本量减去已反馈数，“存在差异”为未收到数与收到但有问题数之和。日期基准采用核查"
-"计划激活日期，缺失时回退至完成日期。"
+"采用核查计划汇总数据：“已抽选”为样本量，“核查通过”为确认收到数，“待核查”为样本量减去已反馈数，“存在差异”为未收到数与收到但有问题数之和。日期基准采用核查计划激活日期，缺失时回退至完成日期。"
 
 #: src/hope_live/web/chart_metadata.py:270
 msgid ""
 "The completion rate is verified payments divided by selected payments. The "
 "panel appears when verification plans exist for the period."
-msgstr ""
-"核查完成率等于核查通过的付款数除以已抽选的付款数。当所选周期内存在核查计划时"
-"显示此面板。"
+msgstr "核查完成率等于核查通过的付款数除以已抽选的付款数。当所选周期内存在核查计划时显示此面板。"
 
 #: src/hope_live/web/chart_metadata.py:278
 msgid ""
-"Grievance ticket volume over time, split into closed/resolved and open/"
-"active."
+"Grievance ticket volume over time, split into closed/resolved and "
+"open/active."
 msgstr "随时间变化的申诉工单数量，分为已关闭/已解决和开启/处理中。"
 
 #: src/hope_live/web/chart_metadata.py:279
@@ -1827,17 +1757,14 @@ msgid ""
 "area must be set. Closed covers the Closed and Resolved statuses; Open & "
 "Active covers New, Assigned, In Progress, On Hold and For Approval."
 msgstr ""
-"按创建日期统计工单。忽略的工单不计入内，且必须设置业务区域。“已关闭”涵盖已关"
-"闭和已解决状态；“开启及处理中”涵盖新建、已分配、处理中、挂起和待审批状态。"
+"按创建日期统计工单。忽略的工单不计入内，且必须设置业务区域。“已关闭”涵盖已关闭和已解决状态；“开启及处理中”涵盖新建、已分配、处理中、挂起和待审批状态。"
 
 #: src/hope_live/web/chart_metadata.py:286
 msgid ""
-"HOPE integer status codes are mapped to labels before charting. System flags "
-"are a separate source and are excluded by default; use the ticket-source "
+"HOPE integer status codes are mapped to labels before charting. System flags"
+" are a separate source and are excluded by default; use the ticket-source "
 "toggle to include them."
-msgstr ""
-"HOPE 整数状态代码在绘图前映射为可读标签。系统标记属于独立来源，默认排除；可通"
-"过工单来源切换开关将其纳入。"
+msgstr "HOPE 整数状态代码在绘图前映射为可读标签。系统标记属于独立来源，默认排除；可通过工单来源切换开关将其纳入。"
 
 #: src/hope_live/web/chart_metadata.py:292
 msgid "Grievance tickets by status."
@@ -1853,9 +1780,7 @@ msgid ""
 "Not specified means the source status field was blank. The doughnut is used "
 "until resolution-time data is available, when it is replaced by Average "
 "Grievance Resolution Time by Category."
-msgstr ""
-"“未指定”表示源数据中的状态字段为空。在解决时长数据可用之前显示环形图，有数据"
-"后替换为“按类别划分的平均申诉处理时间”。"
+msgstr "“未指定”表示源数据中的状态字段为空。在解决时长数据可用之前显示环形图，有数据后替换为“按类别划分的平均申诉处理时间”。"
 
 #: src/hope_live/web/chart_metadata.py:302
 msgid "Average grievance resolution time by category."
@@ -1868,16 +1793,14 @@ msgid ""
 "is used as the closure proxy because HOPE does not expose a dedicated "
 "closure timestamp."
 msgstr ""
-"所选周期内创建的已关闭工单（状态 6）从创建到最后更新的平均天数，按类别分组。"
-"由于 HOPE 未提供专门的关闭时间戳，因此使用 updated_at 作为关闭时间替代值。"
+"所选周期内创建的已关闭工单（状态 6）从创建到最后更新的平均天数，按类别分组。由于 HOPE 未提供专门的关闭时间戳，因此使用 updated_at "
+"作为关闭时间替代值。"
 
 #: src/hope_live/web/chart_metadata.py:310
 msgid ""
 "Only closed tickets with both timestamps are included. The status doughnut "
 "is shown instead until resolution rows exist."
-msgstr ""
-"仅纳入同时具备两个时间戳的已关闭工单。在存在解决时长记录之前，改为显示状态环"
-"形图。"
+msgstr "仅纳入同时具备两个时间戳的已关闭工单。在存在解决时长记录之前，改为显示状态环形图。"
 
 #: src/hope_live/web/chart_metadata.py:315
 msgid "Grievance tickets by priority."
@@ -1892,9 +1815,7 @@ msgstr "按所选周期和国家的优先级统计工单数量。"
 msgid ""
 "Priority is an optional field in HOPE, so many tickets have none; these are "
 "reported as Not Set (source value 0)."
-msgstr ""
-"优先级在 HOPE 中为选填字段，因此许多工单未设优先级；此类工单报告为“未设"
-"置”（源数据值为 0）。"
+msgstr "优先级在 HOPE 中为选填字段，因此许多工单未设优先级；此类工单报告为“未设置”（源数据值为 0）。"
 
 #: src/hope_live/web/chart_metadata.py:324
 msgid "Grievance tickets by category."
@@ -1920,19 +1841,17 @@ msgid ""
 "Counts tickets by the subcategory value (stored as issue_type in HOPE) for "
 "categories that define subcategories: Data Change, Sensitive Grievance, "
 "Grievance Complaint and Needs Adjudication."
-msgstr ""
-"针对定义了子类别的类别（数据变更、敏感申诉、申诉和需裁决），按子类别值（在 "
-"HOPE 中存储为 issue_type）统计工单数量。"
+msgstr "针对定义了子类别的类别（数据变更、敏感申诉、申诉和需裁决），按子类别值（在 HOPE 中存储为 issue_type）统计工单数量。"
 
 #: src/hope_live/web/chart_metadata.py:338
 msgid ""
 "The chart shows the top 10 subcategories. Payment Verification, feedback, "
-"referral, system-flagging and beneficiary categories have no subcategory and "
-"are excluded, so the chart total is lower than total tickets. HOPE calls "
+"referral, system-flagging and beneficiary categories have no subcategory and"
+" are excluded, so the chart total is lower than total tickets. HOPE calls "
 "this field Subcategory."
 msgstr ""
-"图表显示排名前 10 的子类别。付款核查、反馈、转介、系统标记和受益人类别没有子"
-"类别，因此被排除，图表总计低于工单总数。HOPE 将此字段称为“子类别”。"
+"图表显示排名前 10 的子类别。付款核查、反馈、转介、系统标记和受益人类别没有子类别，因此被排除，图表总计低于工单总数。HOPE "
+"将此字段称为“子类别”。"
 
 #: src/hope_live/web/chart_metadata.py:345
 msgid ""
@@ -1942,11 +1861,9 @@ msgstr "按国家分列的申诉工单，分为已关闭/已解决和开启/处�
 #: src/hope_live/web/chart_metadata.py:348
 msgid ""
 "Uses the same ticket base as the grievance timeline, grouped by business "
-"area country. Each bar is the stacked total of closed/resolved and open/"
-"active tickets."
-msgstr ""
-"采用与申诉时间线相同的工单基准，并按业务区域国家分组。每个柱状条为已关闭/已解"
-"决与开启/处理中工单的堆叠总计。"
+"area country. Each bar is the stacked total of closed/resolved and "
+"open/active tickets."
+msgstr "采用与申诉时间线相同的工单基准，并按业务区域国家分组。每个柱状条为已关闭/已解决与开启/处理中工单的堆叠总计。"
 
 #: src/hope_live/web/chart_metadata.py:351
 msgid ""
@@ -1958,9 +1875,7 @@ msgstr "显示该周期内有工单的所有国家；较长的国家名称在坐
 msgid ""
 "Global delivery over time: cash disbursed and the number of individuals, "
 "families, children and social workers reached."
-msgstr ""
-"随时间变化的全球发放情况：已发放现金金额以及受益的个人、家庭、儿童和社会工作"
-"者数量。"
+msgstr "随时间变化的全球发放情况：已发放现金金额以及受益的个人、家庭、儿童和社会工作者数量。"
 
 #: src/hope_live/web/chart_metadata.py:361
 msgid ""
@@ -1972,12 +1887,10 @@ msgstr "由国家报告汇总的 HOPE 付款与家庭登记数据。"
 msgid ""
 "Cash sums delivered quantity in USD. Individuals sums the registered "
 "household size of reached households; Families counts those households; "
-"Children sums the children recorded in household composition; Social Workers "
-"counts frontline workers reached through social-worker programmes."
+"Children sums the children recorded in household composition; Social Workers"
+" counts frontline workers reached through social-worker programmes."
 msgstr ""
-"“现金”汇总已发放美元金额。“个人”汇总受益家庭的登记家庭规模；“家庭”统计受益家"
-"庭户数；“儿童”汇总家庭构成中记录的儿童人数；“社会工作者”统计通过社会工作者项"
-"目受益的一线工作人员数量。"
+"“现金”汇总已发放美元金额。“个人”汇总受益家庭的登记家庭规模；“家庭”统计受益家庭户数；“儿童”汇总家庭构成中记录的儿童人数；“社会工作者”统计通过社会工作者项目受益的一线工作人员数量。"
 
 #: src/hope_live/web/chart_metadata.py:370
 msgid ""
@@ -1991,12 +1904,10 @@ msgstr "按项目部门分列的已发放现金援助占比。"
 
 #: src/hope_live/web/chart_metadata.py:377
 msgid ""
-"Sums delivered quantity in USD for the selected year and country, grouped by "
-"programme sector. The chart shows the largest sectors and groups the "
+"Sums delivered quantity in USD for the selected year and country, grouped by"
+" programme sector. The chart shows the largest sectors and groups the "
 "remainder as Other."
-msgstr ""
-"按项目部门汇总所选年份和国家的已发放美元金额。图表展示主要部门，其余归入“其"
-"他”。"
+msgstr "按项目部门汇总所选年份和国家的已发放美元金额。图表展示主要部门，其余归入“其他”。"
 
 #: src/hope_live/web/chart_metadata.py:381
 msgid "Percentages are of total cash delivered in the selected scope."
@@ -2008,12 +1919,10 @@ msgstr "按发放方式分列的已发放现金援助占比。"
 
 #: src/hope_live/web/chart_metadata.py:387
 msgid ""
-"Sums delivered quantity in USD for the selected year and country, grouped by "
-"delivery mechanism. The chart shows the largest mechanisms and groups the "
+"Sums delivered quantity in USD for the selected year and country, grouped by"
+" delivery mechanism. The chart shows the largest mechanisms and groups the "
 "remainder as Other."
-msgstr ""
-"按发放方式汇总所选年份和国家的已发放美元金额。图表展示主要发放方式，其余归"
-"入“其他”。"
+msgstr "按发放方式汇总所选年份和国家的已发放美元金额。图表展示主要发放方式，其余归入“其他”。"
 
 #: src/hope_live/web/chart_metadata.py:391
 msgid ""
@@ -2037,17 +1946,13 @@ msgid ""
 "Sums the children recorded in the composition of reached households. A "
 "household is counted when it has at least one qualifying payment in the "
 "period; the children count follows the household's recorded composition."
-msgstr ""
-"汇总受益家庭构成中记录的儿童人数。家庭在周期内至少有一笔合格付款时即予计入；"
-"儿童人数依据家庭登记构成统计。"
+msgstr "汇总受益家庭构成中记录的儿童人数。家庭在周期内至少有一笔合格付款时即予计入；儿童人数依据家庭登记构成统计。"
 
 #: src/hope_live/web/chart_metadata.py:402
 msgid ""
 "Where household composition or children's dates of birth are missing, the "
 "figure is understated. This is not an estimate of all children in need."
-msgstr ""
-"若家庭构成或儿童出生日期缺失，该数值会偏低。此数据并非对所有受困儿童总数的估"
-"算。"
+msgstr "若家庭构成或儿童出生日期缺失，该数值会偏低。此数据并非对所有受困儿童总数的估算。"
 
 #: src/hope_live/web/chart_metadata.py:407
 msgid "Families with at least one qualifying payment in the selected period."
@@ -2058,9 +1963,7 @@ msgid ""
 "Counts reached households distinctly. Qualifying payments must belong to "
 "accepted, finished or closed payment plans; failed, removed, conflicted and "
 "excluded payments are not included."
-msgstr ""
-"对受益家庭进行去重统计。合格付款必须属于已接受、已完成或已关闭的付款计划；失"
-"败、已移除、冲突及已排除的付款不计入内。"
+msgstr "对受益家庭进行去重统计。合格付款必须属于已接受、已完成或已关闭的付款计划；失败、已移除、冲突及已排除的付款不计入内。"
 
 #: src/hope_live/web/chart_metadata.py:415
 msgid ""
@@ -2075,11 +1978,9 @@ msgstr "当前数据中通过家庭项目受益的总人数。"
 #: src/hope_live/web/chart_metadata.py:423
 msgid ""
 "Sums the registered household size of reached households. A household is "
-"counted when it has at least one qualifying payment in the period, using the "
-"delivery date, then the entitlement date, then the payment status date."
-msgstr ""
-"汇总受益家庭的登记家庭规模。家庭在周期内至少有一笔合格付款时即予计入，日期依"
-"次采用发放日期、应享日期和付款状态日期。"
+"counted when it has at least one qualifying payment in the period, using the"
+" delivery date, then the entitlement date, then the payment status date."
+msgstr "汇总受益家庭的登记家庭规模。家庭在周期内至少有一笔合格付款时即予计入，日期依次采用发放日期、应享日期和付款状态日期。"
 
 #: src/hope_live/web/chart_metadata.py:427
 msgid ""
@@ -2095,8 +1996,7 @@ msgstr "当前数据中直接发放给受益人的现金金额。"
 msgid ""
 "Sums delivered quantity in USD, grouped by sector to avoid double counting. "
 "Entitlement quantity is used only when a delivery amount is not recorded."
-msgstr ""
-"按部门汇总已发放美元金额以避免重复计算。仅在未记录发放金额时才采用应享金额。"
+msgstr "按部门汇总已发放美元金额以避免重复计算。仅在未记录发放金额时才采用应享金额。"
 
 #: src/hope_live/web/chart_metadata.py:436
 msgid ""
@@ -2124,7 +2024,8 @@ msgid "Frontline social workers assisted through social-worker programmes."
 msgstr "通过社会工作者项目获得支持的一线社会工作者。"
 
 #: src/hope_live/web/chart_metadata.py:449
-msgid "HOPE social-worker programme records — country report demographic feed."
+msgid ""
+"HOPE social-worker programme records — country report demographic feed."
 msgstr "HOPE 社会工作者项目记录——国家报告人口统计数据流。"
 
 #: src/hope_live/web/chart_metadata.py:451
@@ -2132,14 +2033,12 @@ msgid ""
 "Sums the beneficiaries recorded for social-worker programmes. In these "
 "programmes each record represents one worker, so the beneficiary total is "
 "the workforce count."
-msgstr ""
-"汇总社会工作者项目登记的受益人数量。在此类项目中，每条记录代表一名工作人员，"
-"因此受益人总数即工作人员数量。"
+msgstr "汇总社会工作者项目登记的受益人数量。在此类项目中，每条记录代表一名工作人员，因此受益人总数即工作人员数量。"
 
 #: src/hope_live/web/chart_metadata.py:454
 msgid ""
-"Social-worker programmes are not part of household, children or persons-with-"
-"disabilities counts."
+"Social-worker programmes are not part of household, children or persons-"
+"with-disabilities counts."
 msgstr "社会工作者项目不计入家庭、儿童或残障人士统计数据。"
 
 #: src/hope_live/templates/pages/landing.html
@@ -2163,7 +2062,9 @@ msgid "ATM Card"
 msgstr "ATM 卡"
 
 #: src/hope_live/templates/includes/kpi_card.html
-msgid "Disclaimer: All figures shown are indicative only and may vary due to rounding"
+msgid ""
+"Disclaimer: All figures shown are indicative only and may vary due to "
+"rounding"
 msgstr "免责声明：所示数据仅供参考，因四舍五入可能存在差异"
 
 #: src/hope_live/templates/includes/methodology_panel.html
@@ -2223,23 +2124,32 @@ msgid "Total payment volume = Delivered + Outstanding + Other statuses."
 msgstr "支付总额 = 已交付 + 未支付 + 其他状态。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
-msgid "Delivered = Total amount paid card. Outstanding = Outstanding payments card."
+msgid ""
+"Delivered = Total amount paid card. Outstanding = Outstanding payments card."
 msgstr "已交付 = “已发放总金额”卡片。未支付 = “待发放款项”卡片。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
-msgid "Estimated reconciled = Delivered × reconciliation rate. Awaiting reconciliation = Delivered − estimated reconciled."
+msgid ""
+"Estimated reconciled = Delivered × reconciliation rate. Awaiting "
+"reconciliation = Delivered − estimated reconciled."
 msgstr "对账估算 = 已交付 × 对账率。待对账 = 已交付 − 对账估算。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
-msgid "Delivered and Outstanding are the actual payment-status segments. In Amount (USD), they match the Total amount paid and Outstanding payments cards."
+msgid ""
+"Delivered and Outstanding are the actual payment-status segments. In Amount "
+"(USD), they match the Total amount paid and Outstanding payments cards."
 msgstr "“已交付”和“未支付”是实际支付状态的两个部分。在“金额（USD）”模式下，它们分别对应“已发放总金额”和“待发放款项”卡片。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
-msgid "Estimated as Delivered × the reconciliation rate from the completion dashboard. This is not a financial payment status."
+msgid ""
+"Estimated as Delivered × the reconciliation rate from the completion "
+"dashboard. This is not a financial payment status."
 msgstr "按“已交付 × 完成情况仪表板中的对账率”估算。这不是财务支付状态。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
-msgid "How the selected payments move from total volume to delivered and estimated reconciliation."
+msgid ""
+"How the selected payments move from total volume to delivered and estimated "
+"reconciliation."
 msgstr "所选付款如何从总金额流转到已交付和估算对账。"
 
 #: src/hope_live/templates/includes/methodology_panel.html
@@ -2247,5 +2157,183 @@ msgid "No methodology notes are available for this page."
 msgstr "此页面暂无方法说明。"
 
 #: src/hope_live/templates/pages/dashboard.html
-msgid "In Amount (USD), Delivered = Total amount paid card and Outstanding = Outstanding payments card."
+msgid ""
+"In Amount (USD), Delivered = Total amount paid card and Outstanding = "
+"Outstanding payments card."
 msgstr "在“金额（USD）”模式下，已交付 = “已发放总金额”卡片，未支付 = “待发放款项”卡片。"
+
+msgid ""
+"Combines the undelivered remainder of Partially Distributed payments "
+"(entitlement minus delivered) with entitlement USD for Force failed, "
+"Transaction Erroneous and Not Distributed payments. Manually Cancelled is "
+"excluded."
+msgstr "合并部分发放付款的未发放余额（应享减已发放）以及强制失败、交易错误和未分配付款的应享美元金额。手动取消已排除。"
+
+msgid "Completion-feed rate, separate from the financial delivery rate."
+msgstr "来自完成数据流的比率，独立于财务发放率。"
+
+msgid "Consistent with Outstanding on the Financial overview."
+msgstr "与财务概览中的待发放款项保持一致。"
+
+msgid ""
+"Counts payment records across all non-paid financial statuses (SENT TO "
+"PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses)."
+msgstr "统计所有未支付财务状态（已发送至支付网关、已发送至金融服务提供商、待处理及其他非失败状态）的付款记录数。"
+
+msgid ""
+"Counts payment records in Distribution Successful, Partially Distributed and"
+" Transaction Successful statuses."
+msgstr "统计处于发放成功、部分发放及交易成功状态的付款记录数。"
+
+msgid ""
+"Delivered and Outstanding are the actual payment-status segments. In Amount "
+"(USD), they match the Total amount paid and Outstanding payments cards; in "
+"Payments count, they match Paid payments and Outstanding payment records."
+msgstr ""
+"“已发放”和“待发放”为实际付款状态分段。在金额（美元）模式下对应已发放总金额与待发放款项卡片；在付款笔数模式下对应已支付付款笔数与待发放付款记录数卡片。"
+
+msgid ""
+"Delivered and Outstanding match the headline cards; reconciliation is an "
+"estimate."
+msgstr "已发放与待发放与顶部卡片一致；对账为估算值。"
+
+msgid ""
+"Delivered and outstanding payments plus a separate reconciliation estimate."
+msgstr "已发放与待发放付款及独立的对账估算。"
+
+msgid "Delivered payments and amounts reconciled in the period."
+msgstr "周期内已发放并完成对账的付款及金额。"
+
+msgid "Entitlement amount for all non-paid financial statuses."
+msgstr "所有未支付财务状态的应享金额。"
+
+msgid "Estimated reconciled = Delivered × reconciliation rate."
+msgstr "估算已对账 = 已发放 × 对账率。"
+
+msgid ""
+"Green is Reconciled, amber is Pending Reconciliation and red is Unsuccessful"
+" delivery."
+msgstr "绿色表示已对账，琥珀色表示待对账，红色表示未成功发放。"
+
+msgid ""
+"In Amount (USD), Delivered = Total amount paid card and Outstanding = "
+"Outstanding payments card. In Payments count, Delivered = Paid payments card"
+" and Outstanding = Outstanding payment records card."
+msgstr ""
+"在金额（美元）模式下，已发放 = 已发放总金额卡片，待发放 = 待发放款项卡片；在付款笔数模式下，已发放 = 已支付付款笔数卡片，待发放 = "
+"待发放付款记录数卡片。"
+
+msgid "In Payments count mode, counts failed and not-delivered records only."
+msgstr "在付款笔数模式下，仅统计失败和未发放的记录。"
+
+msgid "Matches Delivered in Payments count mode."
+msgstr "与付款笔数模式下的“已发放”一致。"
+
+msgid "Matches Outstanding in Amount (USD) mode."
+msgstr "与金额（美元）模式下的“待发放”一致。"
+
+msgid "Matches Outstanding in Payments count mode."
+msgstr "与付款笔数模式下的“待发放”一致。"
+
+msgid "Outstanding payment records"
+msgstr "待发放付款记录数"
+
+msgid "Paid payments"
+msgstr "已支付付款笔数"
+
+msgid "Partially delivered payments are counted once here."
+msgstr "部分发放的付款仅在此处计入一次。"
+
+msgid "Payment records contributing to Outstanding payments."
+msgstr "计入待发放款项的付款记录数。"
+
+msgid "Payment records contributing to Total amount paid."
+msgstr "计入已发放总金额的付款记录数。"
+
+msgid "Payments awaiting delivery or reconciliation."
+msgstr "等待发放或对账的付款。"
+
+msgid ""
+"Reconciled divided by Reconciled plus Pending Reconciliation plus "
+"Unsuccessful delivery."
+msgstr "已对账除以（已对账 + 待对账 + 未成功发放）。"
+
+msgid ""
+"Reconciled uses delivered USD for fully and partially delivered payments. "
+"Pending Reconciliation uses entitlement USD for Sent to FSP, Sent to Payment"
+" Gateway, Pending and other active statuses. Unsuccessful delivery combines "
+"the undelivered remainder of partial payments (entitlement minus delivered) "
+"with entitlement USD for Force failed, Transaction Erroneous and Not "
+"Distributed payments. Manually Cancelled payments are excluded."
+msgstr ""
+"“已对账”采用全额和部分发放付款的已发放美元金额；“待对账”采用已发送至金融服务提供商、支付网关、待处理及其他活跃状态的应享美元金额；“未成功发放”合并部分发放的未发放余额（应享减已发放）以及强制失败、交易错误和未分配付款的应享美元金额。手动取消的付款已排除。"
+
+msgid ""
+"Reconciled, pending reconciliation and unsuccessful delivery by country."
+msgstr "按国家分列的已对账、待对账与未成功发放情况。"
+
+msgid ""
+"Reconciled, pending reconciliation and unsuccessful delivery over time."
+msgstr "随时间变化的已对账、待对账与未成功发放情况。"
+
+msgid ""
+"Reconciliation rate is Reconciled divided by Reconciled plus Pending "
+"Reconciliation plus Unsuccessful delivery. Delivery success rate is paid "
+"divided by paid plus outstanding in the financial feed. Only countries in "
+"both feeds are shown."
+msgstr ""
+"对账率等于已对账除以（已对账 + 待对账 + 未成功发放）。发放成功率等于财务数据流中已支付除以（已支付 + "
+"待发放）。仅显示同时存在于两个数据流中的国家。"
+
+msgid "Share of non-cancelled payments reconciled."
+msgstr "未取消付款的已对账比例。"
+
+msgid ""
+"Sums delivered USD and payment counts for Distribution Successful, "
+"Transaction Successful and Partially Distributed payments."
+msgstr "汇总发放成功、交易成功和部分发放付款的已发放美元金额和付款笔数。"
+
+msgid ""
+"Sums entitlement USD and payment counts for Sent to FSP, Sent to Payment "
+"Gateway, Pending and other active non-failed statuses."
+msgstr "汇总已发送至金融服务提供商、支付网关、待处理及其他活跃非失败状态的应享美元金额和付款笔数。"
+
+msgid ""
+"Sums entitlement USD for SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING and "
+"all other non-failed statuses under the active filters."
+msgstr "在当前筛选条件下汇总已发送至支付网关、已发送至金融服务提供商、待处理及所有其他非失败状态的应享美元金额。"
+
+msgid ""
+"Sums entitlement USD for all non-paid statuses in the financial feed (SENT "
+"TO PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses), "
+"grouped by country."
+msgstr "按国家汇总财务数据流中所有未支付状态（已发送至支付网关、已发送至金融服务提供商、待处理及其他非失败状态）的应享美元金额。"
+
+msgid ""
+"Top 10 countries by the active metric plus Other for the remaining "
+"countries. Absolute values is the default; 100% share shows each country's "
+"split as percentages."
+msgstr "按当前指标显示前 10 个国家及“其他”汇总项。默认显示绝对值；100% 占比模式以百分比显示各国构成。"
+
+msgid "Total payment volume = Delivered + Outstanding."
+msgstr "付款总量 = 已发放 + 待发放。"
+
+msgid ""
+"Total payment volume is Delivered plus Outstanding. Delivered uses delivered"
+" USD for Distribution Successful, Partially Distributed and Transaction "
+"Successful. Outstanding uses entitlement USD for all other non-failed "
+"statuses. Estimated reconciled is Delivered multiplied by the completion "
+"reconciliation rate."
+msgstr ""
+"付款总量等于已发放加待发放。已发放采用发放成功、部分发放及交易成功状态的实际发放美元金额；待发放采用所有其他非失败状态的应享美元金额。估算已对账为已发放量乘以完成对账率。"
+
+msgid "Undelivered amounts and failed or not-delivered payments."
+msgstr "未发放金额以及失败或未分配的付款。"
+
+msgid "Unsuccessful delivery"
+msgstr "未成功发放"
+
+msgid ""
+"Uses the same status split as the reconciliation timeline, stacked by "
+"country."
+msgstr "采用与对账时间线相同的状态划分，按国家堆叠显示。"

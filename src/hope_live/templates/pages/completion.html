@@ -53,7 +53,7 @@
     </div>
 
     <!-- Stats Cards (Headline KPIs - Above Timeline!) -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-3.5">
         <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-green flex items-center justify-between gap-3 min-h-[92px]">
             <div class="min-w-0">
                 <h3 id="reconciled-card-title" class="text-black/60 text-xs font-bold">{% translate "Reconciled payments" %}</h3>
@@ -72,6 +72,17 @@
             </div>
             <span class="w-9 h-9 shrink-0 rounded bg-unicef-yellow text-black flex items-center justify-center">
                 {% icon "rotate-ccw" "h-4 w-4" %}
+            </span>
+        </div>
+        <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-red flex items-center justify-between gap-3 min-h-[92px]">
+            <div class="min-w-0">
+                <h3 id="unsuccessful-card-title" class="text-black/60 text-xs font-bold">{% translate "Unsuccessful delivery" %}</h3>
+                <p id="total-unsuccessful-delivery" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">0</p>
+                <p id="unsuccessful-delivery-breakdown" class="text-[11px] text-black/60 mt-1 leading-tight"></p>
+                {% chart_info "completion.kpi_unsuccessful" %}
+            </div>
+            <span class="w-9 h-9 shrink-0 rounded bg-unicef-red text-white flex items-center justify-center">
+                {% icon "x" "h-4 w-4" %}
             </span>
         </div>
         <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-blue flex justify-between items-center min-h-[92px]">

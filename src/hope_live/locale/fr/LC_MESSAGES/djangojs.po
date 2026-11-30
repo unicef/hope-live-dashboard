@@ -769,3 +769,18 @@ msgstr "Télécharger en PNG"
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No matching results"
 msgstr "Aucun résultat correspondant"
+
+msgid "Not delivered"
+msgstr "Non versé"
+
+msgid "Partial remainder"
+msgstr "Solde partiel"
+
+msgid "Unsuccessful"
+msgstr "Échoué"
+
+msgid "Unsuccessful delivery"
+msgstr "Versement non abouti"
+
+msgid "Unsuccessful delivery (USD)"
+msgstr "Versement non abouti (USD)"

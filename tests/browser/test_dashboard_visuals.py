@@ -33,7 +33,7 @@ def clear_aggregate_api_cache():
 def financial_aggregates(db):
     year = datetime.datetime.now().year
     countries = ["kenya", "somalia", "nigeria", "ukraine", "bangladesh"]
-    # Current year sector
+    # Current year sector and matching status rows
     for i, country in enumerate(countries):
         FinancialAggregateFactory(
             date=datetime.date(year, 1, i + 1),
@@ -44,7 +44,17 @@ def financial_aggregates(db):
             total_usd=10000,
             payment_count=5,
         )
-    # Previous year sector
+        FinancialAggregateFactory(
+            date=datetime.date(year, 1, i + 1),
+            time_grain="daily",
+            country_slug=country,
+            dimension_type="status",
+            dimension_value="DISTRIBUTION SUCCESSFUL",
+            total_usd=10000,
+            entitlement_usd=10000,
+            payment_count=5,
+        )
+    # Previous year sector and matching status rows
     for i, country in enumerate(countries):
         FinancialAggregateFactory(
             date=datetime.date(year - 1, 1, i + 1),
@@ -53,6 +63,16 @@ def financial_aggregates(db):
             dimension_type="sector",
             dimension_value=f"Health-{i}",
             total_usd=20000,
+            payment_count=10,
+        )
+        FinancialAggregateFactory(
+            date=datetime.date(year - 1, 1, i + 1),
+            time_grain="daily",
+            country_slug=country,
+            dimension_type="status",
+            dimension_value="DISTRIBUTION SUCCESSFUL",
+            total_usd=20000,
+            entitlement_usd=20000,
             payment_count=10,
         )
     # Additional dimensions (program, delivery_type, financial_service_provider)
@@ -446,7 +466,7 @@ def test_country_filter_is_available_on_dashboards(  # noqa: PLR0917
     browser.open("/dashboard/")
     browser.wait_for_element_visible("#country-filter option[value='kenya']")
     browser.select_option_by_value("#country-filter", "kenya")
-    browser.assert_text("5", "#total-payments")
+    browser.assert_text("5", "#paid-payments")
 
     # The country filter survives navigation to another dashboard.
     browser.open("/demographic/")
@@ -468,7 +488,9 @@ def test_financial_dashboard_loads(browser, financial_aggregates):
     browser.wait_for_element_visible("#country-chart canvas")
     browser.wait_for_element_visible("#outstanding-country-chart canvas")
     browser.wait_for_element_visible("#total-amount-paid")
-    browser.wait_for_element_visible("#total-payments")
+    browser.wait_for_element_visible("#paid-payments")
+    browser.wait_for_element_visible("#outstanding-payments")
+    browser.wait_for_element_visible("#outstanding-payment-records")
     browser.wait_for_element_visible("#delivery-chart canvas")
     browser.wait_for_element_visible("#region-chart canvas")
     browser.wait_for_element_visible("#program-chart canvas")
@@ -497,14 +519,15 @@ def test_financial_dashboard_loads(browser, financial_aggregates):
     assert browser.get_text("#data-as-of") != "—"
 
     # Assert current year totals (default "This Year" preset)
-    browser.assert_text("25", "#total-payments")
+    browser.assert_text("25", "#paid-payments")
+    browser.assert_text("0", "#outstanding-payment-records")
 
     # Apply a custom period covering the previous year
     prev_year = datetime.datetime.now().year - 1
     _apply_custom_range(browser, f"{prev_year}-01-01", f"{prev_year}-12-31")
 
     # Wait and assert updated previous year totals
-    browser.wait_for_text_visible("50", "#total-payments")
+    browser.wait_for_text_visible("50", "#paid-payments")
 
 
 def test_demographic_dashboard_loads(browser, demographic_aggregates, financial_aggregates):
@@ -743,19 +766,19 @@ def test_financial_dashboard_cohort_toggle_and_pipeline(browser, financial_aggre
     browser.login_as_user()
     browser.open("/dashboard/")
     browser.wait_for_element_visible("#time-filter-container")
-    browser.wait_for_element_visible("#total-payments")
+    browser.wait_for_element_visible("#paid-payments")
     browser.wait_for_element_visible("#pipeline-delivered")
 
-    # All cohorts: standard (25) plus social-worker (14) sector rows
-    browser.wait_for_text_visible("39", "#total-payments")
+    # All cohorts: standard (25) plus social-worker (14) paid status rows
+    browser.wait_for_text_visible("39", "#paid-payments")
 
     # Social-worker cohort narrows the totals (and the pipeline funnel follows it)
     browser.click('.cohort-tab[data-cohort="SOCIAL"]')
-    browser.wait_for_text_visible("14", "#total-payments")
+    browser.wait_for_text_visible("14", "#paid-payments")
 
     # Back to all cohorts
     browser.click('.cohort-tab[data-cohort="ALL"]')
-    browser.wait_for_text_visible("39", "#total-payments")
+    browser.wait_for_text_visible("39", "#paid-payments")
 
 
 def test_demographic_dashboard_cohort_toggle(browser, demographic_aggregates, financial_aggregates):
@@ -786,7 +809,7 @@ def test_completion_rates_chart_loads(browser, completion_aggregates, financial_
     for i, country in enumerate(["kenya", "somalia", "nigeria", "ukraine", "bangladesh"]):
         for status, count in [("DISTRIBUTION SUCCESSFUL", 80 + i), ("PENDING", 20 - i)]:
             FinancialAggregateFactory(
-                date=datetime.date(year, 1, i + 1),
+                date=datetime.date(year, 1, 10 + i),
                 time_grain="daily",
                 country_slug=country,
                 dimension_type="status",
@@ -905,7 +928,7 @@ def test_program_and_country_charts_use_top_ten_and_other(browser, db):
     browser.login_as_user()
     browser.open("/dashboard/")
     browser.wait_for_element_visible("#time-filter-container")
-    browser.wait_for_element_visible("#total-payments")
+    browser.wait_for_element_visible("#paid-payments")
     browser.wait_for_element_visible("#program-chart canvas")
     browser.wait_for_element_visible("#country-chart canvas")
 
@@ -1454,8 +1477,18 @@ def test_financial_pipeline_maps_cards_and_methodology(browser, db):
         dimension_type="status",
         dimension_value="PENDING",
         total_usd=0,
-        entitlement_usd=45_239_413,
-        payment_count=100,
+        entitlement_usd=40_239_413,
+        payment_count=75,
+    )
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="READY TO PAY",
+        total_usd=0,
+        entitlement_usd=5_000_000,
+        payment_count=25,
     )
     CompletionAggregateFactory(
         date=datetime.date(year, 1, 1),
@@ -1480,15 +1513,28 @@ def test_financial_pipeline_maps_cards_and_methodology(browser, db):
     browser.open("/dashboard/")
     browser.wait_for_element_visible("#pipeline-delivered")
     browser.wait_for_text("$269,270,193", "#total-amount-paid")
+    browser.wait_for_text("1,000", "#paid-payments")
     browser.wait_for_text("$45,239,413", "#outstanding-payments")
+    browser.wait_for_text("100", "#outstanding-payment-records")
     browser.wait_for_text("80.0%", "#pipeline-rate")
 
     browser.assert_text("$314,509,606", "#pipeline-total")
     browser.assert_text("$269,270,193", "#pipeline-delivered")
     browser.assert_text("$45,239,413", "#pipeline-outstanding")
-    browser.assert_text("$0", "#pipeline-other")
     browser.assert_text("$215,416,154", "#pipeline-reconciled")
-    browser.assert_text("$53,854,039", "#pipeline-awaiting")
+    browser.assert_element_absent("#pipeline-other")
+    browser.assert_element_absent("#pipeline-other-bar")
+    browser.assert_element_absent("#pipeline-awaiting")
+    browser.assert_element_absent("#pipeline-awaiting-bar")
+
+    # Payments-count mode aligns 1:1 with Paid payments and Outstanding payment records.
+    browser.click("#btn-payments")
+    browser.wait_for_text("1,100", "#pipeline-total")
+    browser.assert_text("1,000", "#pipeline-delivered")
+    browser.assert_text("100", "#pipeline-outstanding")
+    browser.assert_text("800", "#pipeline-reconciled")
+    browser.click("#btn-usd")
+    browser.wait_for_text("$314,509,606", "#pipeline-total")
 
     browser.assert_element_absent("[data-methodology-toggle]")
     browser.assert_element_absent("[data-methodology-panel]")
@@ -1506,6 +1552,94 @@ def test_financial_pipeline_maps_cards_and_methodology(browser, db):
         "return {panel: panel.getBoundingClientRect().left, sidebar: sidebar.getBoundingClientRect().right};"
     )
     assert geometry["panel"] >= geometry["sidebar"]
+
+
+def test_completion_unsuccessful_delivery_and_rates(browser, db):
+    """Programme Quality shows split unsuccessful delivery without double-counting partial payments."""
+    year = datetime.datetime.now().year
+    completion_rows = [
+        ("RECONCILED", 10, 9500),
+        ("OPEN", 4, 4000),
+        ("PARTIAL REMAINDER", 0, 500),
+        ("UNSUCCESSFUL", 2, 2000),
+        ("NOT DELIVERED", 1, 1000),
+    ]
+    for status, count, amount in completion_rows:
+        CompletionAggregateFactory(
+            date=datetime.date(year, 1, 1),
+            time_grain="daily",
+            country_slug="kenya",
+            dimension_type="status",
+            dimension_value=status,
+            payment_count=count,
+            total_usd=amount,
+        )
+    # Financial rows include an active non-paid status ("READY TO PAY") merged into Outstanding.
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="DISTRIBUTION SUCCESSFUL",
+        payment_count=8,
+        total_usd=8000,
+        entitlement_usd=8000,
+    )
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="READY TO PAY",
+        payment_count=2,
+        total_usd=0,
+        entitlement_usd=2000,
+    )
+
+    browser.login_as_user()
+    browser.open("/completion/")
+    browser.wait_for_element_visible("#total-unsuccessful-delivery")
+    browser.wait_for_element_visible("#completion-rates-chart canvas")
+
+    # Payments count mode: 10 reconciled, 4 pending, 3 unsuccessful (2 unsuccessful + 1 not delivered; partial=0).
+    browser.wait_for_text("10 (58.8% out of 17 total)", "#total-reconciled")
+    browser.assert_text("4 (23.5% out of 17 total)", "#total-opened")
+    browser.assert_text("3 (17.6% out of 17 total)", "#total-unsuccessful-delivery")
+    browser.assert_text("58.8%", "#completion-rate-text")
+    breakdown = browser.get_text("#unsuccessful-delivery-breakdown")
+    assert "Unsuccessful: 2" in breakdown
+    assert "Not delivered: 1" in breakdown
+    assert "Partial remainder" not in breakdown
+
+    # Timeline and country charts include the third red unsuccessful delivery series.
+    timeline_option = browser.execute_script(
+        "return echarts.getInstanceByDom(document.getElementById('time-focus-chart')).getOption();"
+    )
+    assert len(timeline_option["series"]) == 3
+    assert timeline_option["series"][2]["color"] == "#E2231A"
+
+    country_option = browser.execute_script(
+        "return echarts.getInstanceByDom(document.getElementById('status-country-chart')).getOption();"
+    )
+    assert len(country_option["series"]) == 3
+    assert country_option["series"][2]["color"] == "#E2231A"
+
+    # Reconciliation rate (series 0) includes unsuccessful delivery (10 / 17 = 58.8%),
+    # and Delivery success rate (series 1) includes merged non-paid financial statuses (8 / 10 = 80.0%).
+    rates_option = browser.execute_script(
+        "return echarts.getInstanceByDom(document.getElementById('completion-rates-chart')).getOption();"
+    )
+    assert rates_option["series"][0]["data"][0] == pytest.approx(58.8235, rel=1e-3)
+    assert rates_option["series"][1]["data"][0] == pytest.approx(80.0)
+
+    # Amount (USD) mode includes the partial remainder ($500) in Unsuccessful delivery ($3,500 / $17,000 = 20.6%).
+    browser.click("#btn-usd")
+    browser.wait_for_text("$3,500.00 (20.6% out of $17,000.00 total)", "#total-unsuccessful-delivery")
+    browser.assert_text("55.9%", "#completion-rate-text")
+    usd_breakdown = browser.get_text("#unsuccessful-delivery-breakdown")
+    assert "Partial remainder: $500.00" in usd_breakdown
+    assert "Unsuccessful: $2,000.00" in usd_breakdown
+    assert "Not delivered: $1,000.00" in usd_breakdown
 
 
 def test_every_dashboard_has_chart_methodology_without_a_page_drawer(browser):

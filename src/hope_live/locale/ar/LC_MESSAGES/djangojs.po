@@ -758,3 +758,18 @@ msgstr "تنزيل صورة PNG"
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No matching results"
 msgstr "لا توجد نتائج مطابقة"
+
+msgid "Not delivered"
+msgstr "غير مسلّم"
+
+msgid "Partial remainder"
+msgstr "المتبقي الجزئي"
+
+msgid "Unsuccessful"
+msgstr "غير ناجح"
+
+msgid "Unsuccessful delivery"
+msgstr "التسليم غير الناجح"
+
+msgid "Unsuccessful delivery (USD)"
+msgstr "التسليم غير الناجح (دولار أمريكي)"

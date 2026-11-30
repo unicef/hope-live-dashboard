@@ -768,3 +768,18 @@ msgstr "Скачать PNG"
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No matching results"
 msgstr "Совпадений не найдено"
+
+msgid "Not delivered"
+msgstr "Не доставлено"
+
+msgid "Partial remainder"
+msgstr "Недоставленный остаток"
+
+msgid "Unsuccessful"
+msgstr "Неуспешно"
+
+msgid "Unsuccessful delivery"
+msgstr "Неуспешная доставка"
+
+msgid "Unsuccessful delivery (USD)"
+msgstr "Неуспешная доставка (USD)"

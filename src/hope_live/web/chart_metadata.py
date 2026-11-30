@@ -27,19 +27,16 @@ CHART_INFO = {
         ),
     },
     "financial.pipeline": {
-        "definition": _("Payment status breakdown plus a separate reconciliation estimate."),
+        "definition": _("Delivered and outstanding payments plus a separate reconciliation estimate."),
         "source": _("HOPE payments and the completion reconciliation rate."),
         "method": _(
-            "Total payment volume is Delivered plus Outstanding plus other non-failed statuses. "
-            "Delivered uses delivered quantity for Distribution Successful, Partially Distributed "
-            "and Transaction Successful. Outstanding uses entitlement for SENT TO PAYMENT GATEWAY, "
-            "SENT TO FSP and PENDING only. Estimated reconciled is Delivered multiplied by the "
-            "reconciliation rate from the completion feed for the same period and cohort."
+            "Total payment volume is Delivered plus Outstanding. "
+            "Delivered uses delivered USD for Distribution Successful, Partially Distributed "
+            "and Transaction Successful. Outstanding uses entitlement USD for all other "
+            "non-failed statuses. Estimated reconciled is Delivered multiplied by the "
+            "completion reconciliation rate."
         ),
-        "note": _(
-            "The cards show Delivered and Outstanding actuals. Reconciliation is a separate "
-            "estimate from the completion feed; there is no reconciled financial status card."
-        ),
+        "note": _("Delivered and Outstanding match the headline cards; reconciliation is an estimate."),
     },
     "financial.sector": {
         "definition": _("Cash disbursed or payments by programme sector."),
@@ -104,10 +101,9 @@ CHART_INFO = {
         "definition": _("Outstanding payment amount by country, in USD."),
         "source": _("HOPE payments — country report financial feed (status dimension)."),
         "method": _(
-            "Sums entitlement USD for payments still in pending statuses (SENT TO PAYMENT GATEWAY, "
-            "SENT TO FSP, PENDING), grouped by country. Failed, not-delivered and partially "
-            "reconciled amounts are excluded by decision. Payments in successful statuses have "
-            "already been paid and are excluded."
+            "Sums entitlement USD for all non-paid statuses in the financial feed "
+            "(SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses), "
+            "grouped by country."
         ),
         "note": _(
             "Always shown in USD, independent of the amount/payment-count toggle. Top 10 "
@@ -230,44 +226,35 @@ CHART_INFO = {
     # Completion
     # ------------------------------------------------------------------
     "completion.timeline": {
-        "definition": _("Reconciled and still-open payments or amount over time."),
+        "definition": _("Reconciled, pending reconciliation and unsuccessful delivery over time."),
         "source": _("HOPE payments — country report completion feed."),
         "method": _(
-            "The completion feed maps Sent to Payment Gateway, Sent to FSP, Distribution Successful, "
-            "Partially Distributed and Transaction Successful payments to Reconciled. All other "
-            "non-failed statuses are Open/Pending Reconciliation. Only payments in accepted, "
-            "finished or closed plans are included; failed, removed and conflicted payments are "
-            "excluded. USD is entitlement USD."
+            "Reconciled uses delivered USD for fully and partially delivered payments. "
+            "Pending Reconciliation uses entitlement USD for Sent to FSP, Sent to Payment Gateway, "
+            "Pending and other active statuses. Unsuccessful delivery combines the undelivered "
+            "remainder of partial payments (entitlement minus delivered) with entitlement USD "
+            "for Force failed, Transaction Erroneous and Not Distributed payments. Manually "
+            "Cancelled payments are excluded."
         ),
-        "note": _(
-            "Reconciled is green and Pending Reconciliation is amber across the timeline and country charts. "
-            "The status mapping is applied when the report rows are loaded; Pending Reconciliation includes "
-            "pending and other non-reconciled statuses."
-        ),
+        "note": _("Green is Reconciled, amber is Pending Reconciliation and red is Unsuccessful delivery."),
     },
     "completion.country": {
-        "definition": _("Reconciled and still-open payments by country."),
+        "definition": _("Reconciled, pending reconciliation and unsuccessful delivery by country."),
         "source": _("HOPE payments — country report completion feed."),
-        "method": _(
-            "Uses the same completion base as the reconciliation timeline, grouped by business "
-            "area country. Each bar is the stacked total of reconciled and still-open values for "
-            "the active metric."
-        ),
+        "method": _("Uses the same status split as the reconciliation timeline, stacked by country."),
         # xgettext:no-python-format
         "note": _(
             "Top 10 countries by the active metric plus Other for the remaining countries. "
-            "Absolute values is the default; 100% share shows each country's reconciled and "
-            "pending split as percentages."
+            "Absolute values is the default; 100% share shows each country's split as percentages."
         ),
     },
     "completion.rates": {
         "definition": _("Reconciliation and delivery success rates by country."),
         "source": _("HOPE payments — financial and completion feeds."),
         "method": _(
-            "Reconciliation rate is reconciled divided by reconciled plus pending reconciliation in the "
-            "completion feed. Delivery success rate is successful statuses divided by successful "
-            "plus pending statuses in the financial feed. Only countries present in both feeds "
-            "are shown."
+            "Reconciliation rate is Reconciled divided by Reconciled plus Pending Reconciliation "
+            "plus Unsuccessful delivery. Delivery success rate is paid divided by paid plus "
+            "outstanding in the financial feed. Only countries in both feeds are shown."
         ),
         # xgettext:no-python-format
         "note": _(
@@ -492,27 +479,32 @@ CHART_INFO.update(
             ),
             "note": _("This is the Delivered amount, not the reconciled amount."),
         },
-        "financial.kpi_payment_records": {
-            "definition": _("Number of payment records in the selected period and filters."),
+        "financial.kpi_paid_payments": {
+            "definition": _("Payment records contributing to Total amount paid."),
             "source": _("HOPE payments — country report financial feed."),
             "method": _(
-                "Counts payment records once from the active breakdown: sector by default, "
-                "programme, delivery mechanism or FSP when one of those filters is active."
+                "Counts payment records in Distribution Successful, Partially Distributed "
+                "and Transaction Successful statuses."
             ),
-            "note": _(
-                "Not payment plans, unique recipients, or only completed payments. Do not add "
-                "this count across different breakdowns."
-            ),
+            "note": _("Matches Delivered in Payments count mode."),
         },
         "financial.kpi_outstanding": {
-            "definition": _("Entitlement amount for payments still pending."),
+            "definition": _("Entitlement amount for all non-paid financial statuses."),
             "source": _("HOPE payments — country report financial feed."),
             "method": _(
-                "Sums entitlement USD for SENT TO PAYMENT GATEWAY, SENT TO FSP and PENDING "
-                "statuses under the selected period, country and cohort. Failed, not-delivered "
-                "and partially reconciled amounts are excluded."
+                "Sums entitlement USD for SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING "
+                "and all other non-failed statuses under the active filters."
             ),
-            "note": _("This is the Outstanding amount in the payment pipeline, not a failure rate."),
+            "note": _("Matches Outstanding in Amount (USD) mode."),
+        },
+        "financial.kpi_outstanding_records": {
+            "definition": _("Payment records contributing to Outstanding payments."),
+            "source": _("HOPE payments — country report financial feed."),
+            "method": _(
+                "Counts payment records across all non-paid financial statuses "
+                "(SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses)."
+            ),
+            "note": _("Matches Outstanding in Payments count mode."),
         },
         "demographic.kpi_individuals": {
             "definition": _("People reached through standard household programmes in the period."),
@@ -536,22 +528,38 @@ CHART_INFO.update(
             "note": _("Some programmes do not collect disability data, so this is a minimum."),
         },
         "completion.kpi_reconciled": {
-            "definition": _("Payments or amount with reconciliation status Reconciled in the period."),
+            "definition": _("Delivered payments and amounts reconciled in the period."),
             "source": _("HOPE payments — country report completion feed."),
-            "method": _("Sums the active metric for rows whose reconciliation status is RECONCILED."),
-            "note": _("Uses the completion reconciliation status, not the financial delivery status."),
+            "method": _(
+                "Sums delivered USD and payment counts for Distribution Successful, "
+                "Transaction Successful and Partially Distributed payments."
+            ),
+            "note": _("Partially delivered payments are counted once here."),
         },
         "completion.kpi_pending": {
-            "definition": _("Payments or amount with reconciliation status Open in the period."),
+            "definition": _("Payments awaiting delivery or reconciliation."),
             "source": _("HOPE payments — country report completion feed."),
-            "method": _("Sums the active metric for rows whose reconciliation status is OPEN or PENDING."),
-            "note": _("Pending Reconciliation covers all non-reconciled statuses in the completion feed."),
+            "method": _(
+                "Sums entitlement USD and payment counts for Sent to FSP, Sent to Payment Gateway, "
+                "Pending and other active non-failed statuses."
+            ),
+            "note": _("Consistent with Outstanding on the Financial overview."),
+        },
+        "completion.kpi_unsuccessful": {
+            "definition": _("Undelivered amounts and failed or not-delivered payments."),
+            "source": _("HOPE payments — country report completion feed."),
+            "method": _(
+                "Combines the undelivered remainder of Partially Distributed payments "
+                "(entitlement minus delivered) with entitlement USD for Force failed, "
+                "Transaction Erroneous and Not Distributed payments. Manually Cancelled is excluded."
+            ),
+            "note": _("In Payments count mode, counts failed and not-delivered records only."),
         },
         "completion.kpi_rate": {
-            "definition": _("Share of completion-feed records that are reconciled."),
+            "definition": _("Share of non-cancelled payments reconciled."),
             "source": _("HOPE payments — country report completion feed."),
-            "method": _("Reconciled divided by Reconciled plus Pending Reconciliation for the active metric."),
-            "note": _("This is a completion-feed rate, not the financial delivery success rate."),
+            "method": _("Reconciled divided by Reconciled plus Pending Reconciliation plus Unsuccessful delivery."),
+            "note": _("Completion-feed rate, separate from the financial delivery rate."),
         },
         "grievance.kpi_total": {
             "definition": _("Grievance tickets in the selected period and source."),
@@ -669,16 +677,19 @@ CHART_GUIDANCE = {
             "Delivered segment of the payment pipeline."
         ),
     },
-    "financial.kpi_payment_records": {
-        "formula": _("Count payment records once from the active breakdown; sector is the default."),
-        "how_to_read": _("Not unique recipients, payment plans, or only completed payments."),
+    "financial.kpi_paid_payments": {
+        "formula": _(
+            "Count payment records for Distribution Successful + Partially Distributed + Transaction Successful."
+        ),
+        "how_to_read": _("Matches Delivered in Payments count mode."),
     },
     "financial.kpi_outstanding": {
-        "formula": _("Sum entitlement USD for SENT TO PAYMENT GATEWAY + SENT TO FSP + PENDING statuses."),
-        "how_to_read": _(
-            "This is the Outstanding amount in the payment pipeline. Failed, not-delivered "
-            "and partially reconciled amounts are excluded."
-        ),
+        "formula": _("Sum entitlement USD for all non-paid statuses in the financial feed."),
+        "how_to_read": _("Matches Outstanding in the payment pipeline."),
+    },
+    "financial.kpi_outstanding_records": {
+        "formula": _("Count payment records for all non-paid statuses in the financial feed."),
+        "how_to_read": _("Matches Outstanding in Payments count mode."),
     },
     "financial.timeline": {
         "formula": _(
@@ -688,14 +699,11 @@ CHART_GUIDANCE = {
     },
     "financial.pipeline": {
         "formula": _(
-            "Total payment volume = Delivered + Outstanding + Other statuses. "
-            "Estimated reconciled = Delivered × reconciliation rate. "
-            "Awaiting reconciliation = Delivered − Estimated reconciled."
+            "Total payment volume = Delivered + Outstanding. Estimated reconciled = Delivered × reconciliation rate."
         ),
         "how_to_read": _(
-            "The payment-status breakdown is actual financial data. Reconciliation is a separate "
-            "estimate from the completion feed. The cards show Delivered and Outstanding; there "
-            "is no reconciled card. The stages are not independent buckets."
+            "Delivered and Outstanding are actual financial statuses matching the headline cards. "
+            "Reconciliation is a separate estimate from the completion feed."
         ),
     },
     "financial.sector": {
@@ -715,7 +723,7 @@ CHART_GUIDANCE = {
         "how_to_read": _("Outstanding by country is shown separately and is always in USD."),
     },
     "financial.outstanding_country": {
-        "formula": _("Sum entitlement USD for pending statuses by country."),
+        "formula": _("Sum entitlement USD for all non-paid statuses by country."),
         "how_to_read": _("Always USD, independent of the amount/payment-count toggle."),
     },
     "financial.program": {
@@ -782,29 +790,33 @@ CHART_GUIDANCE = {
         "how_to_read": _("An intermediate view between the global cards and the country chart."),
     },
     "completion.kpi_reconciled": {
-        "formula": _("Sum the active metric for reconciliation status RECONCILED."),
-        "how_to_read": _("Uses the completion reconciliation status, not the financial delivery status."),
+        "formula": _("Sum delivered USD or payment count for fully and partially delivered payments."),
+        "how_to_read": _("Partially delivered payments are counted once here."),
     },
     "completion.kpi_pending": {
-        "formula": _("Sum the active metric for reconciliation status OPEN/PENDING."),
-        "how_to_read": _("Pending Reconciliation covers all non-reconciled statuses in the completion feed."),
+        "formula": _("Sum entitlement USD or payment count for Sent to FSP, Sent to Payment Gateway and Pending."),
+        "how_to_read": _("Matches Outstanding on the Financial overview."),
+    },
+    "completion.kpi_unsuccessful": {
+        "formula": _("Partial remainder (entitlement − delivered) + Unsuccessful + Not delivered."),
+        "how_to_read": _("In Payments count mode, counts failed and not-delivered records only."),
     },
     "completion.kpi_rate": {
-        "formula": _("Reconciled ÷ (Reconciled + Pending Reconciliation) for the active metric."),
-        "how_to_read": _("This is a completion-feed rate, not the financial delivery success rate."),
+        "formula": _("Reconciled ÷ (Reconciled + Pending Reconciliation + Unsuccessful delivery)."),
+        "how_to_read": _("Completion-feed rate, separate from the financial delivery success rate."),
     },
     "completion.timeline": {
-        "formula": _("Show Reconciled and Open amounts or counts by period."),
-        "how_to_read": _("Reconciled is the completion reconciliation status; Open is every other non-failed status."),
+        "formula": _("Show Reconciled, Pending Reconciliation and Unsuccessful delivery by month."),
+        "how_to_read": _("Green is Reconciled, amber is Pending Reconciliation and red is Unsuccessful delivery."),
     },
     "completion.country": {
-        "formula": _("Show Reconciled and Open by country, stacked."),
+        "formula": _("Show Reconciled, Pending Reconciliation and Unsuccessful delivery by country."),
         "how_to_read": _("Absolute values is the default; percentages show the split within each country."),
     },
     "completion.rates": {
         "formula": _(
-            "Reconciliation rate = Reconciled ÷ (Reconciled + Pending Reconciliation). "
-            "Delivery success = successful ÷ (successful + pending financial statuses)."
+            "Reconciliation rate = Reconciled ÷ (Reconciled + Pending Reconciliation + Unsuccessful delivery). "
+            "Delivery success = paid ÷ (paid + outstanding)."
         ),
         "how_to_read": _("The dashed 80% line is a reference guide, not a threshold."),
     },

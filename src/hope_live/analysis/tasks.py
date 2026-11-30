@@ -289,6 +289,20 @@ def _fetch_all_pages(data_endpoint: str, headers: dict[str, str], job_id: str) -
     return all_rows
 
 
+COMPLETION_STATUS_MAP: dict[str, str] = {
+    "RECONCILED": "Reconciled",
+    "PENDING": "Open",
+    "OPEN": "Open",
+    "PARTIAL_REMAINDER": "Partial remainder",
+    "PARTIAL REMAINDER": "Partial remainder",
+    "UNSUCCESSFUL": "Unsuccessful",
+    "NOT_DELIVERED": "Not delivered",
+    "NOT DELIVERED": "Not delivered",
+    "NOT_DISTRIBUTED": "Not delivered",
+    "NOT DISTRIBUTED": "Not delivered",
+}
+
+
 def _transform_completion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     transformed: list[dict[str, Any]] = []
     for item in rows:
@@ -303,7 +317,7 @@ def _transform_completion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any
         if dim_type == "reconciliation_status":
             item["dimension_type"] = "status"
             dv = str(item.get("dimension_value", "")).strip().upper()
-            item["dimension_value"] = "Reconciled" if dv == "RECONCILED" else "Open"
+            item["dimension_value"] = COMPLETION_STATUS_MAP.get(dv, "Open")
 
         transformed.append(item)
     return transformed

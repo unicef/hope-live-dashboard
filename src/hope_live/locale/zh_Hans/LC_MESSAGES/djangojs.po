@@ -755,3 +755,18 @@ msgstr "下载 PNG"
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No matching results"
 msgstr "无匹配结果"
+
+msgid "Not delivered"
+msgstr "未发放"
+
+msgid "Partial remainder"
+msgstr "部分未发放余额"
+
+msgid "Unsuccessful"
+msgstr "发放失败"
+
+msgid "Unsuccessful delivery"
+msgstr "未成功发放"
+
+msgid "Unsuccessful delivery (USD)"
+msgstr "未成功发放（美元）"

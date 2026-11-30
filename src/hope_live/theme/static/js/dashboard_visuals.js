@@ -151,13 +151,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Payment status buckets used by the KPI cards, the pipeline and the
-    // outstanding-by-country chart.
-    const pendingList = ["SENT TO PAYMENT GATEWAY", "SENT TO FSP", "PENDING"];
+    // outstanding-by-country chart. Every non-paid financial status is merged
+    // into Outstanding (failed/cancelled statuses are excluded upstream).
     const successfulList = [
         "Distribution Successful",
         "Partially Distributed",
         "Transaction Successful",
     ].map(s => s.toUpperCase());
+    const isPaidStatus = key => successfulList.includes(key);
+    const isOutstandingStatus = key => Boolean(key) && !isPaidStatus(key);
 
     // Groups (aggregates usd, qty, and payments simultaneously)
     const moveDays = dateDimension.group(d3.timeDay);
@@ -189,17 +191,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const regionGroup = regionDimension.group().reduce(reduceMetric().add, reduceMetric().remove, reduceMetric().init);
     const ipGroup = ipDimension.group().reduce(reduceMetric('implementing_partner').add, reduceMetric('implementing_partner').remove, reduceMetric('implementing_partner').init);
 
-    // Outstanding by country: entitlement of payments still pending. Used by
-    // the dedicated outstanding chart, which always reports USD.
+    // Outstanding by country: entitlement of all non-paid financial statuses.
+    // Used by the dedicated outstanding chart, which always reports USD.
     const outstandingByCountryGroup = countryDimension.group().reduce(
         (p, v) => {
-            if (v.dimension_type === 'status' && pendingList.includes(String(v.dimension_value).toUpperCase())) {
+            if (v.dimension_type === 'status' && isOutstandingStatus(String(v.dimension_value || '').toUpperCase())) {
                 p.usd += +v.entitlement_usd;
             }
             return p;
         },
         (p, v) => {
-            if (v.dimension_type === 'status' && pendingList.includes(String(v.dimension_value).toUpperCase())) {
+            if (v.dimension_type === 'status' && isOutstandingStatus(String(v.dimension_value || '').toUpperCase())) {
                 p.usd -= +v.entitlement_usd;
             }
             return p;
@@ -275,37 +277,36 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     function updateTotals() {
-        let activeDimType = 'sector';
-        if (selectedPrograms.size > 0) activeDimType = 'program';
-        else if (selectedDeliveries.size > 0) activeDimType = 'delivery_type';
-        else if (selectedFsps.size > 0) activeDimType = 'financial_service_provider';
-        else if (selectedSectors.size > 0) activeDimType = 'sector';
+        // Derive paid and outstanding amounts and record counts from status rows
+        // so all four headline KPI cards stay consistent with the pipeline and filters.
+        let totalPaid = 0;
+        let totalOutstanding = 0;
+        let paidPayments = 0;
+        let outstandingPayments = 0;
 
-        // Total Payments: Count from active dimension rows
-        const totalPayments = ndx.groupAll().reduceSum(d =>
-            d.dimension_type === activeDimType ? d.payment_count : 0
-        ).value();
-
-        // Total Amount Paid: Sum only the Status rows matching successful statuses
-        const totalPaid = ndx.groupAll().reduceSum(d =>
-            (d.dimension_type === 'status' && successfulList.includes(String(d.dimension_value).toUpperCase())) ? d.total_usd : 0
-        ).value();
-
-        // Outstanding: entitlement for pending statuses only. Failed,
-        // not-delivered and partially reconciled amounts are intentionally
-        // excluded from this card.
-        const totalOutstanding = ndx.groupAll().reduceSum(d =>
-            (d.dimension_type === 'status' && pendingList.includes(String(d.dimension_value).toUpperCase())) ? d.entitlement_usd : 0
-        ).value();
-
-        const paymentsEl = document.getElementById('total-payments');
-        if (paymentsEl) paymentsEl.textContent = d3.format(',')(totalPayments);
+        statusFunnelGroup.all().forEach(d => {
+            if (d.key === '' || d.key === null) return;
+            const key = String(d.key).toUpperCase();
+            if (isPaidStatus(key)) {
+                totalPaid += d.value.usd;
+                paidPayments += d.value.payments;
+            } else if (isOutstandingStatus(key)) {
+                totalOutstanding += d.value.entitlement;
+                outstandingPayments += d.value.payments;
+            }
+        });
 
         const paidEl = document.getElementById('total-amount-paid');
         if (paidEl) paidEl.textContent = '$' + d3.format(',.0f')(totalPaid);
 
+        const paidCountEl = document.getElementById('paid-payments');
+        if (paidCountEl) paidCountEl.textContent = d3.format(',')(paidPayments);
+
         const outEl = document.getElementById('outstanding-payments');
         if (outEl) outEl.textContent = '$' + d3.format(',.0f')(totalOutstanding);
+
+        const outCountEl = document.getElementById('outstanding-payment-records');
+        if (outCountEl) outCountEl.textContent = d3.format(',')(outstandingPayments);
     }
 
     function updateChartTitles() {
@@ -693,37 +694,31 @@ document.addEventListener('DOMContentLoaded', function () {
         updatePipeline();
     }
 
-    // Payment pipeline: actual status buckets plus a separate reconciliation estimate.
+    // Payment pipeline: actual status buckets (Delivered + Outstanding) plus a
+    // separate reconciliation estimate.
     function updatePipeline() {
-        const totalDelivered = { usd: 0, payments: 0 };
-        const pending = { entitlement: 0, payments: 0 };
+        const outstanding = { entitlement: 0, payments: 0 };
         const delivered = { usd: 0, payments: 0 };
 
         statusFunnelGroup.all().forEach(d => {
             if (d.key === '' || d.key === null) return;
             const key = String(d.key).toUpperCase();
-            totalDelivered.usd += d.value.usd;
-            totalDelivered.payments += d.value.payments;
-            if (pendingList.includes(key)) {
-                pending.entitlement += d.value.entitlement;
-                pending.payments += d.value.payments;
-            } else if (successfulList.includes(key)) {
+            if (isPaidStatus(key)) {
                 delivered.usd += d.value.usd;
                 delivered.payments += d.value.payments;
+            } else if (isOutstandingStatus(key)) {
+                outstanding.entitlement += d.value.entitlement;
+                outstanding.payments += d.value.payments;
             }
         });
 
         const field = currentMetric === 'usd' ? 'usd' : 'payments';
         const deliveredValue = delivered[field] || 0;
-        const outstandingValue = field === 'usd' ? pending.entitlement : pending.payments;
-        const otherValue = field === 'usd'
-            ? Math.max(0, totalDelivered.usd - deliveredValue)
-            : Math.max(0, totalDelivered.payments - deliveredValue - outstandingValue);
-        const totalValue = deliveredValue + outstandingValue + otherValue;
+        const outstandingValue = field === 'usd' ? outstanding.entitlement : outstanding.payments;
+        const totalValue = deliveredValue + outstandingValue;
         const rates = getReconciliationRate();
         const rate = Math.max(0, Math.min(1, rates[field] !== undefined ? rates[field] : 0));
         const reconciledValue = deliveredValue * rate;
-        const awaitingValue = Math.max(0, deliveredValue - reconciledValue);
 
         const setText = (id, value) => {
             const el = document.getElementById(id);
@@ -737,20 +732,15 @@ document.addEventListener('DOMContentLoaded', function () {
         setText('pipeline-total', formatExactMetric(totalValue, field));
         setText('pipeline-delivered', formatExactMetric(deliveredValue, field));
         setText('pipeline-outstanding', formatExactMetric(outstandingValue, field));
-        setText('pipeline-other', formatExactMetric(otherValue, field));
         setText('pipeline-reconciled', formatExactMetric(reconciledValue, field));
         setText('pipeline-reconciled-detail', formatExactMetric(reconciledValue, field));
-        setText('pipeline-awaiting', formatExactMetric(awaitingValue, field));
         setText('pipeline-rate', `${(rate * 100).toFixed(1)}%`);
 
         const deliveredPct = totalValue > 0 ? (deliveredValue / totalValue) * 100 : 0;
-        const outstandingPct = totalValue > 0 ? (outstandingValue / totalValue) * 100 : 0;
-        const otherPct = Math.max(0, 100 - deliveredPct - outstandingPct);
+        const outstandingPct = totalValue > 0 ? Math.max(0, 100 - deliveredPct) : 0;
         setWidth('pipeline-delivered-bar', deliveredPct);
         setWidth('pipeline-outstanding-bar', outstandingPct);
-        setWidth('pipeline-other-bar', otherPct);
         setWidth('pipeline-reconciled-bar', rate * 100);
-        setWidth('pipeline-awaiting-bar', (1 - rate) * 100);
     }
 
     // --- Interactive Filters Bindings ---
