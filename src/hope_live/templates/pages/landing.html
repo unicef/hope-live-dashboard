@@ -447,6 +447,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     const yearOf = row => Number(String(row.date || '').slice(0, 4));
     const monthOf = row => Number(String(row.date || '').slice(5, 7));
     const isSector = row => row.dimension_type === 'sector';
+    const PAID_STATUSES = new Set([
+        'DISTRIBUTION SUCCESSFUL',
+        'PARTIALLY DISTRIBUTED',
+        'TRANSACTION SUCCESSFUL'
+    ]);
+    const isPaidStatus = row =>
+        row.dimension_type === 'status' && PAID_STATUSES.has(String(row.dimension_value || '').trim().toUpperCase());
 
     const state = {
         year: 'all',
@@ -483,6 +490,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
 
     let finData = [];
+    let hasStatusRows = false;
     let demoData = [];
     let years = [];
     let countries = [];
@@ -514,6 +522,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
         if (state.mechanism) {
             return finData.filter(row => row.dimension_type === 'delivery_type' && normaliseMechanism(row.dimension_value) === state.mechanism && rowMatches(row));
+        }
+        if (hasStatusRows) {
+            return finData.filter(row => isPaidStatus(row) && rowMatches(row));
         }
         return finData.filter(row => isSector(row) && rowMatches(row));
     }
@@ -620,7 +631,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function populateFilters() {
         years = Array.from(new Set([...finData, ...demoData].map(yearOf))).filter(Boolean).sort();
-        countries = Array.from(new Set([...finData, ...demoData].filter(isSector).map(row => row.country_slug).filter(Boolean)))
+        countries = Array.from(new Set([...finData, ...demoData].filter(row => isSector(row) || isPaidStatus(row)).map(row => row.country_slug).filter(Boolean)))
             .sort((a, b) => formatCountry(a).localeCompare(formatCountry(b)));
 
         yearSelect.innerHTML = '<option value="all">{{ t_all_years|escapejs }}</option>' +
@@ -1033,6 +1044,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         ]);
         const worldJson = await worldResponse.json();
         finData = await finResponse.json();
+        hasStatusRows = finData.some(row => row.dimension_type === 'status');
         demoData = await demoResponse.json();
         echarts.registerMap('world', worldJson);
         worldJson.features.forEach(feature => {
@@ -1040,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             if (name) mapFeatureByKey.set(countryKey(name), name);
         });
 
-        const allFin = finData.filter(isSector);
+        const allFin = hasStatusRows ? finData.filter(isPaidStatus) : finData.filter(isSector);
         setText('glance-cash', money(sum(allFin, 'total_usd')));
         populateFilters();
         updateAll();

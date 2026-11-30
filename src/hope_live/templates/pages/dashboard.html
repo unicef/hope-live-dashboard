@@ -52,47 +52,55 @@
         </div>
     </div>
 
-    <!-- Main Metrics (Headline KPIs - Above Timeline!) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-3.5">
-        <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-blue flex items-center justify-between gap-3 min-h-[92px]">
-            <div class="min-w-0">
-                <h3 class="text-black/60 text-xs font-bold">{% translate "Total amount paid" %}</h3>
-                <p id="total-amount-paid" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">$0.00</p>
-                {% chart_info "financial.kpi_total_paid" %}
+    <!-- Main Metrics (Headline KPIs: Paid pair + Outstanding pair on one row) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3.5">
+        <div data-kpi-group="paid" class="bg-white rounded-lg shadow-sm border border-black/10 border-l-4 border-l-unicef-blue p-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 h-full">
+                <div class="rounded-md bg-black/[0.02] border border-black/10 p-3 flex items-center justify-between gap-3 min-h-[84px]">
+                    <div class="min-w-0">
+                        <h3 class="text-black/60 text-xs font-bold">{% translate "Total amount paid" %}</h3>
+                        <p id="total-amount-paid" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">$0.00</p>
+                        {% chart_info "financial.kpi_total_paid" %}
+                    </div>
+                    <span class="w-9 h-9 shrink-0 rounded bg-unicef-blue text-white flex items-center justify-center">
+                        {% icon "banknote" "h-4 w-4" %}
+                    </span>
+                </div>
+                <div class="rounded-md bg-black/[0.02] border border-black/10 p-3 flex items-center justify-between gap-3 min-h-[84px]">
+                    <div class="min-w-0">
+                        <h3 class="text-black/60 text-xs font-bold">{% translate "Paid payments" %}</h3>
+                        <p id="paid-payments" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">0</p>
+                        {% chart_info "financial.kpi_paid_payments" %}
+                    </div>
+                    <span class="w-9 h-9 shrink-0 rounded bg-unicef-blue-dark text-white flex items-center justify-center">
+                        {% icon "coins" "h-4 w-4" %}
+                    </span>
+                </div>
             </div>
-            <span class="w-9 h-9 shrink-0 rounded bg-unicef-blue text-white flex items-center justify-center">
-                {% icon "banknote" "h-4 w-4" %}
-            </span>
         </div>
-        <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-blue-dark flex items-center justify-between gap-3 min-h-[92px]">
-            <div class="min-w-0">
-                <h3 class="text-black/60 text-xs font-bold">{% translate "Paid payments" %}</h3>
-                <p id="paid-payments" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">0</p>
-                {% chart_info "financial.kpi_paid_payments" %}
+        <div data-kpi-group="outstanding" class="bg-white rounded-lg shadow-sm border border-black/10 border-l-4 border-l-unicef-orange p-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 h-full">
+                <div class="rounded-md bg-black/[0.02] border border-black/10 p-3 flex items-center justify-between gap-3 min-h-[84px]">
+                    <div class="min-w-0">
+                        <h3 class="text-black/60 text-xs font-bold">{% translate "Outstanding payments" %}</h3>
+                        <p id="outstanding-payments" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">$0.00</p>
+                        {% chart_info "financial.kpi_outstanding" %}
+                    </div>
+                    <span class="w-9 h-9 shrink-0 rounded bg-unicef-orange text-black flex items-center justify-center">
+                        {% icon "wallet" "h-4 w-4" %}
+                    </span>
+                </div>
+                <div class="rounded-md bg-black/[0.02] border border-black/10 p-3 flex items-center justify-between gap-3 min-h-[84px]">
+                    <div class="min-w-0">
+                        <h3 class="text-black/60 text-xs font-bold">{% translate "Outstanding payment records" %}</h3>
+                        <p id="outstanding-payment-records" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">0</p>
+                        {% chart_info "financial.kpi_outstanding_records" %}
+                    </div>
+                    <span class="w-9 h-9 shrink-0 rounded bg-unicef-yellow text-black flex items-center justify-center">
+                        {% icon "hand-coins" "h-4 w-4" %}
+                    </span>
+                </div>
             </div>
-            <span class="w-9 h-9 shrink-0 rounded bg-unicef-blue-dark text-white flex items-center justify-center">
-                {% icon "coins" "h-4 w-4" %}
-            </span>
-        </div>
-        <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-orange flex items-center justify-between gap-3 min-h-[92px]">
-            <div class="min-w-0">
-                <h3 class="text-black/60 text-xs font-bold">{% translate "Outstanding payments" %}</h3>
-                <p id="outstanding-payments" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">$0.00</p>
-                {% chart_info "financial.kpi_outstanding" %}
-            </div>
-            <span class="w-9 h-9 shrink-0 rounded bg-unicef-orange text-black flex items-center justify-center">
-                {% icon "wallet" "h-4 w-4" %}
-            </span>
-        </div>
-        <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-yellow flex items-center justify-between gap-3 min-h-[92px]">
-            <div class="min-w-0">
-                <h3 class="text-black/60 text-xs font-bold">{% translate "Outstanding payment records" %}</h3>
-                <p id="outstanding-payment-records" class="text-xl sm:text-2xl font-bold text-black mt-0.5 leading-none">0</p>
-                {% chart_info "financial.kpi_outstanding_records" %}
-            </div>
-            <span class="w-9 h-9 shrink-0 rounded bg-unicef-yellow text-black flex items-center justify-center">
-                {% icon "hand-coins" "h-4 w-4" %}
-            </span>
         </div>
     </div>
 

@@ -355,3 +355,58 @@ def test_update_detail_view_returns_404_for_unknown_slug(client, user_factory, m
     response = client.get("/updates/not-a-real-update/")
 
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_landing_uses_paid_status_rows_and_full_completion_denominator(client, user_factory):
+    """Landing totals match Financial Overview paid figures, excluding outstanding records."""
+    client.force_login(user_factory())
+    today = dt.date(2026, 3, 1)
+    # Sector row carries combined paid + outstanding payment_count (schema v4 shape).
+    FinancialAggregate.objects.create(
+        date=today,
+        time_grain=TimeGrain.DAILY,
+        country_slug="kenya",
+        dimension_type="sector",
+        dimension_value="Health",
+        total_usd=200_000,
+        entitlement_usd=260_000,
+        payment_count=125,
+    )
+    FinancialAggregate.objects.create(
+        date=today,
+        time_grain=TimeGrain.DAILY,
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="DISTRIBUTION SUCCESSFUL",
+        total_usd=200_000,
+        entitlement_usd=200_000,
+        payment_count=100,
+    )
+    FinancialAggregate.objects.create(
+        date=today,
+        time_grain=TimeGrain.DAILY,
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="PENDING",
+        total_usd=0,
+        entitlement_usd=60_000,
+        payment_count=25,
+    )
+    for status_val, count in [("RECONCILED", 10), ("OPEN", 4), ("UNSUCCESSFUL", 2), ("NOT DELIVERED", 1)]:
+        CompletionAggregate.objects.create(
+            date=today,
+            time_grain=TimeGrain.DAILY,
+            country_slug="kenya",
+            dimension_type="status",
+            dimension_value=status_val,
+            payment_count=count,
+            total_usd=count * 1000,
+        )
+
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.context["total_cash_disbursed"] == "200K"
+    assert response.context["total_payments"] == "100"
+    assert response.context["average_transfer"] == "2K"
+    assert response.context["reconciliation_rate"] == 58.8

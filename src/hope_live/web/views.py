@@ -170,6 +170,25 @@ def format_large_number(num: float) -> str:
     return str(int(num))
 
 
+PAID_FINANCIAL_STATUSES = (
+    "DISTRIBUTION SUCCESSFUL",
+    "PARTIALLY DISTRIBUTED",
+    "TRANSACTION SUCCESSFUL",
+)
+
+
+def _paid_financial_totals() -> tuple[Any, int]:
+    """Return (delivered_usd, paid_payment_count) matching Financial Overview."""
+    has_status = FinancialAggregate.objects.filter(dimension_type="status").exists()
+    qs = (
+        FinancialAggregate.objects.filter(dimension_type="status", dimension_value__in=PAID_FINANCIAL_STATUSES)
+        if has_status
+        else FinancialAggregate.objects.filter(dimension_type="sector")
+    )
+    totals = qs.aggregate(total_usd=Sum("total_usd"), total_payments=Sum("payment_count"))
+    return totals["total_usd"] or 0, totals["total_payments"] or 0
+
+
 class IndexView(LoginRequiredMixin, TemplateView):
     template_name = "pages/landing.html"
 
@@ -177,10 +196,7 @@ class IndexView(LoginRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         context["sidebar"] = True
 
-        # Calculate Total Cash Disbursed (filtering by sector to avoid double counting)
-        total_usd = (
-            FinancialAggregate.objects.filter(dimension_type="sector").aggregate(total=Sum("total_usd"))["total"] or 0
-        )
+        total_usd, total_payments = _paid_financial_totals()
 
         # Head-count demographics describe standard programmes only; for social-worker
         # programmes one record is one worker, so they are reported separately below.
@@ -251,10 +267,6 @@ class IndexView(LoginRequiredMixin, TemplateView):
             latest_data_str = date_format(datetime.date(2026, 5, 1), "F Y")
             latest_data_exact = latest_data_str
 
-        total_payments = (
-            FinancialAggregate.objects.filter(dimension_type="sector").aggregate(total=Sum("payment_count"))["total"]
-            or 0
-        )
         context["total_cash_disbursed"] = format_large_number(total_usd)
         context["total_payments"] = format_large_number(total_payments)
         context["average_transfer"] = format_large_number(total_usd / total_payments) if total_payments else "0"
@@ -270,15 +282,12 @@ class IndexView(LoginRequiredMixin, TemplateView):
             )["total"]
             or 0
         )
-        open_sum = (
-            CompletionAggregate.objects.filter(dimension_type="status", dimension_value="OPEN").aggregate(
-                total=Sum("payment_count")
-            )["total"]
+        total_recon_payments = (
+            CompletionAggregate.objects.filter(dimension_type="status").aggregate(total=Sum("payment_count"))["total"]
             or 0
         )
-        total_payments = reconciled_sum + open_sum
         context["reconciliation_rate"] = (
-            round((reconciled_sum / total_payments) * 100, 1) if total_payments > 0 else None
+            round((reconciled_sum / total_recon_payments) * 100, 1) if total_recon_payments > 0 else None
         )
 
         context["total_countries_glance"] = total_countries_glance or 170

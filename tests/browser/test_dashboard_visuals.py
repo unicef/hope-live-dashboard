@@ -1518,6 +1518,21 @@ def test_financial_pipeline_maps_cards_and_methodology(browser, db):
     browser.wait_for_text("100", "#outstanding-payment-records")
     browser.wait_for_text("80.0%", "#pipeline-rate")
 
+    # Paid pair and Outstanding pair sit in two outer container cards on one desktop row.
+    kpi_groups = browser.execute_script(
+        "const paid = document.querySelector('[data-kpi-group=\"paid\"]');"
+        "const out = document.querySelector('[data-kpi-group=\"outstanding\"]');"
+        "return {"
+        "  paidHasAmount: Boolean(paid && paid.querySelector('#total-amount-paid')),"
+        "  paidHasCount: Boolean(paid && paid.querySelector('#paid-payments')),"
+        "  outHasAmount: Boolean(out && out.querySelector('#outstanding-payments')),"
+        "  outHasCount: Boolean(out && out.querySelector('#outstanding-payment-records')),"
+        "  sameRow: paid && out && Math.abs(paid.getBoundingClientRect().top - out.getBoundingClientRect().top) < 5,"
+        "  sideBySide: paid && out && paid.getBoundingClientRect().right <= out.getBoundingClientRect().left + 1"
+        "};"
+    )
+    assert all(kpi_groups.values()), kpi_groups
+
     browser.assert_text("$314,509,606", "#pipeline-total")
     browser.assert_text("$269,270,193", "#pipeline-delivered")
     browser.assert_text("$45,239,413", "#pipeline-outstanding")
@@ -1711,3 +1726,63 @@ def test_completion_payee_type_tabs(browser):
     browser.wait_for_text("8 (100.0% out of 8 total)", "#total-reconciled")
     browser.click('.cohort-tab[data-cohort="ALL"]')
     browser.wait_for_text("10 (100.0% out of 10 total)", "#total-reconciled")
+
+
+def test_landing_matches_financial_paid_totals_when_outstanding_exists(browser, db):
+    """Landing Cash Delivered and Payments delivered match Financial Overview paid totals."""
+    year = datetime.datetime.now().year
+    # Sector row simulates legacy schema v4 where payment_count included outstanding rows (100 + 25).
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="sector",
+        dimension_value="Health",
+        total_usd=200_000,
+        entitlement_usd=260_000,
+        payment_count=125,
+    )
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="DISTRIBUTION SUCCESSFUL",
+        total_usd=200_000,
+        entitlement_usd=200_000,
+        payment_count=100,
+    )
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="PENDING",
+        total_usd=0,
+        entitlement_usd=50_000,
+        payment_count=20,
+    )
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="status",
+        dimension_value="SENT TO FSP",
+        total_usd=0,
+        entitlement_usd=10_000,
+        payment_count=5,
+    )
+
+    browser.login_as_user()
+    browser.open(f"/?year={year}&country=kenya")
+    browser.wait_for_element_visible("#world-map-chart canvas")
+    browser.wait_for_text("$200K", "#kpi-cash")
+    browser.assert_text("$200K", "#glance-cash")
+    browser.assert_text("100", "#kpi-payments")
+    browser.assert_text("$2K", "#kpi-average-transfer")
+
+    browser.open("/dashboard/")
+    browser.wait_for_text("$200,000", "#total-amount-paid")
+    browser.assert_text("100", "#paid-payments")
+    browser.assert_text("$60,000", "#outstanding-payments")
+    browser.assert_text("25", "#outstanding-payment-records")
