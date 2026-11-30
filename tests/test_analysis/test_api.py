@@ -22,6 +22,21 @@ def test_aggregate_list_risk_unauthenticated_forbidden(api_client):
 
 
 @pytest.mark.django_db
+def test_aggregate_list_disables_browser_cache(api_client, user_factory):
+    user = user_factory()
+    api_client.force_authenticate(user=user)
+    RiskAggregateFactory()
+
+    first = api_client.get("/api/analysis/daily-aggregates/", {"dashboard": "risk"})
+    second = api_client.get("/api/analysis/daily-aggregates/", {"dashboard": "risk"})
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert "no-store" in first["Cache-Control"]
+    assert "no-store" in second["Cache-Control"]
+
+
+@pytest.mark.django_db
 def test_aggregate_list_risk_dashboard(api_client, user_factory):
     user = user_factory()
     api_client.force_authenticate(user=user)

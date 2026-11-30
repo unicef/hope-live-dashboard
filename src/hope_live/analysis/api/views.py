@@ -7,7 +7,7 @@ import openpyxl
 from django.db import models
 from django.http import HttpResponse
 from django.utils.decorators import method_decorator
-from django.views.decorators.cache import cache_page
+from django.views.decorators.cache import cache_page, never_cache
 from drf_spectacular.utils import OpenApiExample, OpenApiParameter, extend_schema
 from rest_framework import (  # type: ignore[import-untyped]
     generics,
@@ -150,6 +150,7 @@ def _apply_risk_filters(queryset: models.QuerySet, params: Any) -> models.QueryS
     return queryset
 
 
+@method_decorator(never_cache, name="dispatch")
 @method_decorator(cache_page(60 * 60 * 6), name="dispatch")
 class AggregateListView(generics.ListAPIView):  # type: ignore[misc]
     """API endpoint for listing Aggregate records with filtering."""

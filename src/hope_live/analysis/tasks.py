@@ -76,6 +76,20 @@ def _determine_target_years(datasets: list[dict[str, Any]], requested_years: lis
     return sorted(set(years))
 
 
+def _delete_aggregates_for_year(model_name: str, target_year: int, datasets: list[dict[str, Any]]) -> int:
+    """Delete existing aggregate rows for an empty feed.
+
+    Year-partitioned feeds only clear the matching year. A single unpartitioned
+    feed holds every year, so an empty response clears the whole model.
+    """
+    model_class = apps.get_model("analysis", model_name)
+    queryset = model_class.objects.all()
+    if _is_year_partitioned(datasets):
+        queryset = queryset.filter(date__year=target_year)
+    deleted, _ = queryset.delete()
+    return deleted
+
+
 def _process_year_data(  # noqa: PLR0913
     target_year: int,
     datasets: list[dict[str, Any]],
@@ -95,7 +109,10 @@ def _process_year_data(  # noqa: PLR0913
     all_rows = _fetch_all_pages(data_endpoint, headers, job_id)
 
     if not all_rows:
-        logger.warning(f"[Job {job_id}] No data returned for year {target_year}")
+        deleted = _delete_aggregates_for_year(model_name, target_year, datasets)
+        logger.warning(
+            f"[Job {job_id}] No data returned for year {target_year}; deleted {deleted} stale {model_name} row(s)"
+        )
         return 0
 
     logger.info(f"[Job {job_id}] Total rows fetched for year {target_year}: {len(all_rows)}")
@@ -460,5 +477,6 @@ def clear_daily_aggregates(user_id: int) -> str:
         c, _ = model_class.objects.all().delete()  # type: ignore[attr-defined]
         count += c
 
+    _invalidate_aggregates_cache()
     logger.info(f"Deleted {count} aggregate records by superuser {user.username}.")
     return f"Successfully deleted {count} aggregate records."

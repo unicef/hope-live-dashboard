@@ -261,6 +261,80 @@ def test_sync_daily_aggregates_no_data_for_year(mocked_responses):
 
 
 @pytest.mark.django_db
+def test_sync_daily_aggregates_empty_partitioned_feed_deletes_stale_rows(mocked_responses):
+    """An empty successful feed replaces the existing year with no rows."""
+    FinancialAggregateFactory(date=date(2023, 1, 1))
+    assert FinancialAggregate.objects.filter(date__year=2023).count() == 1
+
+    api_url = config.HOPE_COUNTRY_REPORT_API_URL
+    query_id = config.HOPE_COUNTRY_REPORT_QUERY_ID
+    mocked_responses.add(
+        responses.GET,
+        f"{api_url}queries/{query_id}/dataset",
+        json={"results": [{"id": 1, "arguments": {"year": 2023}}]},
+        status=200,
+    )
+    mocked_responses.add(
+        responses.GET,
+        f"{api_url}queries/{query_id}/dataset/1/data/?page_size=1000",
+        json={"results": []},
+        status=200,
+    )
+
+    with patch.object(sync_daily_aggregates, "update_state"):
+        result = sync_daily_aggregates(target_years=[2023])
+
+    assert FinancialAggregate.objects.count() == 0
+    assert "Successfully synced 0 rows" in result
+
+
+@pytest.mark.django_db
+def test_sync_daily_aggregates_empty_unpartitioned_feed_deletes_all_rows(mocked_responses):
+    """An empty unpartitioned feed clears every year for that model."""
+    RiskAggregateFactory(date=date(2023, 1, 1))
+    RiskAggregateFactory(date=date(2024, 1, 1))
+    assert RiskAggregate.objects.count() == 2
+
+    api_url = config.HOPE_COUNTRY_REPORT_API_URL
+    query_id = config.HOPE_RISK_REPORT_QUERY_ID
+    mocked_responses.add(
+        responses.GET,
+        f"{api_url}queries/{query_id}/dataset",
+        json={"results": [{"id": 99, "arguments": {}}]},
+        status=200,
+    )
+    mocked_responses.add(
+        responses.GET,
+        f"{api_url}queries/{query_id}/dataset/99/data/?page_size=1000",
+        json={"results": []},
+        status=200,
+    )
+
+    with patch.object(sync_daily_aggregates, "update_state"):
+        result = sync_daily_aggregates(target_years=[2024])
+
+    assert RiskAggregate.objects.count() == 0
+    assert "Successfully synced 0 rows" in result
+
+
+@pytest.mark.django_db
+def test_sync_daily_aggregates_api_failure_keeps_existing_rows(mocked_responses):
+    """A failed API call must not delete existing aggregates."""
+    FinancialAggregateFactory(date=date(2023, 1, 1))
+    assert FinancialAggregate.objects.count() == 1
+
+    api_url = config.HOPE_COUNTRY_REPORT_API_URL
+    query_id = config.HOPE_COUNTRY_REPORT_QUERY_ID
+    mocked_responses.add(responses.GET, f"{api_url}queries/{query_id}/dataset", status=500)
+
+    with patch.object(sync_daily_aggregates, "update_state"):
+        result = sync_daily_aggregates(target_years=[2023])
+
+    assert FinancialAggregate.objects.count() == 1
+    assert result == "Successfully synced 0 rows."
+
+
+@pytest.mark.django_db
 def test_sync_daily_aggregates_unpartitioned_query(mocked_responses):
     """Queries that are not split by year (e.g. the risk feed) are still synced."""
     api_url = config.HOPE_COUNTRY_REPORT_API_URL
@@ -501,6 +575,18 @@ def test_clear_daily_aggregates_non_superuser(user_factory, factory_cls, model_c
 def test_clear_daily_aggregates_invalid_user():
     with pytest.raises(ValueError, match="Error: User not found."):
         clear_daily_aggregates(9999)
+
+
+@pytest.mark.django_db
+def test_clear_daily_aggregates_invalidates_api_cache(user_factory):
+    user = user_factory(is_superuser=True)
+    FinancialAggregateFactory()
+
+    with patch("hope_live.analysis.tasks._invalidate_aggregates_cache") as invalidate:
+        result = clear_daily_aggregates(user.id)
+
+    invalidate.assert_called_once()
+    assert "Successfully deleted" in result
 
 
 @pytest.mark.django_db
