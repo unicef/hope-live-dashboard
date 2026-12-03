@@ -2602,3 +2602,29 @@ msgid ""
 "country."
 msgstr ""
 "يستخدم نفس تقسيم الحالات المعتمد في الخط الزمني للتسوية، مجمّعاً حسب البلد."
+
+#: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "آخر 12 شهرًا"
+
+#: src/hope_live/templates/pages/risk.html:88
+msgid "Risk indicators"
+msgstr "مؤشرات المخاطر"
+
+#: src/hope_live/templates/pages/risk.html:89
+msgid "Indicators with an active flag"
+msgstr "المؤشرات التي لديها إشارة نشطة"
+
+#: src/hope_live/templates/pages/risk.html:101
+msgid "Critical indicators"
+msgstr "المؤشرات الحرجة"
+
+#: src/hope_live/templates/pages/risk.html:102
+msgid "Require immediate action"
+msgstr "تتطلب إجراءً فوريًا"
+
+#: src/hope_live/templates/pages/risk.html:158
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr ""
+"تختلف الحدود حسب المؤشر؛ افتح معلومات المؤشر للاطلاع على النطاقات الدقيقة."

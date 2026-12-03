@@ -2707,3 +2707,30 @@ msgid ""
 msgstr ""
 "Utiliza el mismo desglose de estados que la cronología de conciliación, "
 "apilado por país."
+
+#: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "Últimos 12 meses"
+
+#: src/hope_live/templates/pages/risk.html:88
+msgid "Risk indicators"
+msgstr "Indicadores de riesgo"
+
+#: src/hope_live/templates/pages/risk.html:89
+msgid "Indicators with an active flag"
+msgstr "Indicadores con una alerta activa"
+
+#: src/hope_live/templates/pages/risk.html:101
+msgid "Critical indicators"
+msgstr "Indicadores críticos"
+
+#: src/hope_live/templates/pages/risk.html:102
+msgid "Require immediate action"
+msgstr "Requieren acción inmediata"
+
+#: src/hope_live/templates/pages/risk.html:158
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr ""
+"Los umbrales varían según el indicador; abra la información del indicador "
+"para ver las bandas exactas."

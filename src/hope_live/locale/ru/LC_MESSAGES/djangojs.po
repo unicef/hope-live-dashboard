@@ -783,3 +783,29 @@ msgstr "Неуспешная доставка"
 
 msgid "Unsuccessful delivery (USD)"
 msgstr "Неуспешная доставка (USD)"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:40
+msgid "Payment Reconciliation"
+msgstr "Сверка платежей"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:46
+msgid "Fund commitments, needs adjudication and payment readiness"
+msgstr ""
+"Обязательства по финансированию, урегулирование потребностей и готовность к "
+"платежам"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:53
+msgid "Unreconciled amounts and reconciliation performance"
+msgstr "Несверенные суммы и эффективность сверки"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+msgid "Verification coverage and overdue tickets"
+msgstr "Охват верификации и просроченные заявки"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:67
+msgid "Minimum identity data completeness"
+msgstr "Полнота минимальных идентификационных данных"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:74
+msgid "Grievance reporting and safeguarding signals"
+msgstr "Сообщения об обращениях и сигналы защиты"

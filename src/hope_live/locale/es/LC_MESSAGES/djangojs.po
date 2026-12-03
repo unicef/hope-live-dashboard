@@ -782,3 +782,28 @@ msgstr "Entrega fallida"
 
 msgid "Unsuccessful delivery (USD)"
 msgstr "Entrega fallida (USD)"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:40
+msgid "Payment Reconciliation"
+msgstr "Conciliación de pagos"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:46
+msgid "Fund commitments, needs adjudication and payment readiness"
+msgstr ""
+"Compromisos de fondos, adjudicación de necesidades y preparación de pagos"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:53
+msgid "Unreconciled amounts and reconciliation performance"
+msgstr "Montos no conciliados y desempeño de la conciliación"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+msgid "Verification coverage and overdue tickets"
+msgstr "Cobertura de verificación y tickets vencidos"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:67
+msgid "Minimum identity data completeness"
+msgstr "Integridad de los datos de identidad mínimos"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:74
+msgid "Grievance reporting and safeguarding signals"
+msgstr "Reporte de quejas y señales de salvaguardia"

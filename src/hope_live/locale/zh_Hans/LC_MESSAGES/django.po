@@ -2337,3 +2337,28 @@ msgid ""
 "Uses the same status split as the reconciliation timeline, stacked by "
 "country."
 msgstr "采用与对账时间线相同的状态划分，按国家堆叠显示。"
+
+#: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "最近 12 个月"
+
+#: src/hope_live/templates/pages/risk.html:88
+msgid "Risk indicators"
+msgstr "风险指标"
+
+#: src/hope_live/templates/pages/risk.html:89
+msgid "Indicators with an active flag"
+msgstr "有活跃标记的指标"
+
+#: src/hope_live/templates/pages/risk.html:101
+msgid "Critical indicators"
+msgstr "严重指标"
+
+#: src/hope_live/templates/pages/risk.html:102
+msgid "Require immediate action"
+msgstr "需要立即处理"
+
+#: src/hope_live/templates/pages/risk.html:158
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr "阈值因指标而异；打开指标信息以查看具体区间。"

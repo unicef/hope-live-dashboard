@@ -770,3 +770,27 @@ msgstr "未成功发放"
 
 msgid "Unsuccessful delivery (USD)"
 msgstr "未成功发放（美元）"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:40
+msgid "Payment Reconciliation"
+msgstr "付款对账"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:46
+msgid "Fund commitments, needs adjudication and payment readiness"
+msgstr "资金承诺、需求裁定和付款准备情况"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:53
+msgid "Unreconciled amounts and reconciliation performance"
+msgstr "未对账金额和对账表现"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+msgid "Verification coverage and overdue tickets"
+msgstr "验证覆盖率和逾期工单"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:67
+msgid "Minimum identity data completeness"
+msgstr "最低身份数据完整性"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:74
+msgid "Grievance reporting and safeguarding signals"
+msgstr "申诉报告和保护信号"

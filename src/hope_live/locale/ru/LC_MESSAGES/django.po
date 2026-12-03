@@ -2684,3 +2684,30 @@ msgid ""
 msgstr ""
 "Использует то же разделение статусов, что и хронология сверки, с накоплением"
 " по странам."
+
+#: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "Последние 12 месяцев"
+
+#: src/hope_live/templates/pages/risk.html:88
+msgid "Risk indicators"
+msgstr "Показатели риска"
+
+#: src/hope_live/templates/pages/risk.html:89
+msgid "Indicators with an active flag"
+msgstr "Показатели с активным флагом"
+
+#: src/hope_live/templates/pages/risk.html:101
+msgid "Critical indicators"
+msgstr "Критические показатели"
+
+#: src/hope_live/templates/pages/risk.html:102
+msgid "Require immediate action"
+msgstr "Требуют немедленных действий"
+
+#: src/hope_live/templates/pages/risk.html:158
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr ""
+"Пороговые значения зависят от показателя; откройте информацию о показателе, "
+"чтобы увидеть точные диапазоны."
