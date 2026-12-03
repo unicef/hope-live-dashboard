@@ -1057,7 +1057,8 @@ def test_risk_amount_and_register_id_are_visible(browser, db):
     table = browser.get_text("#risk-top-table")
     assert "R10" in table
     assert "12.5%" in table
-    assert "3 / 40,000" in table
+    assert "$5,000" in table
+    assert "$40,000" in table
     assert "Escalate to the FSP" in table
 
     cards = browser.get_text("#operational-modules-container")
@@ -1099,7 +1100,8 @@ def test_risk_table_recalculates_weighted_percentage(browser, db):
     browser.wait_for_element_visible("#risk-top-table")
     table = browser.get_text("#risk-top-table")
     assert "50.0%" in table
-    assert "10 / 20" in table
+    assert "10" in table
+    assert "20" in table
 
 
 def test_risk_page_separates_normal_and_no_data(browser, db):

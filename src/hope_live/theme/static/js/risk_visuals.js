@@ -117,11 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // A crossfilter reducer is not used for this: its `remove` path cannot refresh
     // labels, so switching country left the previous country's programme/severity/
     // percentage on screen while only the counts were correct.
-    function recordTime(value) {
-        if (value instanceof Date) return value.getTime();
-        return Date.parse(value) || 0;
-    }
-
     const definitionsEl = document.getElementById('risk-definitions');
     const riskDefinitions = definitionsEl ? JSON.parse(definitionsEl.textContent || '[]') : [];
     const FLAGGED_STATUSES = new Set(['critical', 'warning', 'caution']);
@@ -599,19 +594,29 @@ document.addEventListener('DOMContentLoaded', function () {
 
         tableBody.innerHTML = rows.map(v => {
             const pct = v.severity_mode === 'count' ? '—' : formatPercent(v.weightedPercentage);
-            const issues = `${formatCount(v.issue_count)} / ${v.denominator > 0 ? formatCount(v.denominator) : '—'}`;
+            const denominator = Number(v.denominator) || 0;
+            const denominatorText = denominator <= 0
+                ? '—'
+                : v.severity_mode === 'amount'
+                    ? formatMoney(denominator)
+                    : formatCount(denominator);
+            const amount = Number(v.amount_usd) > 0 ? formatMoney(v.amount_usd) : '—';
             const smallSample = v.smallSample
                 ? `<span class="ml-1 inline-flex rounded bg-black/5 px-1 py-0.5 text-[10px] font-bold text-black/60" title="${gettext('Count bands are used when the denominator is below 30')}">${gettext('Small sample')}</span>`
                 : '';
             const action = v.action || '—';
             return `<tr class="hover:bg-black/[0.03] transition-colors align-top">
                 <td class="py-2.5 px-3 font-bold text-black text-xs whitespace-nowrap">${escapeHtml(v.register_risk_id || '—')}</td>
-                <td class="py-2.5 px-3 font-semibold text-black text-xs">${escapeHtml(v.risk_name || v.risk_code)}</td>
-                <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(formatCountry(v.country))}</td>
+                <td class="py-2.5 px-3 font-semibold text-black text-xs min-w-[220px]">${escapeHtml(v.risk_name || v.risk_code)}</td>
+                <td class="py-2.5 px-3 text-black/70 text-xs whitespace-nowrap">${escapeHtml(formatCountry(v.country))}</td>
+                <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.module || '—')}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.program_name || '—')}</td>
                 <td class="py-2.5 px-3 text-center">${renderSeverityBadge(v.severity)}</td>
-                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${pct}${smallSample}</td>
-                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${issues}</td>
+                <td class="py-2.5 px-3 text-center">${renderTrendBadge(v.trend)}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${pct}${smallSample}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${formatCount(v.issue_count)}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${amount}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${denominatorText}</td>
                 <td class="py-2.5 px-3 text-black/60 text-[11px] max-w-[220px]"><span class="line-clamp-2" title="${escapeHtml(v.threshold_info || '')}">${escapeHtml(v.threshold_info || '—')}</span></td>
                 <td class="py-2.5 px-3 text-black/60 text-[11px] max-w-[220px]"><span class="line-clamp-2" title="${escapeHtml(action)}">${escapeHtml(action)}</span></td>
             </tr>`;
