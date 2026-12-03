@@ -1270,6 +1270,36 @@ def test_landing_mobile_navigation_and_layout(browser, financial_aggregates, dem
         assert overflow <= 0, f"Horizontal overflow at {width}px: {overflow}px"
 
 
+def test_landing_country_options_mark_missing_map_metric(browser, db):
+    year = datetime.datetime.now().year
+    FinancialAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        country_slug="angola",
+        dimension_type="sector",
+        dimension_value="SOCIAL POLICY",
+        program_type="SOCIAL",
+        total_usd=1000,
+        payment_count=10,
+    )
+
+    browser.login_as_user()
+    browser.open("/")
+    browser.wait_for_element_visible("#world-map-chart canvas")
+    browser.wait_for_element_visible("#kpi-cash")
+    browser.wait_for_element_visible("#country-filter-button")
+    browser.click("#country-filter-button")
+    browser.wait_for_element_visible("#country-options input[value='angola']")
+
+    # Angola has cash data but no non-social-worker demographic data.
+    assert "Angola (No data)" in browser.execute_script("return document.getElementById('country-options').textContent")
+
+    browser.select_option_by_value("#map-metric", "cash")
+    browser.sleep(0.5)
+    assert "Angola (No data)" not in browser.execute_script(
+        "return document.getElementById('country-options').textContent"
+    )
+
+
 def test_landing_separates_social_workers_and_adds_map_metric(browser):
     year = datetime.datetime.now().year
     DemographicAggregateFactory(

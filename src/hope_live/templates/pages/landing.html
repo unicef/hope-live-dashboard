@@ -613,11 +613,17 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function renderCountryOptions() {
         const visible = visibleCountryOptions();
-        countryOptions.innerHTML = visible.map(slug => `
-            <label class="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-white cursor-pointer text-sm text-black font-normal">
+        const metricLabel = mapMetric.options[mapMetric.selectedIndex]?.textContent || '';
+        const noDataLabel = '{{ t_no_data|escapejs }}';
+        countryOptions.innerHTML = visible.map(slug => {
+            const hasMetricData = countryMetric(slug, state.metric) > 0;
+            const noDataTitle = `${formatCountry(slug)}: ${noDataLabel} (${metricLabel})`;
+            return `
+            <label class="flex items-center gap-2 px-2 py-2 rounded-md hover:bg-white cursor-pointer text-sm text-black font-normal"${hasMetricData ? '' : ` title="${escapeHtml(noDataTitle)}"`}>
                 <input type="checkbox" value="${slug}" ${state.selectedCountries.has(slug) ? 'checked' : ''} class="rounded border-black/20 text-black focus:ring-unicef-blue">
-                <span>${formatCountry(slug)}</span>
-            </label>`).join('');
+                <span>${formatCountry(slug)}${hasMetricData ? '' : ` <span class="text-black/40 text-xs">(${noDataLabel})</span>`}</span>
+            </label>`;
+        }).join('');
         countryEmpty.classList.toggle('hidden', visible.length > 0);
     }
 
@@ -686,6 +692,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function updateMap() {
         const data = [];
+        const metricLabel = mapMetric.options[mapMetric.selectedIndex]?.textContent || '';
         countries.forEach(slug => {
             const mapName = mapFeatureByKey.get(countryKey(slug));
             if (!mapName) return;
@@ -704,7 +711,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 borderWidth: 1,
                 textStyle: { color: '#000000', fontFamily: chartFont, fontSize: 13 },
                 formatter: params => {
-                    if (!params.data) return `${params.name}: {{ t_no_data|escapejs }}`;
+                    if (!params.data) return `${params.name}: {{ t_no_data|escapejs }} (${metricLabel})`;
                     const d = params.data;
                     const metrics = {
                         children: sum(demographicRows(row => row.country_slug === d.slug && yearMatches(row)), 'total_children'),
@@ -953,6 +960,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         state[dimension.dataset.removeDimension] = null;
         updateCountryChips();
         updateAll();
+        renderCountryOptions();
     });
     document.addEventListener('click', function (event) {
         if (!countryPanel.contains(event.target) && !countryButton.contains(event.target)) closeCountryPanel();
@@ -963,6 +971,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     yearSelect.addEventListener('change', function () {
         state.year = this.value;
+        renderCountryOptions();
         if (state.playTimer) {
             clearInterval(state.playTimer);
             state.playTimer = null;
@@ -990,6 +999,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     mapMetric.addEventListener('change', function () {
         state.metric = this.value;
         updateMap();
+        renderCountryOptions();
     });
     mapPlay.addEventListener('click', function () {
         if (state.playTimer) {
@@ -1070,6 +1080,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             if (state.sector) state.mechanism = null;
             updateCountryChips();
             updateAll();
+            renderCountryOptions();
         });
 
         mechanismChart.on('click', params => {
@@ -1079,6 +1090,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             if (state.mechanism) state.sector = null;
             updateCountryChips();
             updateAll();
+            renderCountryOptions();
         });
     } catch (error) {
         console.error('Landing data failed:', error);
