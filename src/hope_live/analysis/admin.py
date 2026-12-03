@@ -119,6 +119,8 @@ class GrievanceAggregateAdmin(ReadOnlyDeletableAdmin):
         "dimension_type",
         "dimension_value",
         "ticket_count",
+        "avg_resolution_days",
+        "ticket_source",
     )
     list_filter = ("time_grain", "country_slug", "dimension_type", "date")
     search_fields = ("country_slug", "dimension_type", "dimension_value")
@@ -131,11 +133,17 @@ class RiskAggregateAdmin(ReadOnlyDeletableAdmin):
         "time_grain",
         "country_slug",
         "module",
+        "risk_code",
+        "register_risk_id",
         "risk_name",
         "program_name",
         "category",
         "issue_count",
+        "amount_usd",
+        "numerator",
+        "denominator",
         "percentage",
+        "severity_mode",
         "severity",
         "trend",
     )
@@ -145,6 +153,15 @@ class RiskAggregateAdmin(ReadOnlyDeletableAdmin):
 
 @admin.register(RiskDefinition)
 class RiskDefinitionAdmin(admin.ModelAdmin):
-    list_display = ("risk_code", "name", "module", "category", "default_severity", "scope", "active")
+    list_display = (
+        "risk_code",
+        "register_risk_id",
+        "name",
+        "module",
+        "category",
+        "default_severity",
+        "scope",
+        "active",
+    )
     list_filter = ("category", "default_severity", "scope", "module", "active")
     search_fields = ("risk_code", "name", "module")

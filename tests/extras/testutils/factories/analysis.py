@@ -34,6 +34,7 @@ class FinancialAggregateFactory(AutoRegisterModelFactory):
     dimension_value = factory.Faker("word")
 
     total_usd = factory.Faker("pydecimal", left_digits=10, right_digits=2, positive=True)
+    entitlement_usd = factory.Faker("pydecimal", left_digits=10, right_digits=2, positive=True)
     total_qty = factory.Faker("pydecimal", left_digits=10, right_digits=2, positive=True)
     payment_count = factory.Faker("random_int", min=1, max=1000)
 
@@ -95,10 +96,12 @@ class RiskAggregateFactory(AutoRegisterModelFactory):
         elements=["registration", "payment_operations", "reconciliation", "verification", "grievance"],
     )
     risk_code = factory.LazyAttribute(lambda o: o.dimension_value)
+    register_risk_id = ""
     risk_name = factory.Faker("sentence", nb_words=3)
     program_name = factory.Faker("company")
     category = factory.Faker("random_element", elements=[c.value for c in RiskCategory])
     issue_count = factory.Faker("random_int", min=0, max=500)
+    amount_usd = factory.Faker("pydecimal", left_digits=10, right_digits=2, positive=True)
     percentage = factory.Faker("pydecimal", left_digits=2, right_digits=2, positive=True)
     unit_label = "payments"
     severity = factory.Faker("random_element", elements=["critical", "warning", "caution", "normal"])

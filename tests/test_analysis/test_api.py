@@ -15,11 +15,25 @@ def api_client():
 
 
 @pytest.mark.django_db
-def test_aggregate_list_risk_unauthenticated_empty(api_client):
+def test_aggregate_list_risk_unauthenticated_forbidden(api_client):
     RiskAggregateFactory.create_batch(2)
     response = api_client.get("/api/analysis/daily-aggregates/", {"dashboard": "risk"})
-    assert response.status_code == 200
-    assert response.data == []
+    assert response.status_code == 403
+
+
+@pytest.mark.django_db
+def test_aggregate_list_disables_browser_cache(api_client, user_factory):
+    user = user_factory()
+    api_client.force_authenticate(user=user)
+    RiskAggregateFactory()
+
+    first = api_client.get("/api/analysis/daily-aggregates/", {"dashboard": "risk"})
+    second = api_client.get("/api/analysis/daily-aggregates/", {"dashboard": "risk"})
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert "no-store" in first["Cache-Control"]
+    assert "no-store" in second["Cache-Control"]
 
 
 @pytest.mark.django_db
@@ -35,6 +49,12 @@ def test_aggregate_list_risk_dashboard(api_client, user_factory):
     assert "module" in response.data[0]
     assert "severity" in response.data[0]
     assert "risk_code" in response.data[0]
+    assert "register_risk_id" in response.data[0]
+    assert "amount_usd" in response.data[0]
+    assert "numerator" in response.data[0]
+    assert "denominator" in response.data[0]
+    assert "severity_mode" in response.data[0]
+    assert "action" in response.data[0]
     assert "category" in response.data[0]
     assert "program_name" in response.data[0]
 

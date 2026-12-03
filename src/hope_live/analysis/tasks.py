@@ -7,6 +7,7 @@ from celery import shared_task  # type: ignore[import-untyped]
 from constance import config
 from django.apps import apps
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.db import models, transaction
 from tenacity import retry, stop_after_attempt, wait_exponential
 
@@ -25,6 +26,26 @@ logger = logging.getLogger(__name__)
 
 BATCH_SIZE = 1000
 
+# Kept in sync with analysis.migrations.0015_risk_phase1_definitions. The old
+# report feed can still return these codes until it is redeployed; removing them
+# after every risk upsert keeps retired indicators out of the API and dashboard.
+RETIRED_RISK_CODES = frozenset(
+    {
+        "ACTIVE_ADJUDICATION_TICKETS",
+        "EXCEEDED_DISPERSION_DATE",
+        "EXCEEDING_RECONCILIATION_WINDOW",
+        "HIGH_FAILED_VERIFICATION_RATE",
+        "MISSING_ID_DOCUMENTS",
+        "NOT_READY_FOR_PAYMENT",
+        "PENDING_MERGE_5D",
+        "POSSIBLE_DUPLICATES",
+        "RDIS_WITH_ERRORS",
+        "UNASSIGNED_CASES",
+        "UNFINISHED_VERIFICATION_PLANS",
+        "UNRESOLVED_GRIEVANCES_30D",
+    }
+)
+
 # Report queries historically used a few spellings for the same cohort.
 PROGRAM_TYPE_ALIASES: dict[str, str] = {
     "SOCIAL": ProgramType.SOCIAL,
@@ -35,6 +56,8 @@ PROGRAM_TYPE_ALIASES: dict[str, str] = {
     "HOUSEHOLD": ProgramType.STANDARD,
     "HOUSEHOLDS": ProgramType.STANDARD,
     "STANDARD": ProgramType.STANDARD,
+    "UNSPECIFIED": ProgramType.UNSPECIFIED,
+    "UNKNOWN": ProgramType.UNSPECIFIED,
 }
 
 
@@ -52,7 +75,15 @@ def _fetch_url_with_retry(url: str, headers: dict[str, str], timeout: int) -> re
     return response
 
 
+def _is_year_partitioned(datasets: list[dict[str, Any]]) -> bool:
+    """Report queries are normally split into one dataset per year."""
+    return any(dataset.get("arguments", {}).get("year") is not None for dataset in datasets)
+
+
 def _determine_target_years(datasets: list[dict[str, Any]], requested_years: list[int] | None) -> list[int]:
+    if not _is_year_partitioned(datasets):
+        # One dataset holds every year: it only needs to be processed once.
+        return [datetime.date.today().year]
     if requested_years:
         return requested_years
     years = []
@@ -63,6 +94,28 @@ def _determine_target_years(datasets: list[dict[str, Any]], requested_years: lis
     if not years:
         years.append(datetime.date.today().year)
     return sorted(set(years))
+
+
+def _delete_aggregates_for_year(model_name: str, target_year: int, datasets: list[dict[str, Any]]) -> int:
+    """Delete existing aggregate rows for an empty feed.
+
+    Year-partitioned feeds only clear the matching year. A single unpartitioned
+    feed holds every year, so an empty response clears the whole model.
+    """
+    model_class = apps.get_model("analysis", model_name)
+    queryset = model_class.objects.all()
+    if _is_year_partitioned(datasets):
+        queryset = queryset.filter(date__year=target_year)
+    deleted, _ = queryset.delete()
+    return deleted
+
+
+def _delete_retired_risk_aggregates() -> int:
+    """Remove retired risk codes that an older report feed may still return."""
+    deleted, _ = RiskAggregate.objects.filter(risk_code__in=RETIRED_RISK_CODES).delete()
+    if deleted:
+        logger.info(f"Removed {deleted} retired risk aggregate row(s) after sync")
+    return deleted
 
 
 def _process_year_data(  # noqa: PLR0913
@@ -84,12 +137,31 @@ def _process_year_data(  # noqa: PLR0913
     all_rows = _fetch_all_pages(data_endpoint, headers, job_id)
 
     if not all_rows:
-        logger.warning(f"[Job {job_id}] No data returned for year {target_year}")
+        deleted = _delete_aggregates_for_year(model_name, target_year, datasets)
+        logger.warning(
+            f"[Job {job_id}] No data returned for year {target_year}; deleted {deleted} stale {model_name} row(s)"
+        )
         return 0
 
     logger.info(f"[Job {job_id}] Total rows fetched for year {target_year}: {len(all_rows)}")
     save_aggregates(all_rows, target_year, model_name, update_fields)
+    if model_name == "RiskAggregate":
+        _delete_retired_risk_aggregates()
     return len(all_rows)
+
+
+def _invalidate_aggregates_cache() -> None:
+    """Drop cached aggregates API responses so dashboards show freshly synced data.
+
+    The API is decorated with ``cache_page`` (6 hours). Without this, a dashboard loaded
+    before a sync keeps receiving the previous - possibly empty - payload until the TTL
+    expires, even though the database has been updated.
+    """
+    try:
+        cache.delete_pattern("views.decorators.cache.cache_page.*")
+        cache.delete_pattern("views.decorators.cache.cache_header.*")
+    except AttributeError:  # cache backend without delete_pattern support
+        cache.clear()
 
 
 @shared_task(name="hope_live.analysis.tasks.sync_daily_aggregates", bind=True)  # type: ignore[untyped-decorator]
@@ -110,22 +182,39 @@ def sync_daily_aggregates(
         headers = {"Authorization": f"Token {token}"}
 
         configs = [
-            (config.HOPE_FINANCIAL_REPORT_QUERY_ID, "FinancialAggregate", ["total_usd", "total_qty", "payment_count"]),
+            (
+                config.HOPE_FINANCIAL_REPORT_QUERY_ID,
+                "FinancialAggregate",
+                ["total_usd", "entitlement_usd", "total_qty", "payment_count"],
+            ),
             (
                 config.HOPE_DEMOGRAPHIC_REPORT_QUERY_ID,
                 "DemographicAggregate",
                 ["total_beneficiaries", "total_children", "total_pwd", "total_households"],
             ),
             (config.HOPE_COMPLETION_REPORT_QUERY_ID, "CompletionAggregate", ["payment_count", "total_usd"]),
-            (config.HOPE_GRIEVANCE_REPORT_QUERY_ID, "GrievanceAggregate", ["ticket_count"]),
+            (
+                config.HOPE_GRIEVANCE_REPORT_QUERY_ID,
+                "GrievanceAggregate",
+                ["ticket_count", "avg_resolution_days", "ticket_source"],
+            ),
             (
                 getattr(config, "HOPE_RISK_REPORT_QUERY_ID", 10),
                 "RiskAggregate",
                 [
                     "issue_count",
+                    "amount_usd",
+                    "numerator",
+                    "denominator",
                     "percentage",
+                    "caution_threshold",
+                    "warning_threshold",
+                    "critical_threshold",
+                    "severity_mode",
+                    "action",
                     "module",
                     "risk_code",
+                    "register_risk_id",
                     "risk_name",
                     "category",
                     "unit_label",
@@ -164,6 +253,8 @@ def sync_daily_aggregates(
                 except Exception as e:
                     logger.exception(f"[Job {job_id}] Error syncing {model_name} for year {target_year}: {e}")
                     errors.append(f"{model_name} Year {target_year}: {e}")
+
+        _invalidate_aggregates_cache()
 
         if errors and job:
             job.error_message = "\n".join(errors)
@@ -207,10 +298,17 @@ def _prepare_sync_context(
 
 
 def _find_dataset_id_for_year(datasets: list[dict[str, Any]], year: int) -> int | None:
-    """Locate the dataset ID matching the target year."""
+    """Locate the dataset ID matching the target year.
+
+    Not every report query is partitioned by year: some expose a single dataset with no
+    ``year`` argument that holds every year's rows (e.g. the risk feed). Such a dataset is
+    processed once instead of being skipped for lacking a ``year`` argument.
+    """
     for dataset in datasets:
         if dataset.get("arguments", {}).get("year") == year:
             return int(dataset["id"])
+    if len(datasets) == 1 and not _is_year_partitioned(datasets):
+        return int(datasets[0]["id"])
     return None
 
 
@@ -247,6 +345,20 @@ def _fetch_all_pages(data_endpoint: str, headers: dict[str, str], job_id: str) -
     return all_rows
 
 
+COMPLETION_STATUS_MAP: dict[str, str] = {
+    "RECONCILED": "Reconciled",
+    "PENDING": "Open",
+    "OPEN": "Open",
+    "PARTIAL_REMAINDER": "Partial remainder",
+    "PARTIAL REMAINDER": "Partial remainder",
+    "UNSUCCESSFUL": "Unsuccessful",
+    "NOT_DELIVERED": "Not delivered",
+    "NOT DELIVERED": "Not delivered",
+    "NOT_DISTRIBUTED": "Not delivered",
+    "NOT DISTRIBUTED": "Not delivered",
+}
+
+
 def _transform_completion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     transformed: list[dict[str, Any]] = []
     for item in rows:
@@ -261,23 +373,33 @@ def _transform_completion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any
         if dim_type == "reconciliation_status":
             item["dimension_type"] = "status"
             dv = str(item.get("dimension_value", "")).strip().upper()
-            item["dimension_value"] = "Reconciled" if dv == "RECONCILED" else "Open"
+            item["dimension_value"] = COMPLETION_STATUS_MAP.get(dv, "Open")
 
         transformed.append(item)
     return transformed
 
 
 def _prepare_risk_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    category_map = {d.risk_code: d.category for d in RiskDefinition.objects.all()}
+    definition_map = {d.risk_code: d for d in RiskDefinition.objects.all()}
+    category_map = {code: d.category for code, d in definition_map.items()}
+    action_map = {code: d.action for code, d in definition_map.items()}
     prepared: list[dict[str, Any]] = []
     for item in rows:
         risk_code = str(item.get("risk_code") or item.get("dimension_value") or "").strip()
         item["risk_code"] = risk_code
+        item["register_risk_id"] = str(item.get("register_risk_id") or "").strip()
         item["module"] = str(item.get("module") or "").strip()
         item["program_name"] = str(item.get("program_name") or "").strip()
         item["severity"] = str(item.get("severity") or "normal").strip().lower()
         item["trend"] = str(item.get("trend") or "neutral").strip().lower()
         item["risk_name"] = str(item.get("risk_name") or "").strip()
+        item["amount_usd"] = item.get("amount_usd") or 0
+        item["numerator"] = item.get("numerator") if item.get("numerator") is not None else item.get("issue_count") or 0
+        item["denominator"] = item.get("denominator") or 0
+        item["action"] = str(item.get("action") or action_map.get(risk_code, "") or "").strip()
+        item["severity_mode"] = str(item.get("severity_mode") or "percentage").strip().lower()
+        if item["severity_mode"] not in {"percentage", "amount", "count"}:
+            item["severity_mode"] = "percentage"
         item["unit_label"] = str(item.get("unit_label") or "payments").strip()
         item["threshold_info"] = str(item.get("threshold_info") or "").strip()
         item["category"] = str(item.get("category") or category_map.get(risk_code, "") or "").strip()
@@ -404,5 +526,6 @@ def clear_daily_aggregates(user_id: int) -> str:
         c, _ = model_class.objects.all().delete()  # type: ignore[attr-defined]
         count += c
 
+    _invalidate_aggregates_cache()
     logger.info(f"Deleted {count} aggregate records by superuser {user.username}.")
     return f"Successfully deleted {count} aggregate records."
