@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', function () {
         critical: gettext('Critical'),
         warning: gettext('Warning'),
         caution: gettext('Caution'),
-        normal: gettext('Normal')
+        normal: gettext('Normal'),
+        no_data: gettext('No data')
     };
     const trendLabels = {
         up: gettext('Increasing'),
@@ -23,91 +24,78 @@ document.addEventListener('DOMContentLoaded', function () {
             label: gettext('Payment Operations'),
             subtitle: gettext('Payment, Reconciliation & Verification bottlenecks'),
             icon: spriteIcon('banknote'),
-            barColor: '#004C45',
             badgeBg: 'bg-unicef-green text-white'
         },
         payments: {
             label: gettext('Payment Operations'),
             subtitle: gettext('Payment, Reconciliation & Verification bottlenecks'),
             icon: spriteIcon('banknote'),
-            barColor: '#004C45',
             badgeBg: 'bg-unicef-green text-white'
         },
         registration: {
             label: gettext('Registration & Population'),
             subtitle: gettext('KYC, Identity documents & Geographic verification'),
             icon: spriteIcon('users'),
-            barColor: '#00AEEF',
             badgeBg: 'bg-unicef-blue text-black'
         },
         deduplication: {
             label: gettext('Deduplication & Adjudication'),
             subtitle: gettext('Biometric, Needs-Adjudication & Cross-channel duplicate issues'),
             icon: spriteIcon('search'),
-            barColor: '#0047BB',
             badgeBg: 'bg-unicef-blue-dark text-white'
         },
         verification: {
             label: gettext('Payment Verification'),
             subtitle: gettext('PVP execution, overdue tickets & high failure rates'),
             icon: spriteIcon('shield-check'),
-            barColor: '#FF7100',
             badgeBg: 'bg-unicef-orange text-black'
         },
         grievance: {
             label: gettext('Grievances & Safeguarding'),
             subtitle: gettext('Sensitive complaints, zero-reporting & FSP concentrations'),
             icon: spriteIcon('mail'),
-            barColor: '#E2231A',
             badgeBg: 'bg-unicef-red text-white'
         },
         grievances: {
             label: gettext('Grievances & Safeguarding'),
             subtitle: gettext('Sensitive complaints, zero-reporting & FSP concentrations'),
             icon: spriteIcon('mail'),
-            barColor: '#E2231A',
             badgeBg: 'bg-unicef-red text-white'
         },
         targeting: {
             label: gettext('Targeting & Eligibility'),
             subtitle: gettext('Vulnerability criteria & payment readiness anomalies'),
             icon: spriteIcon('map-pin'),
-            barColor: '#FFB500',
             badgeBg: 'bg-unicef-yellow text-black'
         },
         'payment operations': {
             label: gettext('Payment Operations'),
             subtitle: gettext('Fund commitments, needs adjudication and payment readiness'),
             icon: spriteIcon('banknote'),
-            barColor: '#004C45',
             badgeBg: 'bg-unicef-green text-white'
         },
         'payment reconciliation': {
             label: gettext('Payment Reconciliation'),
             subtitle: gettext('Unreconciled amounts and reconciliation performance'),
             icon: spriteIcon('chart-no-axes-column'),
-            barColor: '#0047BB',
             badgeBg: 'bg-unicef-blue-dark text-white'
         },
         'payment verification': {
             label: gettext('Payment Verification'),
             subtitle: gettext('Verification coverage and overdue tickets'),
             icon: spriteIcon('shield-check'),
-            barColor: '#FF7100',
             badgeBg: 'bg-unicef-orange text-black'
         },
         'registration & population': {
             label: gettext('Registration & Population'),
             subtitle: gettext('Minimum identity data completeness'),
             icon: spriteIcon('users'),
-            barColor: '#00AEEF',
             badgeBg: 'bg-unicef-blue text-black'
         },
         'grievances & safeguarding': {
             label: gettext('Grievances & Safeguarding'),
             subtitle: gettext('Grievance reporting and safeguarding signals'),
             icon: spriteIcon('mail'),
-            barColor: '#E2231A',
             badgeBg: 'bg-unicef-red text-white'
         }
     };
@@ -121,21 +109,75 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const dateDimension = ndx.dimension(d => d.date);
     const moduleDimension = ndx.dimension(d => d.module);
-    const severityDimension = ndx.dimension(d => d.severity);
-    const trendDimension = ndx.dimension(d => d.trend);
     const countryDimension = ndx.dimension(d => d.country_slug);
     const categoryDimension = ndx.dimension(d => d.category || '');
     const programDimension = ndx.dimension(d => d.program_name || '');
-
-    const volumeByDayGroup = dateDimension.group(d3.timeDay).reduceSum(d => d.issue_count);
-    const moduleGroup = moduleDimension.group().reduceSum(d => d.issue_count);
-    const severityGroup = severityDimension.group().reduceSum(d => d.issue_count);
-    const trendGroup = trendDimension.group().reduceSum(d => d.issue_count);
 
     // Risk display data is derived from the records that pass the current filters.
     // A crossfilter reducer is not used for this: its `remove` path cannot refresh
     // labels, so switching country left the previous country's programme/severity/
     // percentage on screen while only the counts were correct.
+    function recordTime(value) {
+        if (value instanceof Date) return value.getTime();
+        return Date.parse(value) || 0;
+    }
+
+    const definitionsEl = document.getElementById('risk-definitions');
+    const riskDefinitions = definitionsEl ? JSON.parse(definitionsEl.textContent || '[]') : [];
+    const FLAGGED_STATUSES = new Set(['critical', 'warning', 'caution']);
+    const STATUS_RANK = { critical: 4, warning: 3, caution: 2, normal: 1, no_data: 0 };
+
+    function countSeverity(count) {
+        if (count <= 0) return 'normal';
+        if (count <= 2) return 'caution';
+        if (count <= 5) return 'warning';
+        return 'critical';
+    }
+
+    function thresholdSeverity(pct, risk) {
+        const critical = risk.critical_threshold === null || risk.critical_threshold === undefined ? null : Number(risk.critical_threshold);
+        const warning = risk.warning_threshold === null || risk.warning_threshold === undefined ? null : Number(risk.warning_threshold);
+        const caution = risk.caution_threshold === null || risk.caution_threshold === undefined ? null : Number(risk.caution_threshold);
+        if (critical !== null && pct > critical) return 'critical';
+        if (warning !== null && pct > warning) return 'warning';
+        if (caution !== null && pct > caution) return 'caution';
+        return 'normal';
+    }
+
+    function computeRiskMetrics(risk) {
+        const mode = risk.severity_mode || 'percentage';
+        const numerator = Number(risk.numerator) || 0;
+        const denominator = Number(risk.denominator) || 0;
+        risk.severity_mode = mode;
+        if (mode === 'count') {
+            risk.weightedPercentage = null;
+            risk.smallSample = false;
+            risk.severity = countSeverity(Number(risk.issue_count) || 0);
+            return risk;
+        }
+        const pct = denominator > 0 ? (numerator / denominator) * 100 : null;
+        risk.weightedPercentage = pct;
+        risk.smallSample = mode === 'percentage' && denominator > 0 && denominator < 30;
+        if (pct === null) {
+            // Backwards compatibility for rows synced before the denominator
+            // fields existed: keep the latest row's percentage/severity.
+            if (risk.latest_percentage !== null && risk.latest_percentage !== undefined) {
+                risk.weightedPercentage = Number(risk.latest_percentage);
+                risk.severity = risk.latest_severity || thresholdSeverity(risk.weightedPercentage, risk);
+            } else if (risk.latest_severity) {
+                risk.weightedPercentage = null;
+                risk.severity = risk.latest_severity;
+            } else {
+                risk.severity = 'no_data';
+            }
+        } else if (risk.smallSample) {
+            risk.severity = countSeverity(numerator);
+        } else {
+            risk.severity = thresholdSeverity(pct, risk);
+        }
+        return risk;
+    }
+
     function recordTime(value) {
         if (value instanceof Date) return value.getTime();
         return Date.parse(value) || 0;
@@ -147,13 +189,53 @@ document.addEventListener('DOMContentLoaded', function () {
             target.dateValue = value;
             target.risk_name = record.risk_name;
             target.module = record.module;
-            target.severity = record.severity;
-            target.trend = record.trend;
-            target.percentage = record.percentage;
             target.register_risk_id = record.register_risk_id;
             target.unit_label = record.unit_label;
             target.description = record.description;
+            target.action = record.action;
+            target.threshold_info = record.threshold_info;
+            target.caution_threshold = record.caution_threshold;
+            target.warning_threshold = record.warning_threshold;
+            target.critical_threshold = record.critical_threshold;
+            target.severity_mode = record.severity_mode;
+            target.latest_percentage = record.percentage;
+            target.latest_severity = record.severity;
         }
+    }
+
+    function mergeRecord(target, record, extra = {}) {
+        target.issue_count += Number(record.issue_count) || 0;
+        target.amount_usd += Number(record.amount_usd) || 0;
+        target.numerator += Number(record.numerator) || 0;
+        target.denominator += Number(record.denominator) || 0;
+        applyLatestMetadata(target, record);
+        const time = recordTime(record.date);
+        if (!target.byDate.has(time)) {
+            target.byDate.set(time, { issue_count: 0, numerator: 0, denominator: 0 });
+        }
+        const bucket = target.byDate.get(time);
+        bucket.issue_count += Number(record.issue_count) || 0;
+        bucket.numerator += Number(record.numerator) || 0;
+        bucket.denominator += Number(record.denominator) || 0;
+        Object.assign(target, extra);
+        return target;
+    }
+
+    function trendFor(target) {
+        const dates = Array.from(target.byDate.keys()).sort((a, b) => a - b);
+        if (dates.length < 2) return 'neutral';
+        const current = target.byDate.get(dates[dates.length - 1]);
+        const previous = target.byDate.get(dates[dates.length - 2]);
+        const value = bucket => {
+            if (target.severity_mode === 'count') return bucket.issue_count;
+            return bucket.denominator > 0 ? (bucket.numerator / bucket.denominator) * 100 : null;
+        };
+        const a = value(previous);
+        const b = value(current);
+        if (a === null || b === null) return 'neutral';
+        if (b > a + 0.01) return 'up';
+        if (b < a - 0.01) return 'down';
+        return 'neutral';
     }
 
     function collectFilteredRisks() {
@@ -165,12 +247,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
             let risk = byRisk.get(record.risk_code);
             if (!risk) {
-                risk = { risk_code: record.risk_code, issue_count: 0, amount_usd: 0, dateValue: -1 };
+                risk = {
+                    risk_code: record.risk_code,
+                    issue_count: 0,
+                    amount_usd: 0,
+                    numerator: 0,
+                    denominator: 0,
+                    dateValue: -1,
+                    byDate: new Map()
+                };
                 byRisk.set(record.risk_code, risk);
             }
-            risk.issue_count += record.issue_count;
-            risk.amount_usd += +record.amount_usd || 0;
-            applyLatestMetadata(risk, record);
+            mergeRecord(risk, record);
 
             const rowKey = JSON.stringify([record.risk_code, record.country_slug, record.program_name]);
             let row = byRow.get(rowKey);
@@ -181,22 +269,65 @@ document.addEventListener('DOMContentLoaded', function () {
                     program_name: record.program_name,
                     issue_count: 0,
                     amount_usd: 0,
-                    dateValue: -1
+                    numerator: 0,
+                    denominator: 0,
+                    dateValue: -1,
+                    byDate: new Map()
                 };
                 byRow.set(rowKey, row);
             }
-            row.issue_count += record.issue_count;
-            row.amount_usd += +record.amount_usd || 0;
-            applyLatestMetadata(row, record);
+            mergeRecord(row, record);
         });
 
+        const finish = item => {
+            item.trend = trendFor(item);
+            computeRiskMetrics(item);
+            delete item.byDate;
+            delete item.dateValue;
+            return item;
+        };
+
         return {
-            byRisk: Array.from(byRisk.values()).filter(r => r.issue_count > 0),
-            byRow: Array.from(byRow.values()).filter(r => r.issue_count > 0)
+            byRisk: Array.from(byRisk.values()).map(finish),
+            byRow: Array.from(byRow.values()).map(finish)
         };
     }
 
-    const totalIssues = ndx.groupAll().reduceSum(d => d.issue_count);
+    function collectStatuses() {
+        if (riskDefinitions.length === 0) {
+            // Test databases and pre-definition deployments do not have the
+            // definitions JSON; fall back to the filtered risk rows.
+            return collectFilteredRisks().byRisk;
+        }
+        const byRisk = new Map(collectFilteredRisks().byRisk.map(item => [item.risk_code, item]));
+        const definitions = riskDefinitions.filter(definition => {
+            if (currentCategory !== 'all' && definition.category !== currentCategory) return false;
+            if (selectedModule && (definition.module || '').toLowerCase() !== selectedModule) return false;
+            return true;
+        });
+        return definitions.map(definition => {
+            const existing = byRisk.get(definition.risk_code);
+            if (existing) return existing;
+            return computeRiskMetrics({
+                risk_code: definition.risk_code,
+                register_risk_id: definition.register_risk_id,
+                risk_name: definition.name,
+                module: definition.module,
+                category: definition.category,
+                description: definition.description,
+                action: definition.action,
+                threshold_info: definition.threshold,
+                unit_label: definition.entity || '',
+                issue_count: 0,
+                amount_usd: 0,
+                numerator: 0,
+                denominator: 0,
+                severity_mode: 'percentage',
+                byDate: new Map(),
+                trend: 'neutral'
+            });
+        });
+    }
 
     // Initialize Timeline ECharts
     const timelineElement = document.getElementById('time-focus-chart');
@@ -210,16 +341,56 @@ document.addEventListener('DOMContentLoaded', function () {
         return d3.format(',')(val || 0);
     }
 
-    function updateKPIs() {
-        const risks = collectFilteredRisks().byRisk;
-        const totalEl = document.getElementById('total-issues');
-        const critEl = document.getElementById('total-critical');
-        if (totalEl) totalEl.textContent = formatCount(risks.length);
-        if (critEl) critEl.textContent = formatCount(risks.filter(risk => risk.severity === 'critical').length);
-    }
-
     function formatMoney(val) {
         return '$' + d3.format(',.0f')(val || 0);
+    }
+
+    function formatPercent(value) {
+        return value === null || value === undefined ? '—' : `${d3.format(',.1f')(value)}%`;
+    }
+
+    function updateKPIs() {
+        const statuses = collectStatuses();
+        const flagged = statuses.filter(item => FLAGGED_STATUSES.has(item.severity));
+        const totalEl = document.getElementById('total-issues');
+        const critEl = document.getElementById('total-critical');
+        if (totalEl) totalEl.textContent = formatCount(flagged.length);
+        if (critEl) critEl.textContent = formatCount(statuses.filter(item => item.severity === 'critical').length);
+    }
+
+    function renderRagDistribution() {
+        const bar = document.getElementById('rag-distribution-bar');
+        const legend = document.getElementById('rag-distribution-legend');
+        if (!bar || !legend) return;
+        const statuses = collectStatuses();
+        const counts = { critical: 0, warning: 0, caution: 0, normal: 0, no_data: 0 };
+        statuses.forEach(item => {
+            const key = counts[item.severity] === undefined ? 'no_data' : item.severity;
+            counts[key] += 1;
+        });
+        const total = statuses.length || 1;
+        const totalEl = document.getElementById('rag-total');
+        if (totalEl) totalEl.textContent = `${formatCount(statuses.length)} ${gettext('indicators')}`;
+        const order = ['critical', 'warning', 'caution', 'normal', 'no_data'];
+        const colors = {
+            critical: 'bg-unicef-red',
+            warning: 'bg-unicef-orange',
+            caution: 'bg-unicef-yellow',
+            normal: 'bg-unicef-green',
+            no_data: 'bg-black/20'
+        };
+        bar.innerHTML = order
+            .filter(key => counts[key] > 0)
+            .map(key => `<div class="${colors[key]}" style="width:${(counts[key] / total) * 100}%" title="${severityLabels[key]}: ${counts[key]}"></div>`)
+            .join('');
+        bar.setAttribute('aria-label', order.map(key => `${severityLabels[key]}: ${counts[key]}`).join(', '));
+        legend.innerHTML = order.map(key => `
+            <div class="flex items-center justify-between gap-2">
+                <span class="flex items-center gap-1.5 font-semibold text-black">
+                    <span class="w-2 h-2 rounded-full ${colors[key]}"></span>${severityLabels[key]}
+                </span>
+                <span class="tabular-nums text-black/70">${counts[key]} <span class="text-black/40">(${((counts[key] / total) * 100).toFixed(0)}%)</span></span>
+            </div>`).join('');
     }
 
     function renderSeverityBadge(sev) {
@@ -227,7 +398,8 @@ document.addEventListener('DOMContentLoaded', function () {
             critical: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-unicef-red text-white shadow-xs">${severityLabels.critical}</span>`,
             warning: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-unicef-orange text-black shadow-xs">${severityLabels.warning}</span>`,
             caution: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-unicef-yellow text-black shadow-xs">${severityLabels.caution}</span>`,
-            normal: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-unicef-green text-white shadow-xs">${severityLabels.normal}</span>`
+            normal: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-unicef-green text-white shadow-xs">${severityLabels.normal}</span>`,
+            no_data: `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-black/10 text-black/70 shadow-xs">${severityLabels.no_data}</span>`
         };
         return badges[sev] || `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-black/10 text-black">${sev}</span>`;
     }
@@ -247,10 +419,16 @@ document.addEventListener('DOMContentLoaded', function () {
         const countBadge = document.getElementById('modules-monitored-count');
         if (!container) return;
 
-        const total = totalIssues.value();
-        const modData = moduleGroup.all()
-            .filter(d => d.key && d.value > 0)
-            .sort((a, b) => b.value - a.value);
+        const statuses = collectStatuses();
+        const byModule = {};
+        statuses.forEach(item => {
+            const key = (item.module || 'other').toLowerCase();
+            if (!byModule[key]) byModule[key] = [];
+            byModule[key].push(item);
+        });
+        const modData = Object.entries(byModule)
+            .map(([key, items]) => ({ key, items, total: items.length }))
+            .sort((a, b) => b.total - a.total);
 
         if (countBadge) {
             countBadge.textContent = `${modData.length} ${gettext('modules')}`;
@@ -261,33 +439,48 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
+        const statusOrder = ['critical', 'warning', 'caution', 'normal', 'no_data'];
+        const statusColors = {
+            critical: 'bg-unicef-red',
+            warning: 'bg-unicef-orange',
+            caution: 'bg-unicef-yellow',
+            normal: 'bg-unicef-green',
+            no_data: 'bg-black/20'
+        };
+
         container.innerHTML = modData.map(d => {
-            const meta = moduleMeta[d.key.toLowerCase()] || {
+            const meta = moduleMeta[d.key] || {
                 label: d.key.charAt(0).toUpperCase() + d.key.slice(1),
-                barColor: '#00AEEF',
                 icon: spriteIcon('layers')
             };
-            const pct = total > 0 ? ((d.value / total) * 100).toFixed(1) : '0.0';
             const isSelected = selectedModule === d.key;
             const selectedClass = isSelected
                 ? 'ring-2 ring-unicef-blue border-unicef-blue bg-white shadow-sm'
                 : 'hover:bg-black/[0.03]';
+            const counts = { critical: 0, warning: 0, caution: 0, normal: 0, no_data: 0 };
+            d.items.forEach(item => { counts[item.severity] = (counts[item.severity] || 0) + 1; });
+            const flagged = d.items.filter(item => FLAGGED_STATUSES.has(item.severity)).length;
+            const segments = statusOrder
+                .filter(key => counts[key] > 0)
+                .map(key => `<div class="${statusColors[key]}" style="width:${(counts[key] / d.total) * 100}%" title="${severityLabels[key]}: ${counts[key]}"></div>`)
+                .join('');
 
             return `
             <div class="p-2.5 rounded-lg cursor-pointer transition-all border border-black/10 ${selectedClass} module-bar-item" data-module="${d.key}">
-                <div class="flex items-center justify-between text-xs mb-1.5">
-                    <div class="flex items-center gap-1.5 font-bold text-black">
+                <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
+                    <div class="flex items-center gap-1.5 font-bold text-black min-w-0">
                         <span class="w-5 h-5 shrink-0 rounded bg-unicef-blue text-white inline-flex items-center justify-center">${meta.icon}</span>
-                        <span>${meta.label}</span>
+                        <span class="truncate">${meta.label}</span>
                     </div>
-                    <div class="text-black/80 font-bold tabular-nums">
-                        <span>${formatCount(d.value)}</span>
-                        <span class="text-xs font-normal text-black/60 ml-1">(${pct}%)</span>
+                    <div class="text-black/80 font-bold tabular-nums shrink-0">
+                        <span>${formatCount(d.total)}</span>
+                        <span class="text-xs font-normal text-black/60 ml-1">${gettext('indicators')}</span>
                     </div>
                 </div>
-                <div class="w-full bg-black/5 rounded-full h-1.5 overflow-hidden">
-                    <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background-color: ${meta.barColor}"></div>
+                <div class="w-full bg-black/5 rounded-full h-2 overflow-hidden flex">
+                    ${segments}
                 </div>
+                <div class="mt-1 text-[11px] text-black/50">${flagged} ${gettext('flagged')} · ${d.total - flagged} ${gettext('normal or no data')}</div>
             </div>`;
         }).join('');
 
@@ -310,19 +503,18 @@ document.addEventListener('DOMContentLoaded', function () {
         const container = document.getElementById('operational-modules-container');
         if (!container) return;
 
-        const activeRisks = collectFilteredRisks().byRisk;
+        const activeRisks = collectStatuses().filter(item => FLAGGED_STATUSES.has(item.severity));
 
         if (activeRisks.length === 0) {
             container.innerHTML = `
             <div class="bg-white rounded-lg shadow-sm border border-black/10 p-8 text-center">
-                <div class="w-10 h-10 mx-auto mb-2 rounded bg-unicef-blue text-white flex items-center justify-center">${spriteIcon('shield-check', 'h-5 w-5')}</div>
-                <h4 class="text-sm font-bold text-black">${gettext('No Operational Risk Anomalies')}</h4>
-                <p class="text-xs text-black/60 mt-1">${gettext('All operational thresholds are within normal tolerances for the selected filters.')}</p>
+                <div class="w-10 h-10 mx-auto mb-2 rounded bg-unicef-green text-white flex items-center justify-center">${spriteIcon('shield-check', 'h-5 w-5')}</div>
+                <h4 class="text-sm font-bold text-black">${gettext('No flagged operational risks')}</h4>
+                <p class="text-xs text-black/60 mt-1">${gettext('All indicators with data are within normal tolerances for the selected filters. Indicators without data are shown in the status distribution.')}</p>
             </div>`;
             return;
         }
 
-        // Group risks by module
         const byModule = {};
         activeRisks.forEach(risk => {
             const modKey = (risk.module || 'other').toLowerCase();
@@ -335,56 +527,41 @@ document.addEventListener('DOMContentLoaded', function () {
                 label: modKey.toUpperCase(),
                 subtitle: gettext('Operational metrics and bottlenecks'),
                 icon: spriteIcon('layers'),
-                barColor: '#00AEEF',
                 badgeBg: 'bg-unicef-blue text-black'
             };
-            const items = byModule[modKey].sort((a, b) => {
-                const rank = { critical: 4, warning: 3, caution: 2, normal: 1 };
-                return (rank[b.severity] || 0) - (rank[a.severity] || 0);
-            });
-            const moduleTotal = items.reduce((acc, cur) => acc + cur.issue_count, 0);
+            const items = byModule[modKey].sort((a, b) => (STATUS_RANK[b.severity] || 0) - (STATUS_RANK[a.severity] || 0));
 
             const cardsHtml = items.map(v => {
-                const sev = v.severity || 'normal';
-                const sevStyles = {
-                    critical: 'bg-white border-l-4 border-unicef-red text-black',
-                    warning: 'bg-white border-l-4 border-unicef-orange text-black',
-                    caution: 'bg-white border-l-4 border-unicef-yellow text-black',
-                    normal: 'bg-white border-l-4 border-unicef-green text-black'
-                };
-                const styleClass = sevStyles[sev] || sevStyles.normal;
-
-                let trendIcon = '<span class="text-black/60 font-bold text-sm" title="' + gettext('Stable') + '">—</span>';
-                if (v.trend === 'up') {
-                    trendIcon = '<span class="text-unicef-red font-bold text-sm" title="' + gettext('Increasing') + '">↗</span>';
-                } else if (v.trend === 'down') {
-                    trendIcon = '<span class="text-unicef-green font-bold text-sm" title="' + gettext('Decreasing') + '">↘</span>';
-                }
-
                 const unit = v.unit_label || gettext('issues');
-                const pctText = v.percentage !== null && v.percentage !== undefined ? `${v.percentage}%` : '';
-                let valDisplay;
-                if (v.amount_usd > 0) {
-                    valDisplay = `${formatMoney(v.amount_usd)} <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)} ${unit}${pctText ? ', ' + pctText : ''})</span>`;
-                } else if (pctText) {
-                    valDisplay = `${pctText} <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)} ${unit})</span>`;
+                const pct = formatPercent(v.weightedPercentage);
+                const denominator = Number(v.denominator) || 0;
+                const numerator = Number(v.numerator) || 0;
+                let metric;
+                if (v.severity_mode === 'count') {
+                    metric = `${formatCount(v.issue_count)} <span class="text-xs font-normal text-black/60">${unit}</span>`;
+                } else if (v.severity_mode === 'amount' && Number(v.amount_usd) > 0) {
+                    metric = `${formatMoney(v.amount_usd)} <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)} ${unit}, ${pct})</span>`;
                 } else {
-                    valDisplay = `${formatCount(v.issue_count)} <span class="text-xs font-normal text-black/60">${unit}</span>`;
+                    const denominatorText = denominator > 0 ? formatCount(denominator) : '—';
+                    metric = `${pct} <span class="text-xs font-normal text-black/60">(${formatCount(numerator)} / ${denominatorText} ${unit})</span>`;
                 }
-
+                const smallSample = v.smallSample
+                    ? `<span class="inline-flex items-center rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-bold text-black/60" title="${gettext('Count bands are used when the denominator is below 30')}">${gettext('Small sample')}</span>`
+                    : '';
+                const action = v.action || v.description || '';
                 return `
-                <div class="rounded-lg border p-3 border-l-4 transition-all shadow-sm ${styleClass} flex flex-col justify-between">
+                <div class="rounded-lg border p-3 border-l-4 transition-all shadow-sm bg-white border-l-4 ${v.severity === 'critical' ? 'border-unicef-red' : v.severity === 'warning' ? 'border-unicef-orange' : 'border-unicef-yellow'} flex flex-col justify-between">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <h5 class="text-xs font-bold text-black leading-snug">${v.register_risk_id ? v.register_risk_id + ' · ' : ''}${v.risk_name || v.risk_code}</h5>
-                        <div class="flex items-center gap-1 shrink-0">
-                            ${trendIcon}
+                        <div class="min-w-0">
+                            <h5 class="text-xs font-bold text-black leading-snug truncate" title="${escapeHtml(v.risk_name || v.risk_code)}">${v.register_risk_id ? v.register_risk_id + ' · ' : ''}${escapeHtml(v.risk_name || v.risk_code)}</h5>
+                            <div class="mt-1 flex items-center gap-1.5 flex-wrap">${renderSeverityBadge(v.severity)}${smallSample}</div>
                         </div>
+                        <div class="flex items-center gap-1 shrink-0">${renderTrendBadge(v.trend)}</div>
                     </div>
-                    <div class="text-lg font-bold leading-none mb-1 tabular-nums">
-                        ${valDisplay}
-                    </div>
-                    <div class="text-xs text-black/70 line-clamp-2 leading-tight">
-                        ${v.description || ''}
+                    <div class="text-lg font-bold leading-none mb-2 tabular-nums">${metric}</div>
+                    <div class="space-y-1 text-[11px] leading-snug text-black/60">
+                        <p class="line-clamp-1" title="${escapeHtml(v.threshold_info || '')}"><span class="font-bold text-black/70">${gettext('Threshold')}:</span> ${escapeHtml(v.threshold_info || '—')}</p>
+                        <p class="line-clamp-2" title="${escapeHtml(action)}"><span class="font-bold text-black/70">${gettext('Action')}:</span> ${escapeHtml(action || '—')}</p>
                     </div>
                 </div>`;
             }).join('');
@@ -400,7 +577,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
                     </div>
                     <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${meta.badgeBg}">
-                        ${formatCount(moduleTotal)} ${gettext('Issues')}
+                        ${formatCount(items.length)} ${gettext('indicators')}
                     </span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -414,47 +591,60 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateTopTable() {
         const rows = collectFilteredRisks().byRow
-            .sort((a, b) => b.issue_count - a.issue_count);
+            .filter(v => FLAGGED_STATUSES.has(v.severity))
+            .sort((a, b) => (STATUS_RANK[b.severity] || 0) - (STATUS_RANK[a.severity] || 0) || b.issue_count - a.issue_count);
 
         const tableBody = document.getElementById('risk-top-table');
         if (!tableBody) return;
 
         tableBody.innerHTML = rows.map(v => {
-            const pct = v.percentage !== null && v.percentage !== undefined ? `${v.percentage}%` : '—';
-            const amount = v.amount_usd > 0 ? formatMoney(v.amount_usd) : '—';
-            const label = `${v.register_risk_id ? v.register_risk_id + ' · ' : ''}${v.risk_name || v.risk_code}`;
-            return `<tr class="hover:bg-black/[0.03] transition-colors">
-                <td class="py-2.5 px-3 font-semibold text-black text-xs">${escapeHtml(label)}</td>
+            const pct = v.severity_mode === 'count' ? '—' : formatPercent(v.weightedPercentage);
+            const issues = `${formatCount(v.issue_count)} / ${v.denominator > 0 ? formatCount(v.denominator) : '—'}`;
+            const smallSample = v.smallSample
+                ? `<span class="ml-1 inline-flex rounded bg-black/5 px-1 py-0.5 text-[10px] font-bold text-black/60" title="${gettext('Count bands are used when the denominator is below 30')}">${gettext('Small sample')}</span>`
+                : '';
+            const action = v.action || '—';
+            return `<tr class="hover:bg-black/[0.03] transition-colors align-top">
+                <td class="py-2.5 px-3 font-bold text-black text-xs whitespace-nowrap">${escapeHtml(v.register_risk_id || '—')}</td>
+                <td class="py-2.5 px-3 font-semibold text-black text-xs">${escapeHtml(v.risk_name || v.risk_code)}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(formatCountry(v.country))}</td>
-                <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.module)}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.program_name || '—')}</td>
                 <td class="py-2.5 px-3 text-center">${renderSeverityBadge(v.severity)}</td>
-                <td class="py-2.5 px-3 text-center">${renderTrendBadge(v.trend)}</td>
-                <td class="py-2.5 px-3 text-right font-bold text-black text-xs tabular-nums">${formatCount(v.issue_count)}</td>
-                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${amount}</td>
-                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${pct}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${pct}${smallSample}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums whitespace-nowrap">${issues}</td>
+                <td class="py-2.5 px-3 text-black/60 text-[11px] max-w-[220px]"><span class="line-clamp-2" title="${escapeHtml(v.threshold_info || '')}">${escapeHtml(v.threshold_info || '—')}</span></td>
+                <td class="py-2.5 px-3 text-black/60 text-[11px] max-w-[220px]"><span class="line-clamp-2" title="${escapeHtml(action)}">${escapeHtml(action)}</span></td>
             </tr>`;
         }).join('');
     }
 
     function updateAll() {
         updateKPIs();
+        renderRagDistribution();
         updateModuleBars();
         updateOperationalCards();
         updateTopTable();
 
-        // Issues Timeline Chart
+        // Flagged-indicator timeline: one count per indicator, not a sum of
+        // incompatible issue types.
         if (timelineChart) {
-            const timelineData = volumeByDayGroup.all()
-                .filter(d => d.key !== null)
-                .map(d => [d.key.getTime(), d.value]);
+            const dayMap = new Map();
+            ndx.allFiltered().forEach(record => {
+                if (!record.risk_code || !(Number(record.issue_count) > 0)) return;
+                const key = d3.timeDay(record.date).getTime();
+                if (!dayMap.has(key)) dayMap.set(key, new Set());
+                dayMap.get(key).add(record.risk_code);
+            });
+            const timelineData = Array.from(dayMap.entries())
+                .map(([time, codes]) => [time, codes.size])
+                .sort((a, b) => a[0] - b[0]);
 
             timelineChart.setOption({
                 tooltip: {
                     trigger: 'axis',
                     formatter: function (params) {
                         const date = new Date(params[0].value[0]);
-                        return `${d3.timeFormat('%B %d, %Y')(date)}<br/><b>${formatCount(params[0].value[1])}</b> ${gettext('issues')}`;
+                        return `${d3.timeFormat('%B %d, %Y')(date)}<br/><b>${formatCount(params[0].value[1])}</b> ${gettext('indicators flagged')}`;
                     }
                 },
                 toolbox: {
@@ -479,7 +669,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     splitLine: { lineStyle: { type: 'dashed', color: 'rgba(0,0,0,0.08)' } }
                 },
                 series: [{
-                    name: gettext('Issues'),
+                    name: gettext('Indicators'),
                     type: 'bar',
                     data: timelineData,
                     itemStyle: { color: '#00AEEF', borderRadius: [2, 2, 0, 0] },
@@ -518,6 +708,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 d.date = dateFormat(d.date);
                 d.issue_count = +d.issue_count;
                 d.amount_usd = +d.amount_usd || 0;
+                d.numerator = +d.numerator || 0;
+                d.denominator = +d.denominator || 0;
+                d.caution_threshold = d.caution_threshold === null || d.caution_threshold === undefined ? null : +d.caution_threshold;
+                d.warning_threshold = d.warning_threshold === null || d.warning_threshold === undefined ? null : +d.warning_threshold;
+                d.critical_threshold = d.critical_threshold === null || d.critical_threshold === undefined ? null : +d.critical_threshold;
+                d.severity_mode = d.severity_mode || 'percentage';
+                d.action = d.action || '';
                 d.register_risk_id = d.register_risk_id || '';
                 d.percentage = d.percentage === null || d.percentage === undefined ? null : +d.percentage;
                 d.severity = d.severity || 'normal';

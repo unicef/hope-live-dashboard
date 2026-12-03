@@ -2758,3 +2758,67 @@ msgid ""
 msgstr ""
 "Les seuils varient selon l'indicateur ; ouvrez les informations de "
 "l'indicateur pour connaître les bandes exactes."
+
+msgid "Risk distribution by status"
+msgstr "Répartition des risques par statut"
+
+msgid "Counts of indicators, not summed affected records"
+msgstr "Nombre d'indicateurs, et non somme des enregistrements concernés"
+
+msgid "Indicators"
+msgstr "Indicateurs"
+
+msgid "Flagged indicators"
+msgstr "Indicateurs signalés"
+
+msgid "Register"
+msgstr "Registre"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Weighted %"
+msgstr "% pondéré"
+
+msgid "Issues / denominator"
+msgstr "Cas / dénominateur"
+
+msgid "Threshold"
+msgstr "Seuil"
+
+msgid "Recommended action"
+msgstr "Action recommandée"
+
+msgid "No flagged operational risks"
+msgstr "Aucun risque opérationnel signalé"
+
+msgid ""
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
+msgstr ""
+"Tous les indicateurs disposant de données sont dans les tolérances normales "
+"pour les filtres sélectionnés. Les indicateurs sans données figurent dans la"
+" répartition par statut."
+
+msgid "Small sample"
+msgstr "Petit échantillon"
+
+msgid "Count bands are used when the denominator is below 30"
+msgstr ""
+"Des bandes de comptage sont utilisées lorsque le dénominateur est inférieur "
+"à 30"
+
+msgid "indicators"
+msgstr "indicateurs"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "indicators flagged"
+msgstr "indicateurs signalés"
+
+msgid "flagged"
+msgstr "signalés"
+
+msgid "normal or no data"
+msgstr "normaux ou sans données"

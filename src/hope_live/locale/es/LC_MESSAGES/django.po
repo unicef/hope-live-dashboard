@@ -2734,3 +2734,65 @@ msgid ""
 msgstr ""
 "Los umbrales varían según el indicador; abra la información del indicador "
 "para ver las bandas exactas."
+
+msgid "Risk distribution by status"
+msgstr "Distribución de riesgos por estado"
+
+msgid "Counts of indicators, not summed affected records"
+msgstr "Recuento de indicadores, no suma de registros afectados"
+
+msgid "Indicators"
+msgstr "Indicadores"
+
+msgid "Flagged indicators"
+msgstr "Indicadores señalados"
+
+msgid "Register"
+msgstr "Registro"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Weighted %"
+msgstr "% ponderado"
+
+msgid "Issues / denominator"
+msgstr "Casos / denominador"
+
+msgid "Threshold"
+msgstr "Umbral"
+
+msgid "Recommended action"
+msgstr "Acción recomendada"
+
+msgid "No flagged operational risks"
+msgstr "No hay riesgos operativos señalados"
+
+msgid ""
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
+msgstr ""
+"Todos los indicadores con datos están dentro de las tolerancias normales "
+"para los filtros seleccionados. Los indicadores sin datos se muestran en la "
+"distribución por estado."
+
+msgid "Small sample"
+msgstr "Muestra pequeña"
+
+msgid "Count bands are used when the denominator is below 30"
+msgstr "Se usan bandas de recuento cuando el denominador es inferior a 30"
+
+msgid "indicators"
+msgstr "indicadores"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "indicators flagged"
+msgstr "indicadores señalados"
+
+msgid "flagged"
+msgstr "señalados"
+
+msgid "normal or no data"
+msgstr "normales o sin datos"

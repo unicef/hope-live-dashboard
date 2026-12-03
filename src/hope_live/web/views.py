@@ -24,6 +24,7 @@ from hope_live.analysis.models import (
     FinancialAggregate,
     GrievanceAggregate,
     ProgramType,
+    RiskDefinition,
 )
 
 logger = logging.getLogger(__name__)
@@ -352,7 +353,23 @@ class RiskView(LoginRequiredMixin, TemplateView):
     template_name = "pages/risk.html"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
-        return super().get_context_data(**kwargs)
+        context = super().get_context_data(**kwargs)
+        context["risk_definitions"] = list(
+            RiskDefinition.objects.filter(active=True)
+            .order_by("register_risk_id")
+            .values(
+                "risk_code",
+                "register_risk_id",
+                "name",
+                "module",
+                "category",
+                "description",
+                "threshold",
+                "action",
+                "entity",
+            )
+        )
+        return context
 
 
 def set_language(request: HttpRequest) -> HttpResponseRedirect:

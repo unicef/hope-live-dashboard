@@ -142,8 +142,19 @@ class RiskAggregate(BaseAggregate):
 
     issue_count = models.IntegerField(default=0)
     amount_usd = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    numerator = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    denominator = models.DecimalField(max_digits=20, decimal_places=2, default=0)
     percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    caution_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    warning_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    critical_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    severity_mode = models.CharField(
+        max_length=20,
+        choices=(("percentage", "Percentage"), ("amount", "Amount"), ("count", "Count")),
+        default="percentage",
+    )
     unit_label = models.CharField(max_length=50, default="payments")
+    action = models.TextField(blank=True, default="")
 
     severity = models.CharField(max_length=20, choices=RiskSeverity.choices, default=RiskSeverity.NORMAL, db_index=True)
     trend = models.CharField(max_length=20, choices=RiskTrend.choices, default=RiskTrend.NEUTRAL)

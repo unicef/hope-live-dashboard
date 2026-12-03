@@ -571,46 +571,55 @@ CHART_INFO.update(
             "definition": _("Number of risk indicators with an active flag."),
             "source": _("HOPE risk feed."),
             "method": _(
-                "Counts the risk codes with an issue_count greater than zero under the active "
-                "period, country, programme, category and module filters. It does not sum affected "
-                "records across indicators."
+                "Aggregates numerator and denominator by risk code under the active filters, "
+                "recalculates the weighted percentage and severity, and counts indicators in "
+                "Caution, Warning or Critical. It does not sum affected records across indicators."
             ),
             "note": _("One indicator may affect many people, payments or plans; the card counts indicators."),
         },
         "risk.kpi_critical": {
             "definition": _("Risk indicators currently at critical severity."),
             "source": _("HOPE risk feed."),
-            "method": _("Counts risk codes whose latest severity is critical under the active filters."),
+            "method": _(
+                "Recalculates weighted severity from the aggregated numerator and denominator, "
+                "then counts indicators at critical."
+            ),
             "note": _("Threshold bands vary by indicator and are defined in the Risk Register."),
         },
         "risk.status_guide": {
             "definition": _("RAG severity bands used by the risk dashboard."),
             "source": _("Risk Register thresholds."),
             "method": _(
-                "Each indicator has its own Caution, Warning and Critical bands; "
-                "the bands are recorded in the Risk Register."
+                "Each indicator has its own Caution, Warning and Critical bands. Denominators "
+                "below 30 use count bands. A zero denominator is No data; a positive denominator "
+                "with zero issues is Normal."
             ),
             "note": _("The old fixed 80% / 100% / 150% guide does not apply to all indicators."),
         },
         "risk.modules": {
-            "definition": _("Distribution of risk issues by operational module."),
+            "definition": _("Indicator status distribution by operational module."),
             "source": _("HOPE risk feed."),
-            "method": _("Sums issue_count by module and shows each module's share of the filtered total."),
-            "note": _("Click a module to narrow the operational cards; the percentage is of the filtered total."),
+            "method": _(
+                "Counts indicators by weighted status in each module. The stacked bar shows "
+                "Critical, Warning, Caution, Normal and No data indicator counts."
+            ),
+            "note": _(
+                "Click a module to narrow the operational cards; the percentages are of indicators, not records."
+            ),
         },
         "risk.timeline": {
-            "definition": _("Daily volume of flagged risk issues."),
+            "definition": _("Daily count of flagged risk indicators."),
             "source": _("HOPE risk feed."),
-            "method": _("Sums issue_count by date for the active filters."),
+            "method": _("Counts distinct risk codes with a flag on each date under the active filters."),
             "note": _("The timeline shows when flags were reported, not when the underlying operational issue began."),
         },
         "risk.indicators": {
             "definition": _("Itemized risk indicators by country and programme."),
             "source": _("HOPE risk feed."),
             "method": _(
-                "One row per risk code, country and programme. Issue counts and USD amounts are "
-                "summed; severity, percentage, trend and description come from the latest record "
-                "in the period."
+                "One row per risk code, country and programme. Numerator and denominator are summed; "
+                "the weighted percentage and status are recalculated from those totals. Threshold "
+                "and recommended action are shown from the Risk Register."
             ),
             "note": _("The table respects the active country, programme, category and module filters."),
         },
@@ -618,8 +627,8 @@ CHART_INFO.update(
             "definition": _("Operational risk cards grouped by module."),
             "source": _("HOPE risk feed."),
             "method": _(
-                "Issue counts are summed by risk code; severity, percentage, trend and description "
-                "come from the latest record. Cards are grouped under their operational module."
+                "Numerator and denominator are summed by risk code; the weighted percentage and "
+                "status are recalculated. Cards are grouped under their operational module."
             ),
             "note": _("Select a module in Risk distribution by module to focus the cards."),
         },
@@ -867,36 +876,35 @@ CHART_GUIDANCE = {
         "how_to_read": _("Uses the same ticket base as the grievance timeline."),
     },
     "risk.kpi_total": {
-        "formula": _("Count risk codes with issue_count greater than zero under the active filters."),
+        "formula": _("Count indicators with weighted status Caution, Warning or Critical under the active filters."),
         "how_to_read": _("This counts indicators, not affected people, payments or plans."),
     },
     "risk.kpi_critical": {
-        "formula": _("Count risk codes whose latest severity is critical under the active filters."),
+        "formula": _("Count indicators whose weighted status is Critical under the active filters."),
         "how_to_read": _("Critical indicator count, not the sum of affected records."),
     },
     "risk.status_guide": {
-        "formula": _("Indicator-specific Caution, Warning and Critical bands from the Risk Register."),
-        "how_to_read": _("Open an indicator's info to see its exact bands."),
+        "formula": _("Indicator-specific bands; count bands below 30; No data when the denominator is zero."),
+        "how_to_read": _("Normal means a positive denominator with zero issues; No data means no usable denominator."),
     },
     "risk.modules": {
-        "formula": _("Share of issue_count by operational module."),
-        "how_to_read": _("Click a module to narrow the operational cards; percentages are of the filtered total."),
+        "formula": _("Count indicators by weighted status in each module."),
+        "how_to_read": _("Click a module to narrow the operational cards; percentages are of indicators, not records."),
     },
     "risk.timeline": {
-        "formula": _("Sum issue_count by date for the active filters."),
+        "formula": _("Count distinct flagged risk codes by date for the active filters."),
         "how_to_read": _("Shows when flags were reported, not when the underlying issue began."),
     },
     "risk.indicators": {
         "formula": _(
-            "One row per risk code × country × programme; sum issue_count and amount_usd, and use "
-            "the latest severity, percentage and trend."
+            "One row per risk code × country × programme; sum numerator and denominator, recalculate "
+            "the weighted percentage and status, and show threshold and recommended action."
         ),
         "how_to_read": _("Respects the active country, programme, category and module filters."),
     },
     "risk.cards": {
         "formula": _(
-            "Sum issue_count and amount_usd by risk code; use the latest percentage, severity, "
-            "trend and description; group by module."
+            "Sum numerator and denominator by risk code; recalculate weighted percentage and status; group by module."
         ),
         "how_to_read": _("Select a module in Risk distribution by module to focus the cards."),
     },

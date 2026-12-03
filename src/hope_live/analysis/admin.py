@@ -140,7 +140,10 @@ class RiskAggregateAdmin(ReadOnlyDeletableAdmin):
         "category",
         "issue_count",
         "amount_usd",
+        "numerator",
+        "denominator",
         "percentage",
+        "severity_mode",
         "severity",
         "trend",
     )

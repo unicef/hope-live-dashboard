@@ -108,6 +108,17 @@
                 </div>
             </div>
 
+            <!-- Risk distribution by status Card -->
+            <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-1.5"><h3 class="text-sm font-bold text-black">{% translate "Risk distribution by status" %}</h3>{% chart_info "risk.status_guide" %}</div>
+                    <span id="rag-total" class="text-xs font-bold text-black/60 bg-black/5 px-2 py-0.5 rounded-full">{% translate "Indicators" %}</span>
+                </div>
+                <p class="text-xs text-black/60 mb-3">{% translate "Counts of indicators, not summed affected records" %}</p>
+                <div id="rag-distribution-bar" class="w-full h-3 rounded-full overflow-hidden flex bg-black/5" role="img" aria-label="{% translate 'Risk distribution by status' %}"></div>
+                <div id="rag-distribution-legend" class="mt-2.5 grid grid-cols-1 gap-1 text-xs"></div>
+            </div>
+
             <!-- Risk distribution by module Card -->
             <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5">
                 <div class="flex items-center justify-between mb-2">
@@ -124,7 +135,7 @@
             <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5">
                 <div class="flex items-center justify-between mb-1">
                     <div class="flex items-center gap-1.5"><h3 id="timeline-title" class="text-sm font-bold text-black">{% translate "Issues timeline" %}</h3>{% chart_info "risk.timeline" %}</div>
-                    <span class="text-xs text-black/60">{% translate "Daily volume" %}</span>
+                    <span class="text-xs text-black/60">{% translate "Flagged indicators" %}</span>
                 </div>
                 <div id="time-focus-chart" class="w-full h-[180px]"></div>
                 <div id="time-range-chart" style="display: none;"></div>
@@ -153,6 +164,10 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-unicef-green"></span>
                         <span class="font-bold text-black">{% translate "Normal" %}</span>
                     </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-black/20"></span>
+                        <span class="font-bold text-black">{% translate "No data" %}</span>
+                    </div>
                 </div>
                 <p class="text-[11px] text-black/60 mt-2">{% translate "Thresholds vary by indicator; open the indicator info for the exact bands." %}</p>
             </div>
@@ -172,15 +187,15 @@
                     <table class="min-w-full divide-y divide-black/10 text-xs">
                         <thead class="bg-black/[0.03] sticky top-0 z-10">
                             <tr class="text-xs font-bold text-black/60">
+                                <th scope="col" class="py-2 px-3 text-left">{% translate "Register" %}</th>
                                 <th scope="col" class="py-2 px-3 text-left">{% translate "Risk Indicator" %}</th>
                                 <th scope="col" class="py-2 px-3 text-left">{% translate "Country" %}</th>
-                                <th scope="col" class="py-2 px-3 text-left">{% translate "Module" %}</th>
                                 <th scope="col" class="py-2 px-3 text-left">{% translate "Programme" %}</th>
-                                <th scope="col" class="py-2 px-3 text-center">{% translate "Severity" %}</th>
-                                <th scope="col" class="py-2 px-3 text-center">{% translate "Trend" %}</th>
-                                <th scope="col" class="py-2 px-3 text-right">{% translate "Issues" %}</th>
-                                <th scope="col" class="py-2 px-3 text-right">{% translate "Amount (USD)" %}</th>
-                                <th scope="col" class="py-2 px-3 text-right">{% translate "%" %}</th>
+                                <th scope="col" class="py-2 px-3 text-center">{% translate "Status" %}</th>
+                                <th scope="col" class="py-2 px-3 text-right">{% translate "Weighted %" %}</th>
+                                <th scope="col" class="py-2 px-3 text-right">{% translate "Issues / denominator" %}</th>
+                                <th scope="col" class="py-2 px-3 text-left">{% translate "Threshold" %}</th>
+                                <th scope="col" class="py-2 px-3 text-left">{% translate "Recommended action" %}</th>
                             </tr>
                         </thead>
                         <tbody id="risk-top-table" class="bg-white divide-y divide-black/5"></tbody>
@@ -191,6 +206,7 @@
     </div>
 </div>
 
+{{ risk_definitions|json_script:"risk-definitions" }}
 <script>
     window.DASHBOARD_CONFIG = {
         endpoint: "{% url 'analysis_api:daily-aggregates-list' %}",

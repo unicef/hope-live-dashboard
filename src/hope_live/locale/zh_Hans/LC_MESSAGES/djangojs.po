@@ -794,3 +794,62 @@ msgstr "最低身份数据完整性"
 #: src/hope_live/theme/static/js/risk_visuals.js:74
 msgid "Grievance reporting and safeguarding signals"
 msgstr "申诉报告和保护信号"
+
+msgid "Risk distribution by status"
+msgstr "按状态划分的风险分布"
+
+msgid "Counts of indicators, not summed affected records"
+msgstr "指标数量，而非受影响记录总和"
+
+msgid "Indicators"
+msgstr "指标"
+
+msgid "Flagged indicators"
+msgstr "已标记指标"
+
+msgid "Register"
+msgstr "登记册"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Weighted %"
+msgstr "加权 %"
+
+msgid "Issues / denominator"
+msgstr "问题数 / 分母"
+
+msgid "Threshold"
+msgstr "阈值"
+
+msgid "Recommended action"
+msgstr "建议措施"
+
+msgid "No flagged operational risks"
+msgstr "没有已标记的运营风险"
+
+msgid ""
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
+msgstr "所有有数据的指标均在所选筛选条件的正常范围内。无数据指标显示在状态分布中。"
+
+msgid "Small sample"
+msgstr "小样本"
+
+msgid "Count bands are used when the denominator is below 30"
+msgstr "当分母小于 30 时使用计数区间"
+
+msgid "indicators"
+msgstr "指标"
+
+msgid "Action"
+msgstr "措施"
+
+msgid "indicators flagged"
+msgstr "已标记指标"
+
+msgid "flagged"
+msgstr "已标记"
+
+msgid "normal or no data"
+msgstr "正常或无数据"

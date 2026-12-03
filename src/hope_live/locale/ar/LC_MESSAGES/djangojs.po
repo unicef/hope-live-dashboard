@@ -797,3 +797,64 @@ msgstr "اكتمال الحد الأدنى من بيانات الهوية"
 #: src/hope_live/theme/static/js/risk_visuals.js:74
 msgid "Grievance reporting and safeguarding signals"
 msgstr "الإبلاغ عن الشكاوى ومؤشرات الحماية"
+
+msgid "Risk distribution by status"
+msgstr "توزيع المخاطر حسب الحالة"
+
+msgid "Counts of indicators, not summed affected records"
+msgstr "عدد المؤشرات، وليس مجموع السجلات المتأثرة"
+
+msgid "Indicators"
+msgstr "المؤشرات"
+
+msgid "Flagged indicators"
+msgstr "المؤشرات المبلّغ عنها"
+
+msgid "Register"
+msgstr "السجل"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Weighted %"
+msgstr "% مرجحة"
+
+msgid "Issues / denominator"
+msgstr "الحالات / المقام"
+
+msgid "Threshold"
+msgstr "الحد"
+
+msgid "Recommended action"
+msgstr "الإجراء الموصى به"
+
+msgid "No flagged operational risks"
+msgstr "لا توجد مخاطر تشغيلية مبلّغ عنها"
+
+msgid ""
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
+msgstr ""
+"جميع المؤشرات التي لديها بيانات ضمن الحدود الطبيعية للفلاتر المحددة. تظهر "
+"المؤشرات التي لا تحتوي على بيانات في توزيع الحالة."
+
+msgid "Small sample"
+msgstr "عينة صغيرة"
+
+msgid "Count bands are used when the denominator is below 30"
+msgstr "تُستخدم نطاقات العد عندما يكون المقام أقل من 30"
+
+msgid "indicators"
+msgstr "مؤشرات"
+
+msgid "Action"
+msgstr "إجراء"
+
+msgid "indicators flagged"
+msgstr "مؤشرات مبلّغ عنها"
+
+msgid "flagged"
+msgstr "مبلّغ عنها"
+
+msgid "normal or no data"
+msgstr "طبيعية أو بدون بيانات"

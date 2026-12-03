@@ -10,6 +10,7 @@ from tests.extras.testutils.factories.analysis import (
     FinancialAggregateFactory,
     GrievanceAggregateFactory,
     RiskAggregateFactory,
+    RiskDefinitionFactory,
 )
 
 pytestmark = [pytest.mark.selenium, pytest.mark.django_db]
@@ -1011,7 +1012,7 @@ def test_risk_table_uses_the_filtered_country(browser, risk_shared_code):
     assert "Somalia" in table
     assert "Somalia Programme" in table
     assert "Warning" in table
-    assert "10%" in table
+    assert "10.0%" in table
 
     assert "Kenya Programme" not in table
     assert "Critical" not in table
@@ -1034,7 +1035,14 @@ def test_risk_amount_and_register_id_are_visible(browser, db):
         category="fiduciary",
         issue_count=3,
         amount_usd=5000,
+        numerator=5000,
+        denominator=40000,
         percentage=12.5,
+        caution_threshold=0,
+        warning_threshold=2,
+        critical_threshold=10,
+        severity_mode="amount",
+        action="Escalate to the FSP and reconciliation team.",
         unit_label="plans",
         severity="critical",
         trend="neutral",
@@ -1048,12 +1056,108 @@ def test_risk_amount_and_register_id_are_visible(browser, db):
 
     table = browser.get_text("#risk-top-table")
     assert "R10" in table
-    assert "$5,000" in table
     assert "12.5%" in table
+    assert "3 / 40,000" in table
+    assert "Escalate to the FSP" in table
 
     cards = browser.get_text("#operational-modules-container")
     assert "R10" in cards
     assert "$5,000" in cards
+    assert "12.5%" in cards
+
+
+def test_risk_table_recalculates_weighted_percentage(browser, db):
+    year = datetime.datetime.now().year
+    for month, issues, percentage in ((1, 1, 10), (2, 9, 90)):
+        RiskAggregateFactory(
+            date=datetime.date(year, month, 1),
+            country_slug="kenya",
+            dimension_type="risk_code",
+            dimension_value="WEIGHTED_RISK",
+            risk_code="WEIGHTED_RISK",
+            register_risk_id="R97",
+            risk_name="Weighted Risk",
+            module="Payment Operations",
+            program_name="Programme X",
+            category="fiduciary",
+            issue_count=issues,
+            numerator=issues,
+            denominator=10,
+            percentage=percentage,
+            caution_threshold=0,
+            warning_threshold=5,
+            critical_threshold=15,
+            severity_mode="percentage",
+            unit_label="plans",
+            severity="critical",
+            trend="neutral",
+            threshold_info="Caution >0–5%; Warning >5–15%; Critical >15%",
+        )
+
+    browser.login_as_user()
+    browser.open("/risk/")
+    browser.wait_for_element_visible("#risk-top-table")
+    table = browser.get_text("#risk-top-table")
+    assert "50.0%" in table
+    assert "10 / 20" in table
+
+
+def test_risk_page_separates_normal_and_no_data(browser, db):
+    year = datetime.datetime.now().year
+    RiskDefinitionFactory(
+        risk_code="NORMAL_RISK",
+        register_risk_id="R98",
+        name="Normal Risk",
+        module="Payment Operations",
+        category="fiduciary",
+        entity="plans",
+        threshold="Caution >0–2%; Warning >2–5%; Critical >5%",
+        action="No action needed.",
+    )
+    RiskDefinitionFactory(
+        risk_code="NO_DATA_RISK",
+        register_risk_id="R99",
+        name="No Data Risk",
+        module="Payment Operations",
+        category="fiduciary",
+        entity="plans",
+        threshold="Caution >0–2%; Warning >2–5%; Critical >5%",
+        action="Check the source data.",
+    )
+    RiskAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        country_slug="kenya",
+        dimension_type="risk_code",
+        dimension_value="NORMAL_RISK",
+        risk_code="NORMAL_RISK",
+        register_risk_id="R98",
+        risk_name="Normal Risk",
+        module="Payment Operations",
+        program_name="Programme X",
+        category="fiduciary",
+        issue_count=0,
+        numerator=0,
+        denominator=10,
+        percentage=0,
+        caution_threshold=0,
+        warning_threshold=2,
+        critical_threshold=5,
+        severity_mode="percentage",
+        unit_label="plans",
+        severity="normal",
+        trend="neutral",
+        threshold_info="Caution >0–2%; Warning >2–5%; Critical >5%",
+        action="No action needed.",
+    )
+
+    browser.login_as_user()
+    browser.open("/risk/")
+    browser.wait_for_element_visible("#rag-distribution-legend")
+    legend = browser.get_text("#rag-distribution-legend")
+    assert "Normal" in legend
+    assert "No data" in legend
+    assert "50%" in legend
+    browser.assert_text("0", "#total-issues")
 
 
 def test_grievance_resolution_and_source_filter(browser, grievance_aggregates, grievance_status_aggregates):

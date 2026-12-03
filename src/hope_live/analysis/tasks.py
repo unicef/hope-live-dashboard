@@ -204,7 +204,14 @@ def sync_daily_aggregates(
                 [
                     "issue_count",
                     "amount_usd",
+                    "numerator",
+                    "denominator",
                     "percentage",
+                    "caution_threshold",
+                    "warning_threshold",
+                    "critical_threshold",
+                    "severity_mode",
+                    "action",
                     "module",
                     "risk_code",
                     "register_risk_id",
@@ -373,7 +380,9 @@ def _transform_completion_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any
 
 
 def _prepare_risk_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    category_map = {d.risk_code: d.category for d in RiskDefinition.objects.all()}
+    definition_map = {d.risk_code: d for d in RiskDefinition.objects.all()}
+    category_map = {code: d.category for code, d in definition_map.items()}
+    action_map = {code: d.action for code, d in definition_map.items()}
     prepared: list[dict[str, Any]] = []
     for item in rows:
         risk_code = str(item.get("risk_code") or item.get("dimension_value") or "").strip()
@@ -385,6 +394,12 @@ def _prepare_risk_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         item["trend"] = str(item.get("trend") or "neutral").strip().lower()
         item["risk_name"] = str(item.get("risk_name") or "").strip()
         item["amount_usd"] = item.get("amount_usd") or 0
+        item["numerator"] = item.get("numerator") if item.get("numerator") is not None else item.get("issue_count") or 0
+        item["denominator"] = item.get("denominator") or 0
+        item["action"] = str(item.get("action") or action_map.get(risk_code, "") or "").strip()
+        item["severity_mode"] = str(item.get("severity_mode") or "percentage").strip().lower()
+        if item["severity_mode"] not in {"percentage", "amount", "count"}:
+            item["severity_mode"] = "percentage"
         item["unit_label"] = str(item.get("unit_label") or "payments").strip()
         item["threshold_info"] = str(item.get("threshold_info") or "").strip()
         item["category"] = str(item.get("category") or category_map.get(risk_code, "") or "").strip()

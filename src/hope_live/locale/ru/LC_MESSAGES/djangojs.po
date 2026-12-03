@@ -809,3 +809,64 @@ msgstr "Полнота минимальных идентификационных
 #: src/hope_live/theme/static/js/risk_visuals.js:74
 msgid "Grievance reporting and safeguarding signals"
 msgstr "Сообщения об обращениях и сигналы защиты"
+
+msgid "Risk distribution by status"
+msgstr "Распределение рисков по статусу"
+
+msgid "Counts of indicators, not summed affected records"
+msgstr "Количество показателей, а не сумма затронутых записей"
+
+msgid "Indicators"
+msgstr "Показатели"
+
+msgid "Flagged indicators"
+msgstr "Отмеченные показатели"
+
+msgid "Register"
+msgstr "Реестр"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Weighted %"
+msgstr "% с учетом веса"
+
+msgid "Issues / denominator"
+msgstr "Случаи / знаменатель"
+
+msgid "Threshold"
+msgstr "Порог"
+
+msgid "Recommended action"
+msgstr "Рекомендуемое действие"
+
+msgid "No flagged operational risks"
+msgstr "Нет отмеченных операционных рисков"
+
+msgid ""
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
+msgstr ""
+"Все показатели с данными находятся в пределах нормы для выбранных фильтров. "
+"Показатели без данных отображаются в распределении по статусу."
+
+msgid "Small sample"
+msgstr "Малая выборка"
+
+msgid "Count bands are used when the denominator is below 30"
+msgstr "Диапазоны по количеству используются, когда знаменатель меньше 30"
+
+msgid "indicators"
+msgstr "показатели"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "indicators flagged"
+msgstr "отмеченных показателей"
+
+msgid "flagged"
+msgstr "отмечено"
+
+msgid "normal or no data"
+msgstr "нормальные или без данных"
