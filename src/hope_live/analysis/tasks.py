@@ -26,6 +26,26 @@ logger = logging.getLogger(__name__)
 
 BATCH_SIZE = 1000
 
+# Kept in sync with analysis.migrations.0015_risk_phase1_definitions. The old
+# report feed can still return these codes until it is redeployed; removing them
+# after every risk upsert keeps retired indicators out of the API and dashboard.
+RETIRED_RISK_CODES = frozenset(
+    {
+        "ACTIVE_ADJUDICATION_TICKETS",
+        "EXCEEDED_DISPERSION_DATE",
+        "EXCEEDING_RECONCILIATION_WINDOW",
+        "HIGH_FAILED_VERIFICATION_RATE",
+        "MISSING_ID_DOCUMENTS",
+        "NOT_READY_FOR_PAYMENT",
+        "PENDING_MERGE_5D",
+        "POSSIBLE_DUPLICATES",
+        "RDIS_WITH_ERRORS",
+        "UNASSIGNED_CASES",
+        "UNFINISHED_VERIFICATION_PLANS",
+        "UNRESOLVED_GRIEVANCES_30D",
+    }
+)
+
 # Report queries historically used a few spellings for the same cohort.
 PROGRAM_TYPE_ALIASES: dict[str, str] = {
     "SOCIAL": ProgramType.SOCIAL,
@@ -90,6 +110,14 @@ def _delete_aggregates_for_year(model_name: str, target_year: int, datasets: lis
     return deleted
 
 
+def _delete_retired_risk_aggregates() -> int:
+    """Remove retired risk codes that an older report feed may still return."""
+    deleted, _ = RiskAggregate.objects.filter(risk_code__in=RETIRED_RISK_CODES).delete()
+    if deleted:
+        logger.info(f"Removed {deleted} retired risk aggregate row(s) after sync")
+    return deleted
+
+
 def _process_year_data(  # noqa: PLR0913
     target_year: int,
     datasets: list[dict[str, Any]],
@@ -117,6 +145,8 @@ def _process_year_data(  # noqa: PLR0913
 
     logger.info(f"[Job {job_id}] Total rows fetched for year {target_year}: {len(all_rows)}")
     save_aggregates(all_rows, target_year, model_name, update_fields)
+    if model_name == "RiskAggregate":
+        _delete_retired_risk_aggregates()
     return len(all_rows)
 
 

@@ -17,6 +17,7 @@ from hope_live.analysis.models import (
     RiskTrend,
 )
 from hope_live.analysis.tasks import (
+    _delete_retired_risk_aggregates,
     _determine_target_years,
     _find_dataset_id_for_year,
     _invalidate_aggregates_cache,
@@ -455,6 +456,23 @@ def test_save_aggregates_risk_defaults_and_normalization():
     assert agg.severity == RiskSeverity.NORMAL
     assert agg.trend == RiskTrend.NEUTRAL
     assert agg.unit_label == "payments"
+
+
+@pytest.mark.django_db
+def test_delete_retired_risk_aggregates():
+    RiskAggregateFactory(
+        risk_code="MISSING_ID_DOCUMENTS",
+        dimension_value="MISSING_ID_DOCUMENTS",
+    )
+    RiskAggregateFactory(
+        risk_code="CODE_A",
+        dimension_value="CODE_A",
+    )
+
+    _delete_retired_risk_aggregates()
+
+    assert not RiskAggregate.objects.filter(risk_code="MISSING_ID_DOCUMENTS").exists()
+    assert RiskAggregate.objects.filter(risk_code="CODE_A").exists()
 
 
 @pytest.mark.django_db
