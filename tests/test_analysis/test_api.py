@@ -49,6 +49,8 @@ def test_aggregate_list_risk_dashboard(api_client, user_factory):
     assert "module" in response.data[0]
     assert "severity" in response.data[0]
     assert "risk_code" in response.data[0]
+    assert "register_risk_id" in response.data[0]
+    assert "amount_usd" in response.data[0]
     assert "category" in response.data[0]
     assert "program_name" in response.data[0]
 

@@ -568,25 +568,29 @@ CHART_INFO.update(
             "note": _("Use Include system flags to count system-generated tickets as well."),
         },
         "risk.kpi_total": {
-            "definition": _("Total flagged operational risk issues in scope."),
+            "definition": _("Number of risk indicators with an active flag."),
             "source": _("HOPE risk feed."),
             "method": _(
-                "Sums issue_count across risk indicators under the active period, country, "
-                "programme, category and module filters."
+                "Counts the risk codes with an issue_count greater than zero under the active "
+                "period, country, programme, category and module filters. It does not sum affected "
+                "records across indicators."
             ),
-            "note": _("A flag count, not a count of unique people or payments."),
+            "note": _("One indicator may affect many people, payments or plans; the card counts indicators."),
         },
         "risk.kpi_critical": {
-            "definition": _("Risk issues at critical severity."),
+            "definition": _("Risk indicators currently at critical severity."),
             "source": _("HOPE risk feed."),
-            "method": _("Sums issue_count where severity is critical, at or above the 150% threshold."),
-            "note": _("Critical is the highest severity band in the risk status guide."),
+            "method": _("Counts risk codes whose latest severity is critical under the active filters."),
+            "note": _("Threshold bands vary by indicator and are defined in the Risk Register."),
         },
         "risk.status_guide": {
-            "definition": _("Severity thresholds used by the risk dashboard."),
-            "source": _("HOPE risk feed."),
-            "method": _("Critical is 150% or more, Warning is 100–149%, Caution is 80–99%, and Normal is below 80%."),
-            "note": _("Thresholds compare the indicator value with its reference; they are not payment success rates."),
+            "definition": _("RAG severity bands used by the risk dashboard."),
+            "source": _("Risk Register thresholds."),
+            "method": _(
+                "Each indicator has its own Caution, Warning and Critical bands; "
+                "the bands are recorded in the Risk Register."
+            ),
+            "note": _("The old fixed 80% / 100% / 150% guide does not apply to all indicators."),
         },
         "risk.modules": {
             "definition": _("Distribution of risk issues by operational module."),
@@ -604,8 +608,9 @@ CHART_INFO.update(
             "definition": _("Itemized risk indicators by country and programme."),
             "source": _("HOPE risk feed."),
             "method": _(
-                "One row per risk code, country and programme. Issue counts are summed; severity, "
-                "percentage, trend and description come from the latest record in the period."
+                "One row per risk code, country and programme. Issue counts and USD amounts are "
+                "summed; severity, percentage, trend and description come from the latest record "
+                "in the period."
             ),
             "note": _("The table respects the active country, programme, category and module filters."),
         },
@@ -862,16 +867,16 @@ CHART_GUIDANCE = {
         "how_to_read": _("Uses the same ticket base as the grievance timeline."),
     },
     "risk.kpi_total": {
-        "formula": _("Sum issue_count across risk indicators under the active filters."),
-        "how_to_read": _("A flag count, not a count of unique people or payments."),
+        "formula": _("Count risk codes with issue_count greater than zero under the active filters."),
+        "how_to_read": _("This counts indicators, not affected people, payments or plans."),
     },
     "risk.kpi_critical": {
-        "formula": _("Sum issue_count where severity is critical, at or above 150%."),
-        "how_to_read": _("Critical is the highest severity band in the risk status guide."),
+        "formula": _("Count risk codes whose latest severity is critical under the active filters."),
+        "how_to_read": _("Critical indicator count, not the sum of affected records."),
     },
     "risk.status_guide": {
-        "formula": _("Critical ≥150%; Warning 100–149%; Caution 80–99%; Normal <80%."),
-        "how_to_read": _("Thresholds compare the indicator with its reference; they are not payment success rates."),
+        "formula": _("Indicator-specific Caution, Warning and Critical bands from the Risk Register."),
+        "how_to_read": _("Open an indicator's info to see its exact bands."),
     },
     "risk.modules": {
         "formula": _("Share of issue_count by operational module."),
@@ -883,14 +888,15 @@ CHART_GUIDANCE = {
     },
     "risk.indicators": {
         "formula": _(
-            "One row per risk code × country × programme; sum issue_count and use the latest "
-            "severity, percentage and trend."
+            "One row per risk code × country × programme; sum issue_count and amount_usd, and use "
+            "the latest severity, percentage and trend."
         ),
         "how_to_read": _("Respects the active country, programme, category and module filters."),
     },
     "risk.cards": {
         "formula": _(
-            "Sum issue_count by risk code; use the latest percentage, severity, trend and description; group by module."
+            "Sum issue_count and amount_usd by risk code; use the latest percentage, severity, "
+            "trend and description; group by module."
         ),
         "how_to_read": _("Select a module in Risk distribution by module to focus the cards."),
     },

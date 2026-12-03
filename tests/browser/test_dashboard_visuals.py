@@ -969,7 +969,7 @@ def test_risk_filters_are_searchable(browser, risk_aggregates):
     browser.login_as_user()
     browser.open("/risk/")
     browser.wait_for_element_visible("#time-filter-container")
-    browser.wait_for_text_visible("25", "#total-issues")
+    browser.wait_for_text_visible("4", "#total-issues")
 
     # Programme combobox: search, then select the match
     browser.click("#program-filter-input")
@@ -978,7 +978,7 @@ def test_risk_filters_are_searchable(browser, risk_aggregates):
     browser.assert_text("Child Protection - THABAT", '#program-filter-list [role="option"]')
     browser.click('#program-filter-list [role="option"]')
     assert browser.get_value("#program-filter-input") == "Child Protection - THABAT"
-    browser.wait_for_text_visible("17", "#total-issues")
+    browser.wait_for_text_visible("2", "#total-issues")
 
     # Country combobox: search, then select the match
     browser.click("#country-filter-input")
@@ -986,11 +986,11 @@ def test_risk_filters_are_searchable(browser, risk_aggregates):
     browser.wait_for_element_visible('#country-filter-list [role="option"]')
     browser.click('#country-filter-list [role="option"]')
     assert browser.get_value("#country-filter-input") == "Kenya"
-    browser.wait_for_text_visible("10", "#total-issues")
+    browser.wait_for_text_visible("1", "#total-issues")
 
     # Clearing the programme leaves the country filter active
     browser.click("#program-filter-clear")
-    browser.wait_for_text_visible("15", "#total-issues")
+    browser.wait_for_text_visible("2", "#total-issues")
     assert browser.get_value("#program-filter-input") == ""
 
 
@@ -999,13 +999,13 @@ def test_risk_table_uses_the_filtered_country(browser, risk_shared_code):
     browser.login_as_user()
     browser.open("/risk/")
     browser.wait_for_element_visible("#time-filter-container")
-    browser.wait_for_text_visible("17", "#total-issues")
+    browser.wait_for_text_visible("1", "#total-issues")
 
     browser.click("#country-filter-input")
     browser.type("#country-filter-input", "Somalia")
     browser.wait_for_element_visible('#country-filter-list [role="option"]')
     browser.click('#country-filter-list [role="option"]')
-    browser.wait_for_text_visible("7", "#total-issues")
+    browser.wait_for_text_visible("1", "#total-issues")
 
     table = browser.get_text("#risk-top-table")
     assert "Somalia" in table
@@ -1016,6 +1016,44 @@ def test_risk_table_uses_the_filtered_country(browser, risk_shared_code):
     assert "Kenya Programme" not in table
     assert "Critical" not in table
     assert "80%" not in table
+
+
+def test_risk_amount_and_register_id_are_visible(browser, db):
+    year = datetime.datetime.now().year
+    RiskAggregateFactory(
+        date=datetime.date(year, 1, 1),
+        time_grain="daily",
+        country_slug="kenya",
+        dimension_type="risk_code",
+        dimension_value="UNRECONCILED_PAYMENTS_30D",
+        risk_code="UNRECONCILED_PAYMENTS_30D",
+        register_risk_id="R10",
+        risk_name="Unreconciled >30 Days",
+        module="Payment Reconciliation",
+        program_name="Programme X",
+        category="fiduciary",
+        issue_count=3,
+        amount_usd=5000,
+        percentage=12.5,
+        unit_label="plans",
+        severity="critical",
+        trend="neutral",
+        threshold_info="Caution >0–2%; Warning >2–10%; Critical >10%",
+    )
+
+    browser.login_as_user()
+    browser.open("/risk/")
+    browser.wait_for_element_visible("#risk-top-table")
+    assert browser.get_attribute(".time-preset-btn.active-preset", "data-preset") == "last_12_months"
+
+    table = browser.get_text("#risk-top-table")
+    assert "R10" in table
+    assert "$5,000" in table
+    assert "12.5%" in table
+
+    cards = browser.get_text("#operational-modules-container")
+    assert "R10" in cards
+    assert "$5,000" in cards
 
 
 def test_grievance_resolution_and_source_filter(browser, grievance_aggregates, grievance_status_aggregates):

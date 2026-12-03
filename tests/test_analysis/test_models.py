@@ -174,8 +174,10 @@ def test_risk_aggregate_create():
         dimension_value="reconciliation_gap",
         module="reconciliation",
         risk_code="reconciliation_gap",
+        register_risk_id="R1",
         risk_name="Reconciliation gap",
         issue_count=120,
+        amount_usd=Decimal("1250.00"),
         percentage=Decimal("95.50"),
         severity=RiskSeverity.WARNING,
         trend=RiskTrend.UP,
@@ -188,6 +190,8 @@ def test_risk_aggregate_create():
     assert agg.risk_code == "reconciliation_gap"
     assert agg.risk_name == "Reconciliation gap"
     assert agg.issue_count == 120
+    assert agg.amount_usd == Decimal("1250.00")
+    assert agg.register_risk_id == "R1"
     assert agg.percentage == Decimal("95.50")
     assert agg.severity == RiskSeverity.WARNING
     assert agg.trend == RiskTrend.UP

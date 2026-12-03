@@ -784,3 +784,28 @@ msgstr "Versement non abouti"
 
 msgid "Unsuccessful delivery (USD)"
 msgstr "Versement non abouti (USD)"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:40
+msgid "Payment Reconciliation"
+msgstr "Rapprochement des paiements"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:46
+msgid "Fund commitments, needs adjudication and payment readiness"
+msgstr ""
+"Engagements de fonds, arbitrage des besoins et préparation des paiements"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:53
+msgid "Unreconciled amounts and reconciliation performance"
+msgstr "Montants non rapprochés et performance du rapprochement"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+msgid "Verification coverage and overdue tickets"
+msgstr "Couverture de vérification et tickets en retard"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:67
+msgid "Minimum identity data completeness"
+msgstr "Exhaustivité des données d'identité minimales"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:74
+msgid "Grievance reporting and safeguarding signals"
+msgstr "Signalement des plaintes et signaux de sauvegarde"

@@ -2731,3 +2731,30 @@ msgid ""
 msgstr ""
 "Utilise la même répartition par statut que la chronologie du rapprochement, "
 "empilée par pays."
+
+#: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "12 derniers mois"
+
+#: src/hope_live/templates/pages/risk.html:88
+msgid "Risk indicators"
+msgstr "Indicateurs de risque"
+
+#: src/hope_live/templates/pages/risk.html:89
+msgid "Indicators with an active flag"
+msgstr "Indicateurs avec un signalement actif"
+
+#: src/hope_live/templates/pages/risk.html:101
+msgid "Critical indicators"
+msgstr "Indicateurs critiques"
+
+#: src/hope_live/templates/pages/risk.html:102
+msgid "Require immediate action"
+msgstr "Action immédiate requise"
+
+#: src/hope_live/templates/pages/risk.html:158
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr ""
+"Les seuils varient selon l'indicateur ; ouvrez les informations de "
+"l'indicateur pour connaître les bandes exactes."

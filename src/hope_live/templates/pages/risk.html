@@ -85,9 +85,9 @@
             <!-- Total risk items KPI Card -->
             <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-blue flex items-center justify-between min-h-[84px]">
                 <div>
-                    <h3 class="text-black/60 text-xs font-bold">{% translate "Total risk items" %}</h3>
+                    <h3 class="text-black/60 text-xs font-bold">{% translate "Risk indicators" %}</h3>
                     <p id="total-issues" class="text-2xl sm:text-3xl font-bold text-black mt-0.5 leading-none">0</p>
-                    <p class="text-xs text-black/60 mt-1">{% translate "Across all operational modules" %}</p>
+                    <p class="text-xs text-black/60 mt-1">{% translate "Indicators with an active flag" %}</p>
                     {% chart_info "risk.kpi_total" %}
                 </div>
                 <div class="w-11 h-11 rounded-lg bg-unicef-blue text-white flex items-center justify-center">
@@ -98,9 +98,9 @@
             <!-- Critical risks KPI Card -->
             <div class="bg-white rounded-lg shadow-sm border border-black/10 p-3.5 border-l-4 border-unicef-red flex items-center justify-between min-h-[84px]">
                 <div>
-                    <h3 class="text-black/60 text-xs font-bold">{% translate "Critical risks" %}</h3>
+                    <h3 class="text-black/60 text-xs font-bold">{% translate "Critical indicators" %}</h3>
                     <p id="total-critical" class="text-2xl sm:text-3xl font-bold text-unicef-red mt-0.5 leading-none">0</p>
-                    <p class="text-xs text-unicef-red font-bold mt-1">{% translate "Requires immediate action" %}</p>
+                    <p class="text-xs text-unicef-red font-bold mt-1">{% translate "Require immediate action" %}</p>
                     {% chart_info "risk.kpi_critical" %}
                 </div>
                 <div class="w-11 h-11 rounded-lg bg-unicef-red text-white flex items-center justify-center">
@@ -140,24 +140,21 @@
                     <div class="flex items-center gap-1.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-unicef-red"></span>
                         <span class="font-bold text-black">{% translate "Critical" %}</span>
-                        <span class="text-xs text-black/60">(≥150%)</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-unicef-orange"></span>
                         <span class="font-bold text-black">{% translate "Warning" %}</span>
-                        <span class="text-xs text-black/60">(100-149%)</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-unicef-yellow"></span>
                         <span class="font-bold text-black">{% translate "Caution" %}</span>
-                        <span class="text-xs text-black/60">(80-99%)</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-unicef-green"></span>
                         <span class="font-bold text-black">{% translate "Normal" %}</span>
-                        <span class="text-xs text-black/60">(&lt;80%)</span>
                     </div>
                 </div>
+                <p class="text-[11px] text-black/60 mt-2">{% translate "Thresholds vary by indicator; open the indicator info for the exact bands." %}</p>
             </div>
 
             <!-- Grouped Operational Module Cards Container -->
@@ -182,6 +179,7 @@
                                 <th scope="col" class="py-2 px-3 text-center">{% translate "Severity" %}</th>
                                 <th scope="col" class="py-2 px-3 text-center">{% translate "Trend" %}</th>
                                 <th scope="col" class="py-2 px-3 text-right">{% translate "Issues" %}</th>
+                                <th scope="col" class="py-2 px-3 text-right">{% translate "Amount (USD)" %}</th>
                                 <th scope="col" class="py-2 px-3 text-right">{% translate "%" %}</th>
                             </tr>
                         </thead>

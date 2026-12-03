@@ -173,9 +173,11 @@ def sync_daily_aggregates(
                 "RiskAggregate",
                 [
                     "issue_count",
+                    "amount_usd",
                     "percentage",
                     "module",
                     "risk_code",
+                    "register_risk_id",
                     "risk_name",
                     "category",
                     "unit_label",
@@ -346,11 +348,13 @@ def _prepare_risk_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for item in rows:
         risk_code = str(item.get("risk_code") or item.get("dimension_value") or "").strip()
         item["risk_code"] = risk_code
+        item["register_risk_id"] = str(item.get("register_risk_id") or "").strip()
         item["module"] = str(item.get("module") or "").strip()
         item["program_name"] = str(item.get("program_name") or "").strip()
         item["severity"] = str(item.get("severity") or "normal").strip().lower()
         item["trend"] = str(item.get("trend") or "neutral").strip().lower()
         item["risk_name"] = str(item.get("risk_name") or "").strip()
+        item["amount_usd"] = item.get("amount_usd") or 0
         item["unit_label"] = str(item.get("unit_label") or "payments").strip()
         item["threshold_info"] = str(item.get("threshold_info") or "").strip()
         item["category"] = str(item.get("category") or category_map.get(risk_code, "") or "").strip()

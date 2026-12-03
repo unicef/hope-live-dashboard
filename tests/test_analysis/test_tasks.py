@@ -385,9 +385,11 @@ def test_sync_daily_aggregates_unpartitioned_query(mocked_responses):
 
 RISK_UPDATE_FIELDS = [
     "issue_count",
+    "amount_usd",
     "percentage",
     "module",
     "risk_code",
+    "register_risk_id",
     "risk_name",
     "category",
     "unit_label",
@@ -406,9 +408,11 @@ def _risk_row(**overrides):
         "dimension_value": "CODE_A",
         "module": "registration",
         "risk_code": "CODE_A",
+        "register_risk_id": "R1",
         "risk_name": "Risk A",
         "program_name": "Program X",
         "issue_count": 10,
+        "amount_usd": 1250.50,
         "percentage": 50.5,
         "unit_label": "payments",
         "severity": "CRITICAL",
@@ -431,6 +435,8 @@ def test_save_aggregates_risk():
     assert agg.severity == RiskSeverity.CRITICAL
     assert agg.trend == RiskTrend.UP
     assert agg.issue_count == 10
+    assert agg.amount_usd == 1250.50
+    assert agg.register_risk_id == "R1"
     assert agg.threshold_info == ">=150%"
 
 

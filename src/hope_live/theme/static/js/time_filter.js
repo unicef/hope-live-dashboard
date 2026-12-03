@@ -11,7 +11,7 @@ class DashboardTimeFilter {
         this.granularity = this.container.dataset.granularity || 'daily';
         this.buffer = { start: null, end: null };
 
-        const validPresets = ['today', 'this_week', 'this_month', 'last_3_months', 'this_year', 'custom'];
+        const validPresets = ['today', 'this_week', 'this_month', 'last_3_months', 'last_12_months', 'this_year', 'custom'];
         let storedPreset = null;
         let storedFrom = null;
         let storedTo = null;
@@ -75,6 +75,10 @@ class DashboardTimeFilter {
                 break;
             case 'last_3_months':
                 start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 90, 0, 0, 0, 0);
+                break;
+            case 'last_12_months':
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+                start.setFullYear(start.getFullYear() - 1);
                 break;
             case 'this_year':
             default:

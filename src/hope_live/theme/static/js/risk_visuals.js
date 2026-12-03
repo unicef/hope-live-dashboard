@@ -74,6 +74,41 @@ document.addEventListener('DOMContentLoaded', function () {
             icon: spriteIcon('map-pin'),
             barColor: '#FFB500',
             badgeBg: 'bg-unicef-yellow text-black'
+        },
+        'payment operations': {
+            label: gettext('Payment Operations'),
+            subtitle: gettext('Fund commitments, needs adjudication and payment readiness'),
+            icon: spriteIcon('banknote'),
+            barColor: '#004C45',
+            badgeBg: 'bg-unicef-green text-white'
+        },
+        'payment reconciliation': {
+            label: gettext('Payment Reconciliation'),
+            subtitle: gettext('Unreconciled amounts and reconciliation performance'),
+            icon: spriteIcon('chart-no-axes-column'),
+            barColor: '#0047BB',
+            badgeBg: 'bg-unicef-blue-dark text-white'
+        },
+        'payment verification': {
+            label: gettext('Payment Verification'),
+            subtitle: gettext('Verification coverage and overdue tickets'),
+            icon: spriteIcon('shield-check'),
+            barColor: '#FF7100',
+            badgeBg: 'bg-unicef-orange text-black'
+        },
+        'registration & population': {
+            label: gettext('Registration & Population'),
+            subtitle: gettext('Minimum identity data completeness'),
+            icon: spriteIcon('users'),
+            barColor: '#00AEEF',
+            badgeBg: 'bg-unicef-blue text-black'
+        },
+        'grievances & safeguarding': {
+            label: gettext('Grievances & Safeguarding'),
+            subtitle: gettext('Grievance reporting and safeguarding signals'),
+            icon: spriteIcon('mail'),
+            barColor: '#E2231A',
+            badgeBg: 'bg-unicef-red text-white'
         }
     };
 
@@ -115,6 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
             target.severity = record.severity;
             target.trend = record.trend;
             target.percentage = record.percentage;
+            target.register_risk_id = record.register_risk_id;
             target.unit_label = record.unit_label;
             target.description = record.description;
         }
@@ -129,10 +165,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             let risk = byRisk.get(record.risk_code);
             if (!risk) {
-                risk = { risk_code: record.risk_code, issue_count: 0, dateValue: -1 };
+                risk = { risk_code: record.risk_code, issue_count: 0, amount_usd: 0, dateValue: -1 };
                 byRisk.set(record.risk_code, risk);
             }
             risk.issue_count += record.issue_count;
+            risk.amount_usd += +record.amount_usd || 0;
             applyLatestMetadata(risk, record);
 
             const rowKey = JSON.stringify([record.risk_code, record.country_slug, record.program_name]);
@@ -143,11 +180,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     country: record.country_slug,
                     program_name: record.program_name,
                     issue_count: 0,
+                    amount_usd: 0,
                     dateValue: -1
                 };
                 byRow.set(rowKey, row);
             }
             row.issue_count += record.issue_count;
+            row.amount_usd += +record.amount_usd || 0;
             applyLatestMetadata(row, record);
         });
 
@@ -158,7 +197,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const totalIssues = ndx.groupAll().reduceSum(d => d.issue_count);
-    const criticalIssues = ndx.groupAll().reduceSum(d => (d.severity === 'critical' ? d.issue_count : 0));
 
     // Initialize Timeline ECharts
     const timelineElement = document.getElementById('time-focus-chart');
@@ -173,10 +211,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function updateKPIs() {
+        const risks = collectFilteredRisks().byRisk;
         const totalEl = document.getElementById('total-issues');
         const critEl = document.getElementById('total-critical');
-        if (totalEl) totalEl.textContent = formatCount(totalIssues.value());
-        if (critEl) critEl.textContent = formatCount(criticalIssues.value());
+        if (totalEl) totalEl.textContent = formatCount(risks.length);
+        if (critEl) critEl.textContent = formatCount(risks.filter(risk => risk.severity === 'critical').length);
+    }
+
+    function formatMoney(val) {
+        return '$' + d3.format(',.0f')(val || 0);
     }
 
     function renderSeverityBadge(sev) {
@@ -319,14 +362,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 const unit = v.unit_label || gettext('issues');
-                const valDisplay = v.percentage !== null && v.percentage !== undefined
-                    ? `${v.percentage}% <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)})</span>`
-                    : `${formatCount(v.issue_count)} <span class="text-xs font-normal text-black/60">${unit}</span>`;
+                const pctText = v.percentage !== null && v.percentage !== undefined ? `${v.percentage}%` : '';
+                let valDisplay;
+                if (v.amount_usd > 0) {
+                    valDisplay = `${formatMoney(v.amount_usd)} <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)} ${unit}${pctText ? ', ' + pctText : ''})</span>`;
+                } else if (pctText) {
+                    valDisplay = `${pctText} <span class="text-xs font-normal text-black/60">(${formatCount(v.issue_count)} ${unit})</span>`;
+                } else {
+                    valDisplay = `${formatCount(v.issue_count)} <span class="text-xs font-normal text-black/60">${unit}</span>`;
+                }
 
                 return `
                 <div class="rounded-lg border p-3 border-l-4 transition-all shadow-sm ${styleClass} flex flex-col justify-between">
                     <div class="flex items-start justify-between gap-2 mb-1.5">
-                        <h5 class="text-xs font-bold text-black leading-snug">${v.risk_name || v.risk_code}</h5>
+                        <h5 class="text-xs font-bold text-black leading-snug">${v.register_risk_id ? v.register_risk_id + ' · ' : ''}${v.risk_name || v.risk_code}</h5>
                         <div class="flex items-center gap-1 shrink-0">
                             ${trendIcon}
                         </div>
@@ -372,14 +421,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
         tableBody.innerHTML = rows.map(v => {
             const pct = v.percentage !== null && v.percentage !== undefined ? `${v.percentage}%` : '—';
+            const amount = v.amount_usd > 0 ? formatMoney(v.amount_usd) : '—';
+            const label = `${v.register_risk_id ? v.register_risk_id + ' · ' : ''}${v.risk_name || v.risk_code}`;
             return `<tr class="hover:bg-black/[0.03] transition-colors">
-                <td class="py-2.5 px-3 font-semibold text-black text-xs">${escapeHtml(v.risk_name || v.risk_code)}</td>
+                <td class="py-2.5 px-3 font-semibold text-black text-xs">${escapeHtml(label)}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(formatCountry(v.country))}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.module)}</td>
                 <td class="py-2.5 px-3 text-black/70 text-xs">${escapeHtml(v.program_name || '—')}</td>
                 <td class="py-2.5 px-3 text-center">${renderSeverityBadge(v.severity)}</td>
                 <td class="py-2.5 px-3 text-center">${renderTrendBadge(v.trend)}</td>
                 <td class="py-2.5 px-3 text-right font-bold text-black text-xs tabular-nums">${formatCount(v.issue_count)}</td>
+                <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${amount}</td>
                 <td class="py-2.5 px-3 text-right font-semibold text-black/80 text-xs tabular-nums">${pct}</td>
             </tr>`;
         }).join('');
@@ -465,6 +517,8 @@ document.addEventListener('DOMContentLoaded', function () {
             data.forEach(d => {
                 d.date = dateFormat(d.date);
                 d.issue_count = +d.issue_count;
+                d.amount_usd = +d.amount_usd || 0;
+                d.register_risk_id = d.register_risk_id || '';
                 d.percentage = d.percentage === null || d.percentage === undefined ? null : +d.percentage;
                 d.severity = d.severity || 'normal';
                 d.trend = d.trend || 'neutral';
@@ -493,6 +547,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- Time Filter Controller ---
     const timeFilter = new DashboardTimeFilter({
+        defaultPreset: 'last_12_months',
         onFilterChange: (startDate, endDate) => {
             if (timeFilter.isWithinBuffer(startDate, endDate)) {
                 dateDimension.filterRange([startDate, endDate]);
