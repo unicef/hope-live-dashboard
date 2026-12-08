@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 07:25+0000\n"
+"POT-Creation-Date: 2026-12-08 09:45+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
 #: src/hope_live/config/settings.py:168
 msgid "Spanish"
@@ -42,49 +43,74 @@ msgstr "الروسية"
 msgid "Chinese"
 msgstr "الصينية"
 
-#: src/hope_live/templates/footer.html:7
+#: src/hope_live/templates/footer.html:5
+#: src/hope_live/templates/public_layout.html:142
 #, python-format
-msgid "Copyright © %(year)s - All rights reserved by UNICEF - %(version)s"
-msgstr "حقوق النشر © %(year)s - جميع الحقوق محفوظة لليونيسف - %(version)s"
+msgid "Version %(version)s"
+msgstr "الإصدار %(version)s"
 
-#: src/hope_live/templates/header.html:26
+#: src/hope_live/templates/header.html:10
+#: src/hope_live/templates/layout.html:10
+msgid "HOPE Dashboard"
+msgstr "لوحة معلومات HOPE"
+
+#: src/hope_live/templates/header.html:31
 msgid "Select Language"
 msgstr "اختر اللغة"
 
-#: src/hope_live/templates/header.html:55
+#: src/hope_live/templates/header.html:53
+#, fuzzy
+#| msgid "Nutrition"
+msgid "Notifications"
+msgstr "التغذية"
+
+#: src/hope_live/templates/header.html:60
+#: src/hope_live/templates/header.html:62
 msgid "Sign Out"
 msgstr "تسجيل الخروج"
 
-#: src/hope_live/templates/header.html:58
-#: src/hope_live/templates/pages/login.html:37
+#: src/hope_live/templates/header.html:66
+#: src/hope_live/templates/pages/login.html:38
 msgid "Sign In"
 msgstr "تسجيل الدخول"
 
-#: src/hope_live/templates/header.html:68
+#: src/hope_live/templates/header.html:76
 msgid "Open Issue"
 msgstr "الإبلاغ عن مشكلة"
 
 #: src/hope_live/templates/includes/chart_info.html:5
 #: src/hope_live/templates/includes/chart_info.html:13
-msgid "Information"
-msgstr "معلومات"
+#: src/hope_live/templates/includes/chart_info.html:15
+#: src/hope_live/templates/pages/landing.html:298
+msgid "Methodology"
+msgstr "المنهجية"
 
 #: src/hope_live/templates/includes/chart_info.html:18
 msgid "Close"
 msgstr "إغلاق"
 
-#: src/hope_live/templates/includes/chart_info.html:20
-#: src/hope_live/templates/pages/landing.html:74
-msgid "Source"
-msgstr "المصدر"
-
 #: src/hope_live/templates/includes/chart_info.html:21
-msgid "Method"
-msgstr "المنهجية"
-
-#: src/hope_live/templates/includes/chart_info.html:22
 msgid "Note"
 msgstr "ملاحظة"
+
+#: src/hope_live/templates/includes/kpi_card.html:16
+msgid "Payments delivered"
+msgstr "المدفوعات المسلّمة"
+
+#: src/hope_live/templates/includes/kpi_card.html:23
+msgid "Average transfer"
+msgstr "متوسط قيمة التحويل"
+
+#: src/hope_live/templates/includes/kpi_card.html:25
+msgid "per transfer"
+msgstr "لكل تحويل"
+
+#: src/hope_live/templates/includes/kpi_card.html:30
+msgid ""
+"Disclaimer: All figures shown are indicative only and may vary due to "
+"rounding"
+msgstr ""
+"إخلاء مسؤولية: جميع الأرقام المعروضة استرشادية فقط وقد تختلف بسبب التقريب"
 
 #: src/hope_live/templates/includes/time_filter.html:7
 msgid "Period:"
@@ -107,30 +133,36 @@ msgid "Last 3 months"
 msgstr "آخر 3 أشهر"
 
 #: src/hope_live/templates/includes/time_filter.html:21
+msgid "Last 12 months"
+msgstr "آخر 12 شهرًا"
+
+#: src/hope_live/templates/includes/time_filter.html:24
 msgid "This year"
 msgstr "هذه السنة"
 
-#: src/hope_live/templates/includes/time_filter.html:27
+#: src/hope_live/templates/includes/time_filter.html:30
 msgid "Custom period"
 msgstr "فترة مخصصة"
 
-#: src/hope_live/templates/includes/time_filter.html:36
+#: src/hope_live/templates/includes/time_filter.html:39
 msgid "From"
 msgstr "من"
 
-#: src/hope_live/templates/includes/time_filter.html:47
+#: src/hope_live/templates/includes/time_filter.html:50
 msgid "To"
 msgstr "إلى"
 
-#: src/hope_live/templates/includes/time_filter.html:57
+#: src/hope_live/templates/includes/time_filter.html:60
 msgid "Apply"
 msgstr "تطبيق"
 
-#: src/hope_live/templates/layout.html:10
-msgid "HOPE Dashboard"
+#: src/hope_live/templates/menu.html:21
+#, fuzzy
+#| msgid "HOPE Dashboard"
+msgid "HOPE Dashboard home"
 msgstr "لوحة معلومات HOPE"
 
-#: src/hope_live/templates/menu.html:19
+#: src/hope_live/templates/menu.html:29
 #: src/hope_live/templates/unfold/helpers/site_icon.html:7
 #: src/hope_live/templates/unfold/helpers/site_icon.html:9
 #: src/hope_live/templates/unfold/helpers/site_icon.html:11
@@ -140,40 +172,40 @@ msgstr "لوحة معلومات HOPE"
 msgid "Home"
 msgstr "الرئيسية"
 
-#: src/hope_live/templates/menu.html:26
+#: src/hope_live/templates/menu.html:36
 #: src/hope_live/templates/pages/dashboard.html:8
 msgid "Financial overview"
 msgstr "نظرة عامة مالية"
 
-#: src/hope_live/templates/menu.html:32
+#: src/hope_live/templates/menu.html:42
 msgid "Demographics"
 msgstr "التركيبة السكانية"
 
-#: src/hope_live/templates/menu.html:38
+#: src/hope_live/templates/menu.html:48
 msgid "Accountability"
 msgstr "المساءلة"
 
-#: src/hope_live/templates/menu.html:44
+#: src/hope_live/templates/menu.html:54
 msgid "Programme quality"
 msgstr "جودة البرامج"
 
-#: src/hope_live/templates/menu.html:50
+#: src/hope_live/templates/menu.html:60
 msgid "Risk"
 msgstr "المخاطر"
 
-#: src/hope_live/templates/menu.html:57
+#: src/hope_live/templates/menu.html:67
 msgid "User manual"
 msgstr "دليل المستخدم"
 
-#: src/hope_live/templates/menu.html:63
+#: src/hope_live/templates/menu.html:73
 msgid "About HOPE"
 msgstr "نبذة عن نظام HOPE"
 
-#: src/hope_live/templates/menu.html:71
+#: src/hope_live/templates/menu.html:81
 msgid "HOPE in Action"
 msgstr "نظام HOPE في الميدان"
 
-#: src/hope_live/templates/menu.html:73
+#: src/hope_live/templates/menu.html:83
 msgid ""
 "HOPE helps countries strengthen evidence for humanitarian action for "
 "children."
@@ -181,20 +213,26 @@ msgstr ""
 "يساعد نظام HOPE البلدان على تعزيز الأدلة الداعمة للعمل الإنساني من أجل "
 "الأطفال."
 
-#: src/hope_live/templates/menu.html:76
-#: src/hope_live/templates/pages/about.html:17
+#: src/hope_live/templates/menu.html:86
+#: src/hope_live/templates/pages/about.html:16
 msgid "Learn more"
 msgstr "معرفة المزيد"
 
-#: src/hope_live/templates/menu.html:112
+#: src/hope_live/templates/menu.html:118
+#: src/hope_live/templates/public_layout.html:72
+#: src/hope_live/templates/public_layout.html:117
+msgid "Language"
+msgstr "اللغة"
+
+#: src/hope_live/templates/menu.html:140
 msgid "Admin"
 msgstr "الإدارة"
 
-#: src/hope_live/templates/menu.html:120 src/hope_live/templates/menu.html:124
+#: src/hope_live/templates/menu.html:148 src/hope_live/templates/menu.html:152
 msgid "Sign out"
 msgstr "تسجيل الخروج"
 
-#: src/hope_live/templates/pages/about.html:15
+#: src/hope_live/templates/pages/about.html:13
 msgid ""
 "HOPE is UNICEF’s solution to collect and process personal data from "
 "beneficiaries and frontline workers to deliver humanitarian cash transfers "
@@ -223,7 +261,7 @@ msgstr "بيانات مباشرة"
 #: src/hope_live/templates/pages/dashboard.html:13
 #: src/hope_live/templates/pages/demographic.html:14
 #: src/hope_live/templates/pages/grievance.html:13
-#: src/hope_live/templates/pages/landing.html:138
+#: src/hope_live/templates/pages/landing.html:146
 #: src/hope_live/templates/pages/risk.html:13
 msgid "Data as of"
 msgstr "البيانات حتى"
@@ -239,6 +277,7 @@ msgstr "عدد الدفعات"
 
 #: src/hope_live/templates/pages/completion.html:28
 #: src/hope_live/templates/pages/dashboard.html:25
+#: src/hope_live/templates/pages/risk.html:199
 msgid "Amount (USD)"
 msgstr "المبلغ (دولار أمريكي)"
 
@@ -258,105 +297,104 @@ msgstr "البلد:"
 #: src/hope_live/templates/pages/demographic.html:57
 #: src/hope_live/templates/pages/grievance.html:33
 #: src/hope_live/templates/pages/grievance.html:34
-#: src/hope_live/templates/pages/landing.html:99
-#: src/hope_live/templates/pages/landing.html:359
+#: src/hope_live/templates/pages/landing.html:100
+#: src/hope_live/templates/pages/landing.html:312
 #: src/hope_live/templates/pages/risk.html:49
 msgid "All countries"
 msgstr "جميع البلدان"
 
-#: src/hope_live/templates/pages/completion.html:42
+#: src/hope_live/templates/pages/completion.html:41
+#: src/hope_live/templates/pages/dashboard.html:35
+#: src/hope_live/templates/pages/demographic.html:42
+#: src/hope_live/templates/pages/grievance.html:41
+msgid "Payee Type:"
+msgstr "نوع المستفيد:"
+
+#: src/hope_live/templates/pages/completion.html:44
+#: src/hope_live/templates/pages/dashboard.html:38
+#: src/hope_live/templates/pages/demographic.html:45
+#: src/hope_live/templates/pages/grievance.html:44
+msgid "All"
+msgstr "الكل"
+
+#: src/hope_live/templates/pages/completion.html:47
+#: src/hope_live/templates/pages/dashboard.html:41
+#: src/hope_live/templates/pages/demographic.html:48
+#: src/hope_live/templates/pages/grievance.html:47
+msgid "Household"
+msgstr "أسرة"
+
+#: src/hope_live/templates/pages/completion.html:50
+#: src/hope_live/templates/pages/dashboard.html:44
+#: src/hope_live/templates/pages/demographic.html:51
+#: src/hope_live/templates/pages/grievance.html:50
+msgid "Social Worker"
+msgstr "أخصائي اجتماعي"
+
+#: src/hope_live/templates/pages/completion.html:59
 msgid "Reconciled payments"
 msgstr "المدفوعات المسوّاة"
 
-#: src/hope_live/templates/pages/completion.html:44
-msgid "Payments that have been reconciled."
-msgstr "المدفوعات التي تمت تسويتها."
-
-#: src/hope_live/templates/pages/completion.html:44
-#: src/hope_live/templates/pages/completion.html:49
-#: src/hope_live/templates/pages/completion.html:55
-#: src/hope_live/templates/pages/dashboard.html:60
-#: src/hope_live/templates/pages/dashboard.html:65
-#: src/hope_live/templates/pages/dashboard.html:70
-msgid "HOPE payments"
-msgstr "مدفوعات نظام HOPE"
-
-#: src/hope_live/templates/pages/completion.html:44
-msgid "Count of payments with reconciled status."
-msgstr "عدد المدفوعات ذات حالة التسوية المكتملة."
-
-#: src/hope_live/templates/pages/completion.html:47
+#: src/hope_live/templates/pages/completion.html:69
 msgid "Pending Reconciliation"
 msgstr "قيد التسوية"
 
-#: src/hope_live/templates/pages/completion.html:49
-msgid "Payments pending reconciliation."
-msgstr "المدفوعات المعلقة قيد التسوية."
+#: src/hope_live/templates/pages/completion.html:79
+msgid "Unsuccessful delivery"
+msgstr "التسليم غير الناجح"
 
-#: src/hope_live/templates/pages/completion.html:49
-msgid "Count of payments still awaiting reconciliation."
-msgstr "عدد المدفوعات التي لا تزال بانتظار التسوية."
-
-#: src/hope_live/templates/pages/completion.html:53
+#: src/hope_live/templates/pages/completion.html:90
 msgid "Reconciliation rate"
 msgstr "معدل التسوية"
 
-#: src/hope_live/templates/pages/completion.html:55
-msgid "Share of payments reconciled."
-msgstr "نسبة المدفوعات التي تمت تسويتها."
-
-#: src/hope_live/templates/pages/completion.html:55
-msgid "Reconciled payments divided by total payments."
-msgstr "المدفوعات المسوّاة مقسومة على إجمالي المدفوعات."
-
-#: src/hope_live/templates/pages/completion.html:63
+#: src/hope_live/templates/pages/completion.html:100
 msgid "Reconciliation timeline"
 msgstr "الخط الزمني للتسوية"
 
-#: src/hope_live/templates/pages/completion.html:73
+#: src/hope_live/templates/pages/completion.html:110
 msgid "Reconciliation status by country"
 msgstr "حالة التسوية حسب البلد"
 
-#: src/hope_live/templates/pages/completion.html:76
+#: src/hope_live/templates/pages/completion.html:113
 msgid "Absolute values"
 msgstr "القيم المطلقة"
 
-#: src/hope_live/templates/pages/completion.html:79
+#: src/hope_live/templates/pages/completion.html:116
 msgid "Percentages"
 msgstr "النسب المئوية"
 
-#: src/hope_live/templates/pages/completion.html:90
+#: src/hope_live/templates/pages/completion.html:127
 msgid "Payment verification"
 msgstr "التحقق من المدفوعات"
 
-#: src/hope_live/templates/pages/completion.html:94
+#: src/hope_live/templates/pages/completion.html:131
 msgid "Selected for verification"
 msgstr "المحددة للتحقق"
 
-#: src/hope_live/templates/pages/completion.html:98
+#: src/hope_live/templates/pages/completion.html:135
 msgid "Successfully verified"
 msgstr "تم التحقق منها بنجاح"
 
-#: src/hope_live/templates/pages/completion.html:102
+#: src/hope_live/templates/pages/completion.html:139
 msgid "Pending verification"
 msgstr "قيد التحقق"
 
-#: src/hope_live/templates/pages/completion.html:106
+#: src/hope_live/templates/pages/completion.html:143
 msgid "With discrepancies"
 msgstr "مع تباينات"
 
-#: src/hope_live/templates/pages/completion.html:110
+#: src/hope_live/templates/pages/completion.html:147
 msgid "Verification completion rate"
 msgstr "معدل إتمام التحقق"
 
-#: src/hope_live/templates/pages/completion.html:118
+#: src/hope_live/templates/pages/completion.html:155
 msgid "Reconciliation and delivery success by country"
 msgstr "معدلات التسوية ونجاح التسليم حسب البلد"
 
-#: src/hope_live/templates/pages/completion.html:119
+#: src/hope_live/templates/pages/completion.html:156
 msgid ""
-"Two rates per country, sorted by reconciliation rate. The dashed line is the"
-" 80 percent reference."
+"Two rates per country, sorted by reconciliation rate. The dashed line is the "
+"80 percent reference."
 msgstr ""
 "معدلان لكل بلد، مرتبان حسب معدل التسوية. يمثل الخط المتقطع المرجع البالغ 80 "
 "بالمئة."
@@ -369,102 +407,111 @@ msgstr "نظرة عامة على البيانات المالية"
 msgid "View dashboard metrics by:"
 msgstr "عرض مؤشرات لوحة المعلومات حسب:"
 
-#: src/hope_live/templates/pages/dashboard.html:35
-#: src/hope_live/templates/pages/demographic.html:42
-msgid "Payee Type:"
-msgstr "نوع المستفيد:"
-
-#: src/hope_live/templates/pages/dashboard.html:38
-#: src/hope_live/templates/pages/demographic.html:45
-msgid "All"
-msgstr "الكل"
-
-#: src/hope_live/templates/pages/dashboard.html:41
-#: src/hope_live/templates/pages/demographic.html:48
-msgid "Household"
-msgstr "أسرة"
-
-#: src/hope_live/templates/pages/dashboard.html:44
-#: src/hope_live/templates/pages/demographic.html:51
-msgid "Social Worker"
-msgstr "أخصائي اجتماعي"
-
-#: src/hope_live/templates/pages/dashboard.html:58
+#: src/hope_live/templates/pages/dashboard.html:61
 msgid "Total amount paid"
 msgstr "إجمالي المبالغ المدفوعة"
 
-#: src/hope_live/templates/pages/dashboard.html:60
-msgid "Cash paid out to beneficiaries in USD."
-msgstr "المبالغ النقدية المدفوعة للمستفيدين بالدولار الأمريكي."
+#: src/hope_live/templates/pages/dashboard.html:71
+msgid "Paid payments"
+msgstr "المدفوعات المسددة"
 
-#: src/hope_live/templates/pages/dashboard.html:60
-msgid ""
-"Sum of delivered quantity (USD) for successful payment statuses "
-"(Distribution Successful, Partially Distributed, Transaction Successful); "
-"entitlement quantity is used when delivery is not recorded."
-msgstr ""
-"مجموع المبالغ المسلّمة (بالدولار الأمريكي) لحالات الدفع الناجحة (التوزيع "
-"ناجح، موزع جزئياً، المعاملة ناجحة)؛ ويُستخدم مبلغ الاستحقاق عند عدم تسجيل "
-"مبلغ التسليم."
-
-#: src/hope_live/templates/pages/dashboard.html:63
-msgid "Number of Payment Records"
-msgstr "عدد سجلات الدفع"
-
-#: src/hope_live/templates/pages/dashboard.html:65
-msgid "Number of payment records in the selected period."
-msgstr "عدد سجلات الدفع في الفترة المحددة."
-
-#: src/hope_live/templates/pages/dashboard.html:65
-msgid ""
-"Count of payment records under the active metric, cohort and filters — not "
-"payment plans, unique recipients, or only completed payments."
-msgstr ""
-"عدد سجلات الدفع ضمن المؤشر النشط والفئة والمرشحات المحددة — وليس خطط الدفع "
-"أو المستفيدين الفريدين أو المدفوعات المكتملة فقط."
-
-#: src/hope_live/templates/pages/dashboard.html:68
+#: src/hope_live/templates/pages/dashboard.html:85
 msgid "Outstanding payments"
 msgstr "المدفوعات المعلقة"
 
-#: src/hope_live/templates/pages/dashboard.html:70
-msgid "Amount not yet paid."
-msgstr "المبالغ التي لم تُدفع بعد."
+#: src/hope_live/templates/pages/dashboard.html:95
+msgid "Outstanding payment records"
+msgstr "سجلات المدفوعات المعلقة"
 
-#: src/hope_live/templates/pages/dashboard.html:70
-msgid ""
-"Sum of entitlement (USD) for payments still in pending statuses: SENT TO "
-"PAYMENT GATEWAY, SENT TO FSP and PENDING."
-msgstr ""
-"مجموع مبالغ الاستحقاق (بالدولار الأمريكي) للمدفوعات التي لا تزال في حالات "
-"معلقة: أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات المالية، وقيد "
-"الانتظار."
-
-#: src/hope_live/templates/pages/dashboard.html:76
+#: src/hope_live/templates/pages/dashboard.html:109
 msgid "Spending timeline"
 msgstr "الجدول الزمني للإنفاق"
 
-#: src/hope_live/templates/pages/dashboard.html:84
+#: src/hope_live/templates/pages/dashboard.html:119
 msgid "Payment pipeline"
 msgstr "مسار معالجة المدفوعات"
 
-#: src/hope_live/templates/pages/dashboard.html:86
-msgid "From payments in the pipeline through to reconciled payments."
-msgstr "من المدفوعات قيد المعالجة وصولاً إلى المدفوعات المسوّاة."
+#: src/hope_live/templates/pages/dashboard.html:120
+msgid ""
+"How the selected payments move from total volume to delivered and estimated "
+"reconciliation."
+msgstr ""
+"كيف تنتقل المدفوعات المحددة من الحجم الإجمالي إلى التسليم والمطابقة "
+"التقديرية."
 
-#: src/hope_live/templates/pages/dashboard.html:93
+#: src/hope_live/templates/pages/dashboard.html:130
+msgid "Total payment volume"
+msgstr "إجمالي حجم المدفوعات"
+
+#: src/hope_live/templates/pages/dashboard.html:140
+msgid "Delivered (paid)"
+msgstr "تم التسليم (مدفوع)"
+
+#: src/hope_live/templates/pages/dashboard.html:144
+msgid "Outstanding"
+msgstr "معلّق"
+
+#: src/hope_live/templates/pages/dashboard.html:148
+msgid ""
+"Delivered and Outstanding are the actual payment-status segments. In Amount "
+"(USD), they match the Total amount paid and Outstanding payments cards; in "
+"Payments count, they match Paid payments and Outstanding payment records."
+msgstr ""
+"يمثل «تم التسليم» و«المعلقة» شريحتي حالة الدفع الفعليتين. في وضع المبلغ "
+"(دولار أمريكي)، يطابقان بطاقتي إجمالي المبالغ المدفوعة والمدفوعات المعلقة؛ "
+"وفي وضع عدد الدفعات، يطابقان المدفوعات المسددة وسجلات المدفوعات المعلقة."
+
+#: src/hope_live/templates/pages/dashboard.html:155
+msgid "Reconciliation estimate"
+msgstr "تقدير المطابقة"
+
+#: src/hope_live/templates/pages/dashboard.html:165
+msgid "Reconciled (estimated)"
+msgstr "مطابق (تقديري)"
+
+#: src/hope_live/templates/pages/dashboard.html:169
+msgid ""
+"Estimated as Delivered × the reconciliation rate from the completion "
+"dashboard. This is not a financial payment status."
+msgstr ""
+"يُقدّر كـ «تم التسليم × معدل المطابقة من لوحة الإنجاز». هذا ليس حالة مالية "
+"للدفع."
+
+#: src/hope_live/templates/pages/dashboard.html:174
+msgid "How to read this"
+msgstr "كيفية قراءة ذلك"
+
+#: src/hope_live/templates/pages/dashboard.html:175
+msgid "Total payment volume = Delivered + Outstanding."
+msgstr "إجمالي حجم المدفوعات = تم التسليم + المعلقة."
+
+#: src/hope_live/templates/pages/dashboard.html:176
+msgid ""
+"In Amount (USD), Delivered = Total amount paid card and Outstanding = "
+"Outstanding payments card. In Payments count, Delivered = Paid payments card "
+"and Outstanding = Outstanding payment records card."
+msgstr ""
+"في وضع المبلغ (دولار أمريكي): تم التسليم = بطاقة إجمالي المبالغ المدفوعة، "
+"والمعلقة = بطاقة المدفوعات المعلقة. في وضع عدد الدفعات: تم التسليم = بطاقة "
+"المدفوعات المسددة، والمعلقة = بطاقة سجلات المدفوعات المعلقة."
+
+#: src/hope_live/templates/pages/dashboard.html:177
+msgid "Estimated reconciled = Delivered × reconciliation rate."
+msgstr "المسوّاة المقدّرة = تم التسليم × معدل التسوية."
+
+#: src/hope_live/templates/pages/dashboard.html:184
 msgid "Cash disbursed by delivery type"
 msgstr "المبالغ النقدية المصروفة حسب آلية الصرف"
 
-#: src/hope_live/templates/pages/dashboard.html:98
+#: src/hope_live/templates/pages/dashboard.html:189
 msgid "Cash disbursed by sector"
 msgstr "المبالغ النقدية المصروفة حسب القطاع"
 
-#: src/hope_live/templates/pages/dashboard.html:106
+#: src/hope_live/templates/pages/dashboard.html:197
 msgid "Cash disbursed by region"
 msgstr "المبالغ النقدية المصروفة حسب الإقليم"
 
-#: src/hope_live/templates/pages/dashboard.html:109
+#: src/hope_live/templates/pages/dashboard.html:200
 msgid ""
 "MENAR: Middle East & North Africa · ESAR: Eastern & Southern Africa · ECAR: "
 "Europe & Central Asia · WCAR: West & Central Africa · LACR: Latin America & "
@@ -474,30 +521,30 @@ msgstr ""
 "وآسيا الوسطى · WCAR: غرب ووسط أفريقيا · LACR: أمريكا اللاتينية والبحر "
 "الكاريبي · EAPR: شرق آسيا والمحيط الهادئ · SAR: جنوب آسيا"
 
-#: src/hope_live/templates/pages/dashboard.html:115
+#: src/hope_live/templates/pages/dashboard.html:206
 msgid "Cash disbursed (paid) by country"
 msgstr "المبالغ النقدية المصروفة (المدفوعة) حسب البلد"
 
-#: src/hope_live/templates/pages/dashboard.html:120
+#: src/hope_live/templates/pages/dashboard.html:211
 msgid "Outstanding by country (USD)"
 msgstr "المبالغ المعلقة حسب البلد (بالدولار الأمريكي)"
 
-#: src/hope_live/templates/pages/dashboard.html:129
+#: src/hope_live/templates/pages/dashboard.html:220
 msgid "Cash disbursed by programme"
 msgstr "المبالغ النقدية المصروفة حسب البرنامج"
 
-#: src/hope_live/templates/pages/dashboard.html:133
-#: src/hope_live/templates/pages/dashboard.html:141
-#: src/hope_live/templates/pages/grievance.html:112
-#: src/hope_live/templates/pages/grievance.html:121
+#: src/hope_live/templates/pages/dashboard.html:224
+#: src/hope_live/templates/pages/dashboard.html:232
+#: src/hope_live/templates/pages/grievance.html:136
+#: src/hope_live/templates/pages/grievance.html:145
 msgid "Show all"
 msgstr "عرض الكل"
 
-#: src/hope_live/templates/pages/dashboard.html:137
+#: src/hope_live/templates/pages/dashboard.html:228
 msgid "Cash disbursed by financial service provider (FSP)"
 msgstr "المبالغ النقدية المصروفة حسب مقدم الخدمات المالية (FSP)"
 
-#: src/hope_live/templates/pages/dashboard.html:148
+#: src/hope_live/templates/pages/dashboard.html:239
 msgid "Cash disbursed by implementing partner"
 msgstr "المبالغ النقدية المصروفة حسب الشريك المنفذ"
 
@@ -515,8 +562,8 @@ msgid "View demographic metrics by:"
 msgstr "عرض المؤشرات الديموغرافية حسب:"
 
 #: src/hope_live/templates/pages/demographic.html:26
-#: src/hope_live/templates/pages/landing.html:239
-#: src/hope_live/templates/pages/landing.html:363
+#: src/hope_live/templates/pages/landing.html:196
+#: src/hope_live/templates/pages/landing.html:316
 msgid "Individuals"
 msgstr "الأفراد"
 
@@ -525,8 +572,8 @@ msgid "Households"
 msgstr "الأسر"
 
 #: src/hope_live/templates/pages/demographic.html:32
-#: src/hope_live/templates/pages/landing.html:237
-#: src/hope_live/templates/pages/landing.html:361
+#: src/hope_live/templates/pages/landing.html:194
+#: src/hope_live/templates/pages/landing.html:314
 msgid "Children"
 msgstr "الأطفال"
 
@@ -534,101 +581,96 @@ msgstr "الأطفال"
 msgid "Persons with disabilities"
 msgstr "الأشخاص ذوو الإعاقة"
 
-#: src/hope_live/templates/pages/demographic.html:65
+#: src/hope_live/templates/pages/demographic.html:66
 msgid "Individuals reached"
 msgstr "الأفراد المستفيدون"
 
-#: src/hope_live/templates/pages/demographic.html:67
-msgid "Number of individuals reached."
-msgstr "عدد الأفراد المستفيدين."
-
-#: src/hope_live/templates/pages/demographic.html:67
-#: src/hope_live/templates/pages/demographic.html:72
-#: src/hope_live/templates/pages/demographic.html:82
-msgid "HOPE demographics"
-msgstr "البيانات الديموغرافية في HOPE"
-
-#: src/hope_live/templates/pages/demographic.html:67
-msgid "Sum of total_beneficiaries for the sector dimension."
-msgstr "مجموع إجمالي المستفيدين (total_beneficiaries) لبُعد القطاع."
-
-#: src/hope_live/templates/pages/demographic.html:70
+#: src/hope_live/templates/pages/demographic.html:76
 msgid "Households reached"
 msgstr "الأسر المستفيدة"
 
-#: src/hope_live/templates/pages/demographic.html:72
-msgid "Number of households reached."
-msgstr "عدد الأسر المستفيدة."
-
-#: src/hope_live/templates/pages/demographic.html:72
-msgid "Sum of total_households for the sector dimension."
-msgstr "مجموع إجمالي الأسر (total_households) لبُعد القطاع."
-
-#: src/hope_live/templates/pages/demographic.html:75
+#: src/hope_live/templates/pages/demographic.html:86
 msgid "Children reached"
 msgstr "الأطفال المستفيدون"
 
-#: src/hope_live/templates/pages/demographic.html:80
+#: src/hope_live/templates/pages/demographic.html:96
 msgid "Persons with disabilities reached"
 msgstr "الأشخاص ذوو الإعاقة المستفيدون"
 
-#: src/hope_live/templates/pages/demographic.html:82
-msgid "Confirmed persons with disabilities reached."
-msgstr "الأشخاص ذوو الإعاقة المؤكدون الذين تم الوصول إليهم."
-
-#: src/hope_live/templates/pages/demographic.html:82
-msgid ""
-"Some programmes do not collect this data, so the figure may be under-"
-"represented."
-msgstr "لا تجمع بعض البرامج هذه البيانات، لذا قد يكون الرقم أقل من الواقع."
-
-#: src/hope_live/templates/pages/demographic.html:88
+#: src/hope_live/templates/pages/demographic.html:108
 msgid "Reach timeline"
 msgstr "الخط الزمني للوصول إلى المستفيدين"
 
-#: src/hope_live/templates/pages/demographic.html:97
+#: src/hope_live/templates/pages/demographic.html:116
+msgid "Reach by Age Group and Gender"
+msgstr ""
+
+#: src/hope_live/templates/pages/demographic.html:118
+msgid ""
+"Household composition counters with KAB fallback. Counts may not sum to "
+"total individuals where composition is missing."
+msgstr ""
+
+#: src/hope_live/templates/pages/demographic.html:125
 msgid "Sector share of reached population"
 msgstr "حصة القطاعات من السكان المستفيدين"
 
-#: src/hope_live/templates/pages/demographic.html:99
-msgid "Note: children and PWD figures rely on recorded household composition."
+#: src/hope_live/templates/pages/demographic.html:127
+msgid ""
+"Note: children use household composition with the TFR/KAB fallback; PWD uses "
+"recorded or KAB disability counts. Missing composition may understate the "
+"figures."
 msgstr ""
-"ملاحظة: تعتمد أرقام الأطفال والأشخاص ذوي الإعاقة على التركيبة المسجلة للأسر."
 
-#: src/hope_live/templates/pages/demographic.html:103
+#: src/hope_live/templates/pages/demographic.html:131
 msgid "Country share of reached population"
 msgstr "حصة البلدان من السكان المستفيدين"
 
-#: src/hope_live/templates/pages/demographic.html:110
+#: src/hope_live/templates/pages/demographic.html:138
 msgid "Region share of reached population"
 msgstr "حصة الأقاليم من السكان المستفيدين"
 
-#: src/hope_live/templates/pages/demographic.html:116
+#: src/hope_live/templates/pages/demographic.html:144
 msgid "Method and caveats"
 msgstr "المنهجية والملاحظات التوضيحية"
 
-#: src/hope_live/templates/pages/demographic.html:117
+#: src/hope_live/templates/pages/demographic.html:145
+#, fuzzy
+#| msgid ""
+#| "Metrics use payees with at least one qualifying payment in the selected "
+#| "period. Qualifying payments must belong to accepted, finished or closed "
+#| "payment plans; failed, removed, conflicted and excluded payments are not "
+#| "included. Household metrics (individuals, children and persons with "
+#| "disabilities) use recorded household composition; social-worker "
+#| "programmes report workforce counts separately, and organisation payees "
+#| "are included only where payee-level demographic data exists. The timeline "
+#| "uses the payment delivery date, then the entitlement date, then the "
+#| "payment status date. Missing composition or dates of birth may understate "
+#| "children and disability figures."
 msgid ""
-"Metrics use payees with at least one qualifying payment in the selected "
+"Metrics use households with at least one qualifying payment in the selected "
 "period. Qualifying payments must belong to accepted, finished or closed "
 "payment plans; failed, removed, conflicted and excluded payments are not "
-"included. Household metrics (individuals, children and persons with "
-"disabilities) use recorded household composition; social-worker programmes "
-"report workforce counts separately, and organisation payees are included "
-"only where payee-level demographic data exists. The timeline uses the "
-"payment delivery date, then the entitlement date, then the payment status "
-"date. Missing composition or dates of birth may understate children and "
-"disability figures."
+"included. Households are deduplicated per month, so multiple payments do not "
+"multiply their size. Individuals use KAB household size when available, "
+"otherwise recorded size; children use recorded household composition, then "
+"the country/year World Bank TFR, then KAB children count, capped at "
+"household size minus one; PWD uses KAB disability counts when declared, "
+"otherwise recorded disability counts. Social-worker programmes count one "
+"worker per record and report workforce counts separately. The timeline uses "
+"the payment delivery date, then the entitlement date, then the payment "
+"status date. Missing composition or dates of birth may understate children "
+"and disability figures."
 msgstr ""
 "تعتمد المؤشرات على المستفيدين الذين لديهم دفعة مؤهلة واحدة على الأقل في "
-"الفترة المحددة. يجب أن تنتمي الدفعات المؤهلة إلى خطط دفع مقبولة أو منتهية أو"
-" مغلقة؛ ولا تُدرج الدفعات الفاشلة أو المحذوفة أو المتعارضة أو المستبعدة. "
+"الفترة المحددة. يجب أن تنتمي الدفعات المؤهلة إلى خطط دفع مقبولة أو منتهية أو "
+"مغلقة؛ ولا تُدرج الدفعات الفاشلة أو المحذوفة أو المتعارضة أو المستبعدة. "
 "تستخدم مؤشرات الأسر (الأفراد والأطفال والأشخاص ذوو الإعاقة) تركيبة الأسرة "
-"المسجلة؛ بينما تُبلّغ برامج الأخصائيين الاجتماعيين عن أعداد القوى العاملة "
-"بشكل منفصل، ولا تُدرج الجهات المستفيدة المؤسسية إلا عند توفر بيانات "
-"ديموغرافية على مستوى المستفيد. يعتمد الخط الزمني على تاريخ تسليم الدفعة، ثم "
-"تاريخ الاستحقاق، ثم تاريخ حالة الدفعة. قد يؤدي نقص بيانات تركيبة الأسرة أو "
-"تواريخ الميلاد إلى تقليل أرقام الأطفال والأشخاص ذوي الإعاقة عن الواقع."
+"المسجلة؛ بينما تُبلّغ برامج الأخصائيين الاجتماعيين عن أعداد القوى العاملة بشكل "
+"منفصل، ولا تُدرج الجهات المستفيدة المؤسسية إلا عند توفر بيانات ديموغرافية على "
+"مستوى المستفيد. يعتمد الخط الزمني على تاريخ تسليم الدفعة، ثم تاريخ "
+"الاستحقاق، ثم تاريخ حالة الدفعة. قد يؤدي نقص بيانات تركيبة الأسرة أو تواريخ "
+"الميلاد إلى تقليل أرقام الأطفال والأشخاص ذوي الإعاقة عن الواقع."
 
 #: src/hope_live/templates/pages/grievance.html:8
 msgid "Grievance dashboard"
@@ -650,56 +692,50 @@ msgstr "الشكاوى"
 msgid "Include system flags"
 msgstr "تضمين العلامات النظامية"
 
-#: src/hope_live/templates/pages/grievance.html:42
+#: src/hope_live/templates/pages/grievance.html:53
+#, fuzzy
+#| msgid "Payee Type:"
+msgid "Unspecified Payee Type"
+msgstr "نوع المستفيد:"
+
+#: src/hope_live/templates/pages/grievance.html:62
 msgid "Total tickets"
 msgstr "إجمالي البلاغات"
 
-#: src/hope_live/templates/pages/grievance.html:44
-msgid "Number of grievance tickets."
-msgstr "عدد بلاغات الشكاوى والملاحظات."
-
-#: src/hope_live/templates/pages/grievance.html:44
-msgid "HOPE grievances"
-msgstr "شكاوى نظام HOPE"
-
-#: src/hope_live/templates/pages/grievance.html:44
-msgid "Sum of ticket_count."
-msgstr "مجموع عدد البلاغات (ticket_count)."
-
-#: src/hope_live/templates/pages/grievance.html:47
+#: src/hope_live/templates/pages/grievance.html:71
 msgid "New (Not Assigned)"
 msgstr "جديد (غير معيّن)"
 
-#: src/hope_live/templates/pages/grievance.html:51
+#: src/hope_live/templates/pages/grievance.html:75
 msgid "Assigned"
 msgstr "مُسنَد"
 
-#: src/hope_live/templates/pages/grievance.html:55
+#: src/hope_live/templates/pages/grievance.html:79
 msgid "In Progress"
 msgstr "قيد المعالجة"
 
-#: src/hope_live/templates/pages/grievance.html:59
+#: src/hope_live/templates/pages/grievance.html:83
 msgid "On Hold"
 msgstr "معلَّق"
 
-#: src/hope_live/templates/pages/grievance.html:63
+#: src/hope_live/templates/pages/grievance.html:87
 msgid "For Approval"
 msgstr "للموافقة"
 
-#: src/hope_live/templates/pages/grievance.html:67
+#: src/hope_live/templates/pages/grievance.html:91
 msgid "Closed"
 msgstr "مغلق"
 
-#: src/hope_live/templates/pages/grievance.html:71
-#: src/hope_live/templates/pages/landing.html:368
+#: src/hope_live/templates/pages/grievance.html:95
+#: src/hope_live/templates/pages/landing.html:321
 msgid "Not specified"
 msgstr "غير محدد"
 
-#: src/hope_live/templates/pages/grievance.html:78
+#: src/hope_live/templates/pages/grievance.html:102
 msgid "Tickets timeline"
 msgstr "الخط الزمني للبلاغات"
 
-#: src/hope_live/templates/pages/grievance.html:82
+#: src/hope_live/templates/pages/grievance.html:106
 msgid ""
 "Open & Active covers New, Assigned, In Progress, On Hold and For Approval; "
 "Closed is shown separately."
@@ -707,24 +743,24 @@ msgstr ""
 "تشمل فئة «مفتوحة ونشطة» الحالات: جديدة، مسندة، قيد المعالجة، معلقة، "
 "وللموافقة؛ بينما تُعرض الحالات «المغلقة» بشكل منفصل."
 
-#: src/hope_live/templates/pages/grievance.html:88
+#: src/hope_live/templates/pages/grievance.html:112
 msgid "Tickets by status"
 msgstr "البلاغات حسب الحالة"
 
-#: src/hope_live/templates/pages/grievance.html:93
+#: src/hope_live/templates/pages/grievance.html:117
 msgid "Average grievance resolution time by category"
 msgstr "متوسط وقت معالجة الشكاوى حسب الفئة"
 
-#: src/hope_live/templates/pages/grievance.html:95
+#: src/hope_live/templates/pages/grievance.html:119
 msgid ""
 "Average days from ticket creation to the last update for closed tickets."
 msgstr "متوسط عدد الأيام من إنشاء البلاغ إلى آخر تحديث للبلاغات المغلقة."
 
-#: src/hope_live/templates/pages/grievance.html:99
+#: src/hope_live/templates/pages/grievance.html:123
 msgid "Tickets by priority"
 msgstr "البلاغات حسب الأولوية"
 
-#: src/hope_live/templates/pages/grievance.html:101
+#: src/hope_live/templates/pages/grievance.html:125
 msgid ""
 "Priority is an optional field in HOPE; tickets without a priority appear as "
 "Not Set."
@@ -732,23 +768,23 @@ msgstr ""
 "الأولوية حقل اختياري في نظام HOPE؛ وتظهر البلاغات التي لا تحمل أولوية تحت "
 "مسمى «غير محدد»."
 
-#: src/hope_live/templates/pages/grievance.html:108
+#: src/hope_live/templates/pages/grievance.html:132
 msgid "Tickets by category"
 msgstr "البلاغات حسب الفئة"
 
-#: src/hope_live/templates/pages/grievance.html:116
+#: src/hope_live/templates/pages/grievance.html:140
 msgid "Tickets by subcategory"
 msgstr "البلاغات حسب الفئة الفرعية"
 
-#: src/hope_live/templates/pages/grievance.html:118
+#: src/hope_live/templates/pages/grievance.html:142
 msgid ""
-"Subcategories apply to Data Change, Sensitive Grievance, Grievance Complaint"
-" and Needs Adjudication; other categories have no subcategory."
+"Subcategories apply to Data Change, Sensitive Grievance, Grievance Complaint "
+"and Needs Adjudication; other categories have no subcategory."
 msgstr ""
 "تنطبق الفئات الفرعية على تغيير البيانات والشكاوى الحساسة وشكاوى التظلم "
 "والحاجة إلى البت؛ ولا تحتوي الفئات الأخرى على فئة فرعية."
 
-#: src/hope_live/templates/pages/grievance.html:128
+#: src/hope_live/templates/pages/grievance.html:152
 msgid "Tickets by status and country"
 msgstr "البلاغات حسب الحالة والبلد"
 
@@ -793,164 +829,123 @@ msgid "Programmes"
 msgstr "البرامج"
 
 #: src/hope_live/templates/pages/landing.html:74
+msgid "Source"
+msgstr "المصدر"
+
+#: src/hope_live/templates/pages/landing.html:74
 msgid "HOPE Database"
 msgstr "قاعدة بيانات HOPE"
 
-#: src/hope_live/templates/pages/landing.html:84
+#: src/hope_live/templates/pages/landing.html:85
 msgid "Year"
 msgstr "السنة"
 
-#: src/hope_live/templates/pages/landing.html:87
-#: src/hope_live/templates/pages/landing.html:358
+#: src/hope_live/templates/pages/landing.html:88
+#: src/hope_live/templates/pages/landing.html:311
 msgid "All years"
 msgstr "جميع السنوات"
 
-#: src/hope_live/templates/pages/landing.html:92
-#: src/hope_live/templates/pages/risk.html:179
+#: src/hope_live/templates/pages/landing.html:93
+#: src/hope_live/templates/pages/risk.html:192
 msgid "Country"
 msgstr "البلد"
 
-#: src/hope_live/templates/pages/landing.html:105
-#: src/hope_live/templates/pages/landing.html:112
+#: src/hope_live/templates/pages/landing.html:106
+#: src/hope_live/templates/pages/landing.html:113
 msgid "Search countries"
 msgstr "البحث في البلدان"
 
-#: src/hope_live/templates/pages/landing.html:119
+#: src/hope_live/templates/pages/landing.html:120
 msgid "Select all"
 msgstr "تحديد الكل"
 
-#: src/hope_live/templates/pages/landing.html:122
+#: src/hope_live/templates/pages/landing.html:123
 msgid "Clear"
 msgstr "مسح"
 
-#: src/hope_live/templates/pages/landing.html:129
+#: src/hope_live/templates/pages/landing.html:130
 msgid "No countries found"
 msgstr "لم يتم العثور على بلدان"
 
-#: src/hope_live/templates/pages/landing.html:135
+#: src/hope_live/templates/pages/landing.html:137
 msgid "Reset"
 msgstr "إعادة تعيين"
 
-#: src/hope_live/templates/pages/landing.html:149
-msgid "People & Families"
-msgstr "الأشخاص والأسر"
-
-#: src/hope_live/templates/pages/landing.html:154
-msgid "Children Reached"
-msgstr "الأطفال المستفيدون"
-
-#: src/hope_live/templates/pages/landing.html:160
-#: src/hope_live/templates/pages/landing.html:169
-msgid "HOPE reach"
-msgstr "التغطية عبر HOPE"
-
-#: src/hope_live/templates/pages/landing.html:164
-msgid "Families Reached"
-msgstr "الأسر المستفيدة"
-
-#: src/hope_live/templates/pages/landing.html:173
-msgid "Individuals Reached"
-msgstr "الأفراد المستفيدون"
-
-#: src/hope_live/templates/pages/landing.html:178
-msgid "People reached"
-msgstr "الأشخاص المستفيدون"
-
-#: src/hope_live/templates/pages/landing.html:182
-msgid "Social Workers Reached"
-msgstr "الأخصائيون الاجتماعيون المستفيدون"
-
-#: src/hope_live/templates/pages/landing.html:187
-msgid "Frontline workforce assisted"
-msgstr "العاملون في الخطوط الأمامية الذين تمت مساعدتهم"
-
-#: src/hope_live/templates/pages/landing.html:194
-#: src/hope_live/templates/pages/landing.html:241
-#: src/hope_live/templates/pages/landing.html:364
-msgid "Cash"
-msgstr "المبالغ النقدية"
-
-#: src/hope_live/templates/pages/landing.html:199
-msgid "Cash Delivered (USD)"
-msgstr "المبالغ النقدية المسلّمة (دولار أمريكي)"
-
-#: src/hope_live/templates/pages/landing.html:205
-msgid "Payments delivered"
-msgstr "المدفوعات المسلّمة"
-
-#: src/hope_live/templates/pages/landing.html:211
-msgid "Average transfer"
-msgstr "متوسط قيمة التحويل"
-
-#: src/hope_live/templates/pages/landing.html:214
-msgid "per transfer"
-msgstr "لكل تحويل"
-
-#: src/hope_live/templates/pages/landing.html:229
-msgid "Where cash assistance reaches children and families"
-msgstr "أين تصل المساعدات النقدية إلى الأطفال والأسر"
-
-#: src/hope_live/templates/pages/landing.html:230
-msgid "Country-level reach for the selected year"
-msgstr "التغطية حسب البلد للسنة المحددة"
-
-#: src/hope_live/templates/pages/landing.html:234
-msgid "Map metric"
-msgstr "مؤشر الخريطة"
-
-#: src/hope_live/templates/pages/landing.html:238
-#: src/hope_live/templates/pages/landing.html:362
-msgid "Families"
-msgstr "الأسر"
-
-#: src/hope_live/templates/pages/landing.html:240
-#: src/hope_live/templates/pages/landing.html:376
-msgid "Social Workers"
-msgstr "الأخصائيون الاجتماعيون"
-
-#: src/hope_live/templates/pages/landing.html:246
-#: src/hope_live/templates/pages/landing.html:370
+#: src/hope_live/templates/pages/landing.html:143
+#: src/hope_live/templates/pages/landing.html:323
 msgid "Play years"
 msgstr "تشغيل السنوات"
 
-#: src/hope_live/templates/pages/landing.html:255
-#: src/hope_live/templates/pages/landing.html:256
+#: src/hope_live/templates/pages/landing.html:158
+msgid "People & Families"
+msgstr "الأشخاص والأسر"
+
+#: src/hope_live/templates/pages/landing.html:170
+#: src/hope_live/templates/pages/landing.html:198
+#: src/hope_live/templates/pages/landing.html:317
+msgid "Cash"
+msgstr "المبالغ النقدية"
+
+#: src/hope_live/templates/pages/landing.html:186
+msgid "Where cash assistance reaches children and families"
+msgstr "أين تصل المساعدات النقدية إلى الأطفال والأسر"
+
+#: src/hope_live/templates/pages/landing.html:187
+msgid "Country-level reach for the selected year"
+msgstr "التغطية حسب البلد للسنة المحددة"
+
+#: src/hope_live/templates/pages/landing.html:191
+msgid "Map metric"
+msgstr "مؤشر الخريطة"
+
+#: src/hope_live/templates/pages/landing.html:195
+#: src/hope_live/templates/pages/landing.html:315
+msgid "Families"
+msgstr "الأسر"
+
+#: src/hope_live/templates/pages/landing.html:197
+#: src/hope_live/templates/pages/landing.html:330
+msgid "Social Workers"
+msgstr "الأخصائيون الاجتماعيون"
+
+#: src/hope_live/templates/pages/landing.html:207
+#: src/hope_live/templates/pages/landing.html:208
 msgid "Reset view"
 msgstr "إعادة تعيين العرض"
 
-#: src/hope_live/templates/pages/landing.html:261
-#: src/hope_live/templates/pages/landing.html:262
+#: src/hope_live/templates/pages/landing.html:213
+#: src/hope_live/templates/pages/landing.html:214
 msgid "Zoom in"
 msgstr "تكبير"
 
-#: src/hope_live/templates/pages/landing.html:267
-#: src/hope_live/templates/pages/landing.html:268
+#: src/hope_live/templates/pages/landing.html:219
+#: src/hope_live/templates/pages/landing.html:220
 msgid "Zoom out"
 msgstr "تصغير"
 
-#: src/hope_live/templates/pages/landing.html:274
+#: src/hope_live/templates/pages/landing.html:226
 msgid ""
 "Darker shading means a higher value. Select a country to filter the page."
 msgstr "يشير اللون الأغمق إلى قيمة أعلى. اختر بلداً لتصفية الصفحة."
 
-#: src/hope_live/templates/pages/landing.html:285
+#: src/hope_live/templates/pages/landing.html:237
 msgid "Cash assistance by sector"
 msgstr "المساعدات النقدية حسب القطاع"
 
-#: src/hope_live/templates/pages/landing.html:286
+#: src/hope_live/templates/pages/landing.html:238
 msgid "Share of delivered cash by programme sector."
 msgstr "حصة المساعدات النقدية المسلّمة حسب قطاع البرنامج."
 
-#: src/hope_live/templates/pages/landing.html:286
-#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/landing.html:238
+#: src/hope_live/templates/pages/landing.html:269
 msgid "Click a slice to filter."
 msgstr "انقر على شريحة للتصفية."
 
-#: src/hope_live/templates/pages/landing.html:302
+#: src/hope_live/templates/pages/landing.html:254
 msgid "Trends over time"
 msgstr "الاتجاهات عبر الوقت"
 
-#: src/hope_live/templates/pages/landing.html:303
+#: src/hope_live/templates/pages/landing.html:255
 msgid ""
 "Children, families, individuals, social workers and cash for the selected "
 "scope."
@@ -958,163 +953,185 @@ msgstr ""
 "الأطفال والأسر والأفراد والأخصائيون الاجتماعيون والمبالغ النقدية للنطاق "
 "المحدد."
 
-#: src/hope_live/templates/pages/landing.html:316
-#: src/hope_live/templates/pages/landing.html:375
+#: src/hope_live/templates/pages/landing.html:268
+#: src/hope_live/templates/pages/landing.html:329
 msgid "Delivery mechanism"
 msgstr "آلية الصرف"
 
-#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/landing.html:269
 msgid "How cash reaches people: delivery mechanism share."
 msgstr "كيف تصل المساعدات النقدية إلى المستفيدين: الحصة حسب آلية الصرف."
 
-#: src/hope_live/templates/pages/landing.html:334
-msgid "Responsible data"
-msgstr "الإدارة المسؤولة للبيانات"
+#: src/hope_live/templates/pages/landing.html:286
+msgid "Data protection"
+msgstr "حماية البيانات"
 
-#: src/hope_live/templates/pages/landing.html:336
+#: src/hope_live/templates/pages/landing.html:288
 msgid "Read UNICEF's data protection policy."
 msgstr "اقرأ سياسة حماية البيانات الخاصة باليونيسف."
 
-#: src/hope_live/templates/pages/landing.html:346
-#: src/hope_live/templates/public_layout.html:120
-msgid "Methodology"
-msgstr "المنهجية"
-
-#: src/hope_live/templates/pages/landing.html:348
+#: src/hope_live/templates/pages/landing.html:300
 msgid "How HOPE data is produced and the standards applied."
 msgstr "كيف يتم إنتاج بيانات HOPE والمعايير المطبقة."
 
-#: src/hope_live/templates/pages/landing.html:360
+#: src/hope_live/templates/pages/landing.html:313
+#: src/hope_live/templates/pages/risk.html:169
 msgid "No data"
 msgstr "لا توجد بيانات"
 
-#: src/hope_live/templates/pages/landing.html:365
+#: src/hope_live/templates/pages/landing.html:318
 msgid "High"
 msgstr "مرتفع"
 
-#: src/hope_live/templates/pages/landing.html:366
+#: src/hope_live/templates/pages/landing.html:319
 msgid "Low"
 msgstr "منخفض"
 
-#: src/hope_live/templates/pages/landing.html:367
+#: src/hope_live/templates/pages/landing.html:320
 msgid "Reach"
 msgstr "التغطية"
 
-#: src/hope_live/templates/pages/landing.html:369
+#: src/hope_live/templates/pages/landing.html:322
 msgid "Other"
 msgstr "أخرى"
 
-#: src/hope_live/templates/pages/landing.html:371
+#: src/hope_live/templates/pages/landing.html:324
 msgid "Pause"
 msgstr "إيقاف مؤقت"
 
-#: src/hope_live/templates/pages/landing.html:372
+#: src/hope_live/templates/pages/landing.html:325
+msgid "Year animation is disabled by your reduced-motion preference."
+msgstr ""
+
+#: src/hope_live/templates/pages/landing.html:326
 msgid "Data could not be loaded. Please refresh."
 msgstr "تعذر تحميل البيانات. يرجى التحديث."
 
-#: src/hope_live/templates/pages/landing.html:373
+#: src/hope_live/templates/pages/landing.html:327
 msgid "countries selected"
 msgstr "بلدان محددة"
 
-#: src/hope_live/templates/pages/landing.html:374
+#: src/hope_live/templates/pages/landing.html:328
 msgid "Sector"
 msgstr "القطاع"
 
-#: src/hope_live/templates/pages/landing.html:377
+#: src/hope_live/templates/pages/landing.html:331
 msgid "Remove"
 msgstr "إزالة"
 
-#: src/hope_live/templates/pages/landing.html:378
+#: src/hope_live/templates/pages/landing.html:332
 msgid "Loading..."
 msgstr "جارٍ التحميل..."
 
-#: src/hope_live/templates/pages/landing.html:379
+#: src/hope_live/templates/pages/landing.html:333
 msgid "years of data available."
 msgstr "سنوات من البيانات المتاحة."
 
-#: src/hope_live/templates/pages/landing.html:380
+#: src/hope_live/templates/pages/landing.html:334
 msgid "Education"
 msgstr "التعليم"
 
-#: src/hope_live/templates/pages/landing.html:381
+#: src/hope_live/templates/pages/landing.html:335
 msgid "Health"
 msgstr "الصحة"
 
-#: src/hope_live/templates/pages/landing.html:382
+#: src/hope_live/templates/pages/landing.html:336
 msgid "WASH"
 msgstr "المياه والصرف الصحي والنظافة الصحية (WASH)"
 
-#: src/hope_live/templates/pages/landing.html:383
+#: src/hope_live/templates/pages/landing.html:337
 msgid "Nutrition"
 msgstr "التغذية"
 
-#: src/hope_live/templates/pages/landing.html:384
+#: src/hope_live/templates/pages/landing.html:338
 msgid "Child Protection"
 msgstr "حماية الطفل"
 
-#: src/hope_live/templates/pages/landing.html:385
+#: src/hope_live/templates/pages/landing.html:339
 msgid "Social Protection"
 msgstr "الحماية الاجتماعية"
 
-#: src/hope_live/templates/pages/landing.html:386
+#: src/hope_live/templates/pages/landing.html:340
+msgid "Social Policy"
+msgstr "السياسات الاجتماعية"
+
+#: src/hope_live/templates/pages/landing.html:341
 msgid "Multi-purpose Cash"
 msgstr "النقد متعدد الأغراض"
 
-#: src/hope_live/templates/pages/landing.html:387
+#: src/hope_live/templates/pages/landing.html:342
 msgid "Winterization"
 msgstr "المساعدات الشتوية"
 
-#: src/hope_live/templates/pages/landing.html:388
+#: src/hope_live/templates/pages/landing.html:343
 msgid "Mobile Money"
 msgstr "الأموال عبر الهاتف المحمول"
 
-#: src/hope_live/templates/pages/landing.html:389
+#: src/hope_live/templates/pages/landing.html:344
 msgid "Bank Transfer"
 msgstr "تحويل مصرفي"
 
-#: src/hope_live/templates/pages/landing.html:390
+#: src/hope_live/templates/pages/landing.html:345
+msgid "Transfer to Account"
+msgstr "تحويل إلى حساب"
+
+#: src/hope_live/templates/pages/landing.html:346
 msgid "Cash in Hand"
 msgstr "نقد باليد"
 
-#: src/hope_live/templates/pages/landing.html:391
+#: src/hope_live/templates/pages/landing.html:347
 msgid "Cash on Site"
 msgstr "الصرف النقدي في الموقع"
 
-#: src/hope_live/templates/pages/landing.html:392
+#: src/hope_live/templates/pages/landing.html:348
+msgid "Cash Over the Counter"
+msgstr "صرف نقدي عبر منافذ الخدمة"
+
+#: src/hope_live/templates/pages/landing.html:349
 msgid "Paper Voucher"
 msgstr "قسيمة ورقية"
 
-#: src/hope_live/templates/pages/landing.html:393
+#: src/hope_live/templates/pages/landing.html:350
 msgid "e-Voucher"
 msgstr "قسيمة إلكترونية"
 
-#: src/hope_live/templates/pages/landing.html:394
+#: src/hope_live/templates/pages/landing.html:351
+msgid "Voucher"
+msgstr "قسيمة"
+
+#: src/hope_live/templates/pages/landing.html:352
 msgid "Prepaid Card"
 msgstr "بطاقة مسبقة الدفع"
 
-#: src/hope_live/templates/pages/login.html:16
+#: src/hope_live/templates/pages/landing.html:353
+msgid "ATM Card"
+msgstr "بطاقة صراف آلي"
+
+#: src/hope_live/templates/pages/login.html:8
+#: src/hope_live/templates/pages/login.html:19
 msgid "HOPE Live Dashboard"
 msgstr "لوحة معلومات HOPE المباشرة"
 
-#: src/hope_live/templates/pages/login.html:25
+#: src/hope_live/templates/pages/login.html:26
 msgid "SSO Login"
 msgstr "تسجيل الدخول الموحد (SSO)"
 
-#: src/hope_live/templates/pages/login.html:32
+#: src/hope_live/templates/pages/login.html:33
 msgid "Debug Login"
 msgstr "تسجيل دخول تصحيح الأخطاء"
 
-#: src/hope_live/templates/pages/login.html:35
+#: src/hope_live/templates/pages/login.html:36
 msgid "Username"
 msgstr "اسم المستخدم"
 
-#: src/hope_live/templates/pages/login.html:36
+#: src/hope_live/templates/pages/login.html:37
 msgid "Password"
 msgstr "كلمة المرور"
 
-#: src/hope_live/templates/pages/login.html:47
-#, python-format
-msgid "Hope Country Report dev - %(year)s - %(version)s"
+#: src/hope_live/templates/pages/login.html:48
+#, fuzzy, python-format
+#| msgid "Hope Country Report dev - %(year)s - %(version)s"
+msgid "Hope Live Dashboard  - %(year)s - %(version)s"
 msgstr "بيئة تطوير تقارير البلدان في HOPE - %(year)s - %(version)s"
 
 #: src/hope_live/templates/pages/risk.html:8
@@ -1167,118 +1184,135 @@ msgid "Clear programme filter"
 msgstr "مسح تصفية البرنامج"
 
 #: src/hope_live/templates/pages/risk.html:88
-msgid "Total risk items"
-msgstr "إجمالي عناصر المخاطر"
+msgid "Risk indicators"
+msgstr "مؤشرات المخاطر"
 
 #: src/hope_live/templates/pages/risk.html:90
-msgid "Across all operational modules"
-msgstr "عبر جميع الوحدات التشغيلية"
-
-#: src/hope_live/templates/pages/risk.html:91
-msgid "Total count of operational risk issues across all active modules."
-msgstr "العدد الإجمالي لمشكلات المخاطر التشغيلية عبر جميع الوحدات النشطة."
-
-#: src/hope_live/templates/pages/risk.html:91
-#: src/hope_live/templates/pages/risk.html:104
-msgid "HOPE"
-msgstr "HOPE"
-
-#: src/hope_live/templates/pages/risk.html:91
-msgid "Count of flagged risk indicators across all modules."
-msgstr "عدد مؤشرات المخاطر المرصودة عبر جميع الوحدات."
+msgid "Indicators with an active flag"
+msgstr "المؤشرات التي لديها إشارة نشطة"
 
 #: src/hope_live/templates/pages/risk.html:101
-msgid "Critical risks"
-msgstr "المخاطر الحرجة"
+msgid "Critical indicators"
+msgstr "المؤشرات الحرجة"
 
 #: src/hope_live/templates/pages/risk.html:103
-msgid "Requires immediate action"
-msgstr "تتطلب إجراءً فورياً"
-
-#: src/hope_live/templates/pages/risk.html:104
-msgid "Risks at or above the 150% threshold requiring immediate action."
-msgstr "المخاطر التي تبلغ عتبة 150% أو تتجاوزها وتتطلب إجراءً فورياً."
-
-#: src/hope_live/templates/pages/risk.html:104
-msgid "Count of risk indicators at critical severity."
-msgstr "عدد مؤشرات المخاطر ذات الخطورة الحرجة."
+msgid "Require immediate action"
+msgstr "تتطلب إجراءً فوريًا"
 
 #: src/hope_live/templates/pages/risk.html:114
+#: src/hope_live/templates/pages/risk.html:118
+msgid "Risk distribution by status"
+msgstr "توزيع المخاطر حسب الحالة"
+
+#: src/hope_live/templates/pages/risk.html:115
+msgid "Indicators"
+msgstr "المؤشرات"
+
+#: src/hope_live/templates/pages/risk.html:117
+msgid "Counts of indicators, not summed affected records"
+msgstr "عدد المؤشرات، وليس مجموع السجلات المتأثرة"
+
+#: src/hope_live/templates/pages/risk.html:125
 msgid "Risk distribution by module"
 msgstr "توزيع المخاطر حسب الوحدة"
 
-#: src/hope_live/templates/pages/risk.html:115
+#: src/hope_live/templates/pages/risk.html:126
 msgid "5 modules"
 msgstr "5 وحدات"
 
-#: src/hope_live/templates/pages/risk.html:117
+#: src/hope_live/templates/pages/risk.html:128
 msgid "Click any module to filter operational cards"
 msgstr "انقر على أي وحدة لتصفية البطاقات التشغيلية"
 
-#: src/hope_live/templates/pages/risk.html:126
+#: src/hope_live/templates/pages/risk.html:137
 msgid "Issues timeline"
 msgstr "الخط الزمني للمشكلات"
 
-#: src/hope_live/templates/pages/risk.html:127
-msgid "Daily volume"
-msgstr "الحجم اليومي"
-
 #: src/hope_live/templates/pages/risk.html:138
+msgid "Flagged indicators"
+msgstr "المؤشرات المبلّغ عنها"
+
+#: src/hope_live/templates/pages/risk.html:149
 msgid "Risk status color guide:"
 msgstr "دليل ألوان حالة المخاطر:"
 
-#: src/hope_live/templates/pages/risk.html:142
+#: src/hope_live/templates/pages/risk.html:153
 msgid "Critical"
 msgstr "حرج"
 
-#: src/hope_live/templates/pages/risk.html:147
+#: src/hope_live/templates/pages/risk.html:157
 msgid "Warning"
 msgstr "تحذير"
 
-#: src/hope_live/templates/pages/risk.html:152
+#: src/hope_live/templates/pages/risk.html:161
 msgid "Caution"
 msgstr "تنبيه"
 
-#: src/hope_live/templates/pages/risk.html:157
+#: src/hope_live/templates/pages/risk.html:165
 msgid "Normal"
 msgstr "طبيعي"
 
-#: src/hope_live/templates/pages/risk.html:171
+#: src/hope_live/templates/pages/risk.html:172
+msgid ""
+"Thresholds vary by indicator; open the indicator info for the exact bands."
+msgstr ""
+"تختلف الحدود حسب المؤشر؛ افتح معلومات المؤشر للاطلاع على النطاقات الدقيقة."
+
+#: src/hope_live/templates/pages/risk.html:183
 msgid "All risk indicators"
 msgstr "جميع مؤشرات المخاطر"
 
-#: src/hope_live/templates/pages/risk.html:172
+#: src/hope_live/templates/pages/risk.html:184
 msgid "Itemized operational metrics by indicator and programme"
 msgstr "المؤشرات التشغيلية التفصيلية حسب المؤشر والبرنامج"
 
-#: src/hope_live/templates/pages/risk.html:178
+#: src/hope_live/templates/pages/risk.html:190
+msgid "Register"
+msgstr "السجل"
+
+#: src/hope_live/templates/pages/risk.html:191
 msgid "Risk Indicator"
 msgstr "مؤشر المخاطر"
 
-#: src/hope_live/templates/pages/risk.html:180
+#: src/hope_live/templates/pages/risk.html:193
 msgid "Module"
 msgstr "الوحدة"
 
-#: src/hope_live/templates/pages/risk.html:181
+#: src/hope_live/templates/pages/risk.html:194
 msgid "Programme"
 msgstr "البرنامج"
 
-#: src/hope_live/templates/pages/risk.html:182
-msgid "Severity"
-msgstr "الخطورة"
+#: src/hope_live/templates/pages/risk.html:195
+msgid "Status"
+msgstr "الحالة"
 
-#: src/hope_live/templates/pages/risk.html:183
+#: src/hope_live/templates/pages/risk.html:196
 msgid "Trend"
 msgstr "الاتجاه"
 
-#: src/hope_live/templates/pages/risk.html:184
+#: src/hope_live/templates/pages/risk.html:197
+#, fuzzy, python-format
+#| msgid "Weighted %"
+msgid "Weighted %%"
+msgstr "% مرجحة"
+
+#: src/hope_live/templates/pages/risk.html:198
 msgid "Issues"
 msgstr "المشكلات"
 
-#: src/hope_live/templates/pages/risk.html:185
-#, python-format
-msgid "%%"
-msgstr "%%"
+#: src/hope_live/templates/pages/risk.html:200
+#, fuzzy
+#| msgid "Issues / denominator"
+msgid "Denominator"
+msgstr "الحالات / المقام"
+
+#: src/hope_live/templates/pages/risk.html:201
+msgid "Threshold"
+msgstr "الحد"
+
+#: src/hope_live/templates/pages/risk.html:202
+msgid "Recommended action"
+msgstr "الإجراء الموصى به"
 
 #: src/hope_live/templates/pages/update_detail.html:11
 msgid "Back to latest updates"
@@ -1289,49 +1323,37 @@ msgid "View all HOPE releases"
 msgstr "عرض جميع إصدارات HOPE"
 
 #: src/hope_live/templates/public_layout.html:11
-#: src/hope_live/templates/public_layout.html:40
+#: src/hope_live/templates/public_layout.html:49
 msgid "UNICEF Cash-based Assistance"
 msgstr "المساعدات النقدية لليونيسف"
 
-#: src/hope_live/templates/public_layout.html:35
-msgid "UNICEF Cash-based Assistance home"
-msgstr "الصفحة الرئيسية للمساعدات النقدية لليونيسف"
-
-#: src/hope_live/templates/public_layout.html:44
-msgid "Public navigation"
-msgstr "التنقل العام"
-
-#: src/hope_live/templates/public_layout.html:46
-#: src/hope_live/templates/public_layout.html:85
-msgid "Evidence"
-msgstr "الأدلة"
-
-#: src/hope_live/templates/public_layout.html:50
-#: src/hope_live/templates/public_layout.html:92
-msgid "Resources"
-msgstr "الموارد"
-
-#: src/hope_live/templates/public_layout.html:54
-#: src/hope_live/templates/public_layout.html:99
-msgid "Contact"
-msgstr "اتصل بنا"
-
-#: src/hope_live/templates/public_layout.html:62
-msgid "Language"
-msgstr "اللغة"
-
-#: src/hope_live/templates/public_layout.html:78
+#: src/hope_live/templates/public_layout.html:40
+#: src/hope_live/templates/public_layout.html:88
 msgid "Menu"
 msgstr "القائمة"
 
-#: src/hope_live/templates/public_layout.html:127
-msgid "Data protection"
-msgstr "حماية البيانات"
+#: src/hope_live/templates/public_layout.html:46
+msgid "UNICEF Cash-based Assistance home"
+msgstr "الصفحة الرئيسية للمساعدات النقدية لليونيسف"
 
-#: src/hope_live/templates/public_layout.html:129
-#, python-format
-msgid "Version %(version)s"
-msgstr "الإصدار %(version)s"
+#: src/hope_live/templates/public_layout.html:54
+msgid "Public navigation"
+msgstr "التنقل العام"
+
+#: src/hope_live/templates/public_layout.html:56
+#: src/hope_live/templates/public_layout.html:95
+msgid "Evidence"
+msgstr "الأدلة"
+
+#: src/hope_live/templates/public_layout.html:60
+#: src/hope_live/templates/public_layout.html:102
+msgid "Resources"
+msgstr "الموارد"
+
+#: src/hope_live/templates/public_layout.html:64
+#: src/hope_live/templates/public_layout.html:109
+msgid "Contact"
+msgstr "اتصل بنا"
 
 #: src/hope_live/templates/unfold/helpers/header_back_button.html:7
 #: src/hope_live/templates/unfold/helpers/header_back_button.html:15
@@ -1352,30 +1374,41 @@ msgstr ""
 "البيانية المحددة."
 
 #: src/hope_live/web/chart_metadata.py:16
-#: src/hope_live/web/chart_metadata.py:45
-#: src/hope_live/web/chart_metadata.py:54
-#: src/hope_live/web/chart_metadata.py:62
-#: src/hope_live/web/chart_metadata.py:75
-#: src/hope_live/web/chart_metadata.py:86
-#: src/hope_live/web/chart_metadata.py:95
-#: src/hope_live/web/chart_metadata.py:117
-#: src/hope_live/web/chart_metadata.py:375
-#: src/hope_live/web/chart_metadata.py:385
-#: src/hope_live/web/chart_metadata.py:431
+#: src/hope_live/web/chart_metadata.py:43
+#: src/hope_live/web/chart_metadata.py:51
+#: src/hope_live/web/chart_metadata.py:59
+#: src/hope_live/web/chart_metadata.py:72
+#: src/hope_live/web/chart_metadata.py:84
+#: src/hope_live/web/chart_metadata.py:93
+#: src/hope_live/web/chart_metadata.py:116
+#: src/hope_live/web/chart_metadata.py:384
+#: src/hope_live/web/chart_metadata.py:394
 #: src/hope_live/web/chart_metadata.py:440
+#: src/hope_live/web/chart_metadata.py:449
+#: src/hope_live/web/chart_metadata.py:474
+#: src/hope_live/web/chart_metadata.py:484
+#: src/hope_live/web/chart_metadata.py:493
+#: src/hope_live/web/chart_metadata.py:502
 msgid "HOPE payments — country report financial feed."
 msgstr "مدفوعات HOPE — التغذية المالية لتقرير البلد."
 
 #: src/hope_live/web/chart_metadata.py:18
+#, fuzzy
+#| msgid ""
+#| "Payments are dated by delivery date, then entitlement date, then status "
+#| "date. Only payments in accepted, finished or closed payment plans are "
+#| "included; failed, removed and conflicted payments are excluded. USD uses "
+#| "delivered quantity when present, otherwise entitlement quantity. Payments "
+#| "count counts payment records."
 msgid ""
 "Payments are dated by delivery date, then entitlement date, then status "
 "date. Only payments in accepted, finished or closed payment plans are "
 "included; failed, removed and conflicted payments are excluded. USD uses "
-"delivered quantity when present, otherwise entitlement quantity. Payments "
+"delivered quantity only; entitlement is not used for paid amounts. Payments "
 "count counts payment records."
 msgstr ""
-"تُؤرَّخ المدفوعات حسب تاريخ التسليم، ثم تاريخ الاستحقاق، ثم تاريخ الحالة. "
-"تُدرج فقط المدفوعات ضمن خطط الدفع المقبولة أو المنتهية أو المغلقة؛ وتُستبعد "
+"تُؤرَّخ المدفوعات حسب تاريخ التسليم، ثم تاريخ الاستحقاق، ثم تاريخ الحالة. تُدرج "
+"فقط المدفوعات ضمن خطط الدفع المقبولة أو المنتهية أو المغلقة؛ وتُستبعد "
 "المدفوعات الفاشلة والمحذوفة والمتعارضة. يستخدم المبلغ بالدولار الأمريكي "
 "الكمية المسلّمة عند توفرها، وإلا كمية الاستحقاق. ويحسب عدد المدفوعات سجلات "
 "الدفع."
@@ -1387,15 +1420,13 @@ msgid ""
 "reconciliation and is not displayed as a separate metric on this page."
 msgstr ""
 "يُبدّل زر المؤشر بين المبلغ بالدولار الأمريكي وعدد المدفوعات. تنطبق فئة "
-"البرنامج ومرشحات الرسوم البيانية المحددة. وتُحفظ الكمية (QTY) لأغراض التسوية"
-" ولا تُعرض كمؤشر منفصل في هذه الصفحة."
+"البرنامج ومرشحات الرسوم البيانية المحددة. وتُحفظ الكمية (QTY) لأغراض التسوية "
+"ولا تُعرض كمؤشر منفصل في هذه الصفحة."
 
 #: src/hope_live/web/chart_metadata.py:30
 msgid ""
-"Payment pipeline from total payment volume through delivered to reconciled."
-msgstr ""
-"مسار معالجة المدفوعات من إجمالي حجم المدفوعات مروراً بالمسلّمة وصولاً إلى "
-"المسوّاة."
+"Delivered and outstanding payments plus a separate reconciliation estimate."
+msgstr "المدفوعات المسلّمة والمعلقة بالإضافة إلى تقدير منفصل للتسوية."
 
 #: src/hope_live/web/chart_metadata.py:31
 msgid "HOPE payments and the completion reconciliation rate."
@@ -1403,165 +1434,210 @@ msgstr "مدفوعات HOPE ومعدل التسوية من بيانات الإن
 
 #: src/hope_live/web/chart_metadata.py:33
 msgid ""
-"In pipeline is the total payment volume for the active metric — the funnel's"
-" starting population, not only pending payments. Delivered counts "
-"Distribution Successful, Partially Distributed and Transaction Successful. "
-"Reconciled is delivered multiplied by the reconciliation rate from the "
-"completion dataset for the same period and cohort."
+"Total payment volume is Delivered plus Outstanding. Delivered uses delivered "
+"USD for Distribution Successful, Partially Distributed and Transaction "
+"Successful. Outstanding uses entitlement USD for all other non-failed "
+"statuses. Estimated reconciled is Delivered multiplied by the completion "
+"reconciliation rate."
 msgstr ""
-"يمثل «قيد المعالجة» إجمالي حجم المدفوعات للمؤشر النشط — أي الفئة الابتدائية "
-"للمسار وليس المدفوعات المعلقة فقط. وتحسب «تم التسليم» الحالات: التوزيع ناجح،"
-" موزع جزئياً، والمعاملة ناجحة. أما «المسوّاة» فهي المسلّمة مضروبة في معدل "
-"التسوية من مجموعة بيانات الإنجاز لنفس الفترة والفئة."
+"إجمالي حجم المدفوعات يساوي المسلّمة زائد المعلقة. تستخدم المسلّمة المبلغ "
+"المسلّم بالدولار الأمريكي للحالات الناجحة والجزئية، بينما تستخدم المعلقة مبلغ "
+"الاستحقاق لجميع الحالات الأخرى غير الفاشلة. وتُحسب المسوّاة المقدّرة بضرب "
+"المسلّمة في معدل التسوية."
 
-#: src/hope_live/web/chart_metadata.py:40
+#: src/hope_live/web/chart_metadata.py:39
 msgid ""
-"Pending in pipeline is shown below the chart as a subset of in-pipeline, not"
-" as a separate failure stage."
+"Delivered and Outstanding match the headline cards; reconciliation is an "
+"estimate."
 msgstr ""
-"يُعرض «معلق قيد المعالجة» أسفل الرسم البياني كمجموعة فرعية من «قيد "
-"المعالجة»، وليس كمرحلة فشل منفصلة."
+"يطابق «تم التسليم» و«المعلقة» البطاقات الرئيسية؛ أما التسوية فهي تقدير منفصل."
 
-#: src/hope_live/web/chart_metadata.py:44
+#: src/hope_live/web/chart_metadata.py:42
 msgid "Cash disbursed or payments by programme sector."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب قطاع البرنامج."
 
-#: src/hope_live/web/chart_metadata.py:47
+#: src/hope_live/web/chart_metadata.py:45
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by programme sector using the same date and "
+#| "status filters as the financial timeline. USD uses delivered quantity "
+#| "when present, otherwise entitlement quantity; payments count counts "
+#| "payment records."
 msgid ""
 "Payment rows are grouped by programme sector using the same date and status "
-"filters as the financial timeline. USD uses delivered quantity when present,"
-" otherwise entitlement quantity; payments count counts payment records."
+"filters as the financial timeline. USD uses delivered quantity only; "
+"payments count counts payment records."
 msgstr ""
-"تُجمَّع صفوف المدفوعات حسب قطاع البرنامج باستخدام نفس مرشحات التاريخ والحالة"
-" المطبقة في الخط الزمني المالي. يستخدم المبلغ بالدولار الأمريكي الكمية "
+"تُجمَّع صفوف المدفوعات حسب قطاع البرنامج باستخدام نفس مرشحات التاريخ والحالة "
+"المطبقة في الخط الزمني المالي. يستخدم المبلغ بالدولار الأمريكي الكمية "
 "المسلّمة عند توفرها، وإلا كمية الاستحقاق؛ ويحسب عدد المدفوعات سجلات الدفع."
 
-#: src/hope_live/web/chart_metadata.py:53
+#: src/hope_live/web/chart_metadata.py:50
 msgid "Cash disbursed or payments by delivery mechanism."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب آلية الصرف."
 
-#: src/hope_live/web/chart_metadata.py:56
+#: src/hope_live/web/chart_metadata.py:53
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by the delivery mechanism name using the same "
+#| "date and status filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by the delivery mechanism name using the same date "
-"and status filters as the financial timeline."
+"and status filters as the financial timeline. USD uses delivered quantity "
+"only."
 msgstr ""
-"تُجمَّع صفوف المدفوعات حسب اسم آلية الصرف باستخدام نفس مرشحات التاريخ "
-"والحالة المطبقة في الخط الزمني المالي."
+"تُجمَّع صفوف المدفوعات حسب اسم آلية الصرف باستخدام نفس مرشحات التاريخ والحالة "
+"المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:61
+#: src/hope_live/web/chart_metadata.py:58
 msgid "Cash disbursed or payments by UNICEF region."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب إقليم اليونيسف."
 
-#: src/hope_live/web/chart_metadata.py:64
+#: src/hope_live/web/chart_metadata.py:61
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by the business area region name using the same "
+#| "date and status filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by the business area region name using the same "
-"date and status filters as the financial timeline."
+"date and status filters as the financial timeline. USD uses delivered "
+"quantity only."
 msgstr ""
-"تُجمَّع صفوف المدفوعات حسب اسم إقليم منطقة العمل باستخدام نفس مرشحات التاريخ"
-" والحالة المطبقة في الخط الزمني المالي."
+"تُجمَّع صفوف المدفوعات حسب اسم إقليم منطقة العمل باستخدام نفس مرشحات التاريخ "
+"والحالة المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:68
+#: src/hope_live/web/chart_metadata.py:65
 msgid ""
 "Bars are ordered by value and shaded from dark (highest) to light (lowest). "
 "Axis abbreviations are defined in the footnote below the chart; full region "
 "names appear in the tooltip."
 msgstr ""
-"تُرتَّب الأعمدة حسب القيمة وتُظلَّل من الداكن (الأعلى) إلى الفاتح (الأدنى). "
-"وتُوضَّح اختصارات المحور في الحاشية أسفل الرسم البياني؛ بينما تظهر أسماء "
-"الأقاليم الكاملة في تلميح الأدوات."
+"تُرتَّب الأعمدة حسب القيمة وتُظلَّل من الداكن (الأعلى) إلى الفاتح (الأدنى). وتُوضَّح "
+"اختصارات المحور في الحاشية أسفل الرسم البياني؛ بينما تظهر أسماء الأقاليم "
+"الكاملة في تلميح الأدوات."
 
-#: src/hope_live/web/chart_metadata.py:74
+#: src/hope_live/web/chart_metadata.py:71
 msgid "Cash disbursed (paid) or payments by country."
 msgstr "المبالغ النقدية المصروفة (المدفوعة) أو المدفوعات حسب البلد."
 
-#: src/hope_live/web/chart_metadata.py:77
+#: src/hope_live/web/chart_metadata.py:74
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by the business area country slug using the same "
+#| "date and status filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by the business area country slug using the same "
-"date and status filters as the financial timeline."
+"date and status filters as the financial timeline. USD uses delivered "
+"quantity only."
 msgstr ""
 "تُجمَّع صفوف المدفوعات حسب معرف بلد منطقة العمل باستخدام نفس مرشحات التاريخ "
 "والحالة المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:81
+#: src/hope_live/web/chart_metadata.py:78
+#, fuzzy
+#| msgid ""
+#| "Top 10 countries by the active metric plus Other for the remaining "
+#| "countries. Absolute values is the default; 100% share shows each "
+#| "country's split as percentages."
 msgid ""
-"All countries with financial data in the period are shown. Outstanding by "
-"country is shown beside it."
+"Top 10 countries by the active metric plus an Other bucket for the "
+"remainder. Outstanding by country is shown beside it; use the country filter "
+"to inspect any country."
 msgstr ""
-"تُعرض جميع البلدان التي تتوفر لها بيانات مالية في الفترة المحددة. وتُعرض "
-"المبالغ المعلقة حسب البلد بجانبها."
+"أعلى 10 بلدان حسب المؤشر النشط بالإضافة إلى فئة «أخرى» لبقية البلدان. «القيم "
+"المطلقة» هي العرض الافتراضي؛ وتعرض النسب المئوية (100%) توزيع كل بلد كنسب "
+"مئوية."
 
-#: src/hope_live/web/chart_metadata.py:85
+#: src/hope_live/web/chart_metadata.py:83
 msgid "Cash disbursed or payments by programme."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب البرنامج."
 
-#: src/hope_live/web/chart_metadata.py:88
+#: src/hope_live/web/chart_metadata.py:86
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by programme name using the same date and status "
+#| "filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by programme name using the same date and status "
-"filters as the financial timeline."
+"filters as the financial timeline. USD uses delivered quantity only."
 msgstr ""
 "تُجمَّع صفوف المدفوعات حسب اسم البرنامج باستخدام نفس مرشحات التاريخ والحالة "
 "المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:91
+#: src/hope_live/web/chart_metadata.py:89
 msgid "The chart shows the top 10 programmes, plus an Other bucket."
 msgstr "يعرض الرسم البياني أعلى 10 برامج، بالإضافة إلى فئة «أخرى»."
 
-#: src/hope_live/web/chart_metadata.py:94
+#: src/hope_live/web/chart_metadata.py:92
 msgid "Cash disbursed or payments by financial service provider."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب مقدم الخدمات المالية."
 
-#: src/hope_live/web/chart_metadata.py:97
+#: src/hope_live/web/chart_metadata.py:95
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by financial service provider name using the "
+#| "same date and status filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by financial service provider name using the same "
-"date and status filters as the financial timeline."
+"date and status filters as the financial timeline. USD uses delivered "
+"quantity only."
 msgstr ""
-"تُجمَّع صفوف المدفوعات حسب اسم مقدم الخدمات المالية باستخدام نفس مرشحات "
-"التاريخ والحالة المطبقة في الخط الزمني المالي."
+"تُجمَّع صفوف المدفوعات حسب اسم مقدم الخدمات المالية باستخدام نفس مرشحات التاريخ "
+"والحالة المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:100
+#: src/hope_live/web/chart_metadata.py:98
 msgid "The chart shows the top 10 providers, plus an Other bucket."
 msgstr "يعرض الرسم البياني أعلى 10 مقدمي خدمات، بالإضافة إلى فئة «أخرى»."
 
-#: src/hope_live/web/chart_metadata.py:103
+#: src/hope_live/web/chart_metadata.py:101
 msgid "Outstanding payment amount by country, in USD."
 msgstr "مبالغ المدفوعات المعلقة حسب البلد، بالدولار الأمريكي."
 
-#: src/hope_live/web/chart_metadata.py:104
+#: src/hope_live/web/chart_metadata.py:102
 msgid "HOPE payments — country report financial feed (status dimension)."
 msgstr "مدفوعات HOPE — التغذية المالية لتقرير البلد (بُعد الحالة)."
 
-#: src/hope_live/web/chart_metadata.py:106
+#: src/hope_live/web/chart_metadata.py:104
 msgid ""
-"Sums the entitlement quantity in USD for payments still in pending statuses "
-"(SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING), grouped by country. "
-"Payments in successful statuses have already been paid and are excluded."
+"Sums entitlement USD for all non-paid statuses in the financial feed (SENT "
+"TO PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses), "
+"grouped by country."
 msgstr ""
-"يجمع كمية الاستحقاق بالدولار الأمريكي للمدفوعات التي لا تزال في حالات معلقة "
-"(أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات المالية، قيد الانتظار)، "
-"مجمّعة حسب البلد. أما المدفوعات في الحالات الناجحة فقد دُفعت بالفعل "
-"وتُستبعد."
+"يجمع مبالغ الاستحقاق بالدولار الأمريكي لجميع الحالات غير المسددة في التغذية "
+"المالية (بما في ذلك أُرسلت إلى بوابة الدفع وأُرسلت إلى مقدم الخدمات المالية "
+"وقيد الانتظار وغيرها من الحالات غير الفاشلة)، مجمّعة حسب البلد."
 
-#: src/hope_live/web/chart_metadata.py:111
+#: src/hope_live/web/chart_metadata.py:109
+#, fuzzy
+#| msgid ""
+#| "Always shown in USD, independent of the amount/payment-count toggle. All "
+#| "countries with outstanding amounts are shown."
 msgid ""
-"Always shown in USD, independent of the amount/payment-count toggle. All "
-"countries with outstanding amounts are shown."
+"Always shown in USD, independent of the amount/payment-count toggle. Top 10 "
+"countries by outstanding USD plus an Other bucket; use the country filter to "
+"inspect any country."
 msgstr ""
 "تُعرض دائماً بالدولار الأمريكي، بغض النظر عن زر التبديل بين المبلغ وعدد "
 "المدفوعات. وتُعرض جميع البلدان التي لديها مبالغ معلقة."
 
-#: src/hope_live/web/chart_metadata.py:116
+#: src/hope_live/web/chart_metadata.py:115
 msgid "Cash disbursed or payments by implementing partner."
 msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب الشريك المنفذ."
 
-#: src/hope_live/web/chart_metadata.py:119
+#: src/hope_live/web/chart_metadata.py:118
+#, fuzzy
+#| msgid ""
+#| "Payment rows are grouped by the programme's implementing partner using "
+#| "the same date and status filters as the financial timeline."
 msgid ""
 "Payment rows are grouped by the programme's implementing partner using the "
-"same date and status filters as the financial timeline."
+"same date and status filters as the financial timeline. USD uses delivered "
+"quantity only."
 msgstr ""
-"تُجمَّع صفوف المدفوعات حسب الشريك المنفذ للبرنامج باستخدام نفس مرشحات "
-"التاريخ والحالة المطبقة في الخط الزمني المالي."
+"تُجمَّع صفوف المدفوعات حسب الشريك المنفذ للبرنامج باستخدام نفس مرشحات التاريخ "
+"والحالة المطبقة في الخط الزمني المالي."
 
-#: src/hope_live/web/chart_metadata.py:123
+#: src/hope_live/web/chart_metadata.py:122
 msgid ""
 "The card appears once the financial feed provides the implementing-partner "
 "dimension. Top 10 partners plus an Other bucket."
@@ -1569,7 +1645,7 @@ msgstr ""
 "تظهر البطاقة بمجرد توفير التغذية المالية لبُعد الشريك المنفذ. تعرض أعلى 10 "
 "شركاء بالإضافة إلى فئة «أخرى»."
 
-#: src/hope_live/web/chart_metadata.py:131
+#: src/hope_live/web/chart_metadata.py:130
 msgid ""
 "People reached in households with at least one qualifying payment in the "
 "period."
@@ -1577,35 +1653,30 @@ msgstr ""
 "الأشخاص المستفيدون في الأسر التي حصلت على دفعة مؤهلة واحدة على الأقل خلال "
 "الفترة."
 
-#: src/hope_live/web/chart_metadata.py:132
-#: src/hope_live/web/chart_metadata.py:147
+#: src/hope_live/web/chart_metadata.py:131
 msgid "HOPE households and payments — country report demographic feed."
 msgstr "أسر ومدفوعات HOPE — التغذية الديموغرافية لتقرير البلد."
 
-#: src/hope_live/web/chart_metadata.py:134
+#: src/hope_live/web/chart_metadata.py:133
 msgid ""
-"A household counts once per period when it has a qualifying payment. "
-"Individuals, children and persons with disabilities come from the "
-"household's recorded composition. Date basis: payment delivery date, then "
-"entitlement date, then payment status date. Only accepted, finished or "
-"closed plans are included; failed, removed, conflicted and excluded payments"
-" are excluded."
+"One row per household per month after deduplication. A household counts when "
+"it has at least one qualifying payment in the period. Qualifying payments "
+"must belong to accepted, finished or closed payment plans; failed, removed, "
+"conflicted and excluded payments are excluded. Date basis: delivery date, "
+"then entitlement date, then payment status date. Household size uses KAB "
+"size when available, otherwise the recorded household size. Social-worker "
+"programmes count one worker per record."
 msgstr ""
-"تُحتسب الأسرة مرة واحدة لكل فترة عندما يكون لديها دفعة مؤهلة. ويُستمد عدد "
-"الأفراد والأطفال والأشخاص ذوي الإعاقة من تركيبة الأسرة المسجلة. أساس "
-"التاريخ: تاريخ تسليم الدفعة، ثم تاريخ الاستحقاق، ثم تاريخ حالة الدفعة. تُدرج"
-" فقط الخطط المقبولة أو المنتهية أو المغلقة؛ وتُستبعد المدفوعات الفاشلة "
-"والمحذوفة والمتعارضة والمستبعدة."
 
 #: src/hope_live/web/chart_metadata.py:141
 msgid ""
-"Children and PWD figures rely on recorded household fields, so missing "
-"composition or dates of birth understate the totals."
+"Children use recorded composition first, then the TFR/KAB fallback with a "
+"household-size cap. PWD uses KAB disability counts when declared, otherwise "
+"legacy disability counts. Missing composition, disability data or dates of "
+"birth understate the figures."
 msgstr ""
-"تعتمد أرقام الأطفال والأشخاص ذوي الإعاقة على حقول الأسرة المسجلة، لذا فإن "
-"نقص بيانات تركيبة الأسرة أو تواريخ الميلاد يقلل الإجماليات عن الواقع."
 
-#: src/hope_live/web/chart_metadata.py:146
+#: src/hope_live/web/chart_metadata.py:148
 msgid ""
 "Children reached in households with at least one qualifying payment in the "
 "period."
@@ -1614,36 +1685,45 @@ msgstr ""
 "الفترة."
 
 #: src/hope_live/web/chart_metadata.py:149
+#, fuzzy
+#| msgid "HOPE households and payments — country report demographic feed."
 msgid ""
-"Sums each household's recorded children count (the household composition "
-"count where available, otherwise the beneficiary-recorded children count). "
-"Households with no recorded count contribute zero."
-msgstr ""
-"يجمع عدد الأطفال المسجل لكل أسرة (عدد الأطفال في تركيبة الأسرة عند توفره، "
-"وإلا عدد الأطفال المسجل لدى المستفيد). وتسهم الأسر التي لا يوجد لها عدد مسجل"
-" بقيمة صفر."
+"HOPE households and payments, plus World Bank fertility rates — country "
+"report demographic feed."
+msgstr "أسر ومدفوعات HOPE — التغذية الديموغرافية لتقرير البلد."
 
-#: src/hope_live/web/chart_metadata.py:154
+#: src/hope_live/web/chart_metadata.py:151
 msgid ""
-"Where household composition has not been recalculated or children's dates of"
-" birth are missing, the figure is understated. An improved estimate based on"
-" household members is being added to the feed."
+"One row per household per month. Social-worker programmes contribute zero "
+"children. Recorded household composition children_count wins. If it is "
+"missing, use the country/year World Bank TFR from the Fertility rates query; "
+"if the payment year is absent, use the latest available year. If TFR is "
+"unavailable, use KAB children count. The fallback is capped at "
+"household_size - 1, using KAB size when available, otherwise household size; "
+"no estimate is made when household size is unknown. Totals are rounded and "
+"capped at total beneficiaries."
 msgstr ""
-"حيثما لم تُعد حساب تركيبة الأسرة أو كانت تواريخ ميلاد الأطفال مفقودة، يكون "
-"الرقم أقل من الواقع. وتجري إضافة تقدير محسّن يستند إلى أفراد الأسرة إلى "
-"تغذية البيانات."
 
 #: src/hope_live/web/chart_metadata.py:160
+msgid ""
+"TFR is a lifetime births-per-woman rate, not a current children-per-"
+"household count, so the household-size cap prevents one-person households "
+"and other small households from being overstated. Missing composition or "
+"dates of birth understate recorded counts. This is period reach, not annual "
+"unique children."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:167
 msgid ""
 "Individuals, households, children or persons with disabilities reached over "
 "time."
 msgstr ""
 "الأفراد أو الأسر أو الأطفال أو الأشخاص ذوو الإعاقة المستفيدون عبر الوقت."
 
-#: src/hope_live/web/chart_metadata.py:161
-#: src/hope_live/web/chart_metadata.py:183
-#: src/hope_live/web/chart_metadata.py:194
-#: src/hope_live/web/chart_metadata.py:205
+#: src/hope_live/web/chart_metadata.py:168
+#: src/hope_live/web/chart_metadata.py:190
+#: src/hope_live/web/chart_metadata.py:203
+#: src/hope_live/web/chart_metadata.py:217
 msgid ""
 "HOPE household, social-worker and payment data — country report demographic "
 "feed."
@@ -1651,7 +1731,7 @@ msgstr ""
 "بيانات الأسر والأخصائيين الاجتماعيين والمدفوعات في HOPE — التغذية "
 "الديموغرافية لتقرير البلد."
 
-#: src/hope_live/web/chart_metadata.py:163
+#: src/hope_live/web/chart_metadata.py:170
 msgid ""
 "Metrics are calculated from payees with at least one qualifying payment in "
 "the selected period. Qualifying payments must belong to accepted, finished "
@@ -1664,35 +1744,43 @@ msgid ""
 "demographic data is available. Date basis: payment delivery date, then "
 "entitlement date, then payment status date."
 msgstr ""
-"تُحسب المؤشرات من المستفيدين الذين لديهم دفعة مؤهلة واحدة على الأقل في "
-"الفترة المحددة. يجب أن تنتمي الدفعات المؤهلة إلى خطط دفع مقبولة أو منتهية أو"
-" مغلقة؛ ولا تُدرج الدفعات الفاشلة أو المحذوفة أو المتعارضة أو المستبعدة. "
-"بالنسبة للأسر المستفيدة، يُستمد عدد الأفراد والأطفال والأشخاص ذوي الإعاقة من"
-" تركيبة الأسرة المسجلة. وبالنسبة للأخصائيين الاجتماعيين المستفيدين، يمثل كل "
-"سجل عاملاً واحداً، لذا فإن عدد المستفيدين هو عدد القوى العاملة ولا تنطبق "
-"مؤشرات الأسر والأطفال والإعاقة. وتُدرج الجهات المستفيدة المؤسسية فقط عند "
-"توفر بيانات ديموغرافية على مستوى المستفيد. أساس التاريخ: تاريخ تسليم الدفعة،"
-" ثم تاريخ الاستحقاق، ثم تاريخ حالة الدفعة."
+"تُحسب المؤشرات من المستفيدين الذين لديهم دفعة مؤهلة واحدة على الأقل في الفترة "
+"المحددة. يجب أن تنتمي الدفعات المؤهلة إلى خطط دفع مقبولة أو منتهية أو مغلقة؛ "
+"ولا تُدرج الدفعات الفاشلة أو المحذوفة أو المتعارضة أو المستبعدة. بالنسبة "
+"للأسر المستفيدة، يُستمد عدد الأفراد والأطفال والأشخاص ذوي الإعاقة من تركيبة "
+"الأسرة المسجلة. وبالنسبة للأخصائيين الاجتماعيين المستفيدين، يمثل كل سجل "
+"عاملاً واحداً، لذا فإن عدد المستفيدين هو عدد القوى العاملة ولا تنطبق مؤشرات "
+"الأسر والأطفال والإعاقة. وتُدرج الجهات المستفيدة المؤسسية فقط عند توفر بيانات "
+"ديموغرافية على مستوى المستفيد. أساس التاريخ: تاريخ تسليم الدفعة، ثم تاريخ "
+"الاستحقاق، ثم تاريخ حالة الدفعة."
 
-#: src/hope_live/web/chart_metadata.py:174
+#: src/hope_live/web/chart_metadata.py:181
+#, fuzzy
+#| msgid ""
+#| "Under the current legacy calculation, a household with more than one "
+#| "qualifying payment in a month can contribute its size, children and PWD "
+#| "counts once per payment; total households remains distinct. Missing "
+#| "composition or dates of birth understate the totals, and PWD figures may "
+#| "be under-reported where programmes do not collect them."
 msgid ""
-"Under the current legacy calculation, a household with more than one "
-"qualifying payment in a month can contribute its size, children and PWD "
-"counts once per payment; total households remains distinct. Missing "
-"composition or dates of birth understate the totals, and PWD figures may be "
-"under-reported where programmes do not collect them."
+"Households are deduplicated per month, so multiple qualifying payments do "
+"not multiply their size, children or PWD counts. Children use recorded "
+"composition first, then the TFR/KAB fallback capped by household size. "
+"Missing composition, disability data or dates of birth understate the "
+"totals, and PWD figures may be under-reported where programmes do not "
+"collect them."
 msgstr ""
 "بموجب الحساب الحالي، يمكن للأسرة التي لديها أكثر من دفعة مؤهلة واحدة في "
 "الشهر أن تسهم بحجمها وعدد أطفالها والأشخاص ذوي الإعاقة مرة لكل دفعة؛ بينما "
 "يظل إجمالي الأسر فريداً. يؤدي نقص تركيبة الأسرة أو تواريخ الميلاد إلى تقليل "
-"الإجماليات، وقد تكون أرقام الأشخاص ذوي الإعاقة أقل من الواقع حيثما لا تجمعها"
-" البرامج."
+"الإجماليات، وقد تكون أرقام الأشخاص ذوي الإعاقة أقل من الواقع حيثما لا تجمعها "
+"البرامج."
 
-#: src/hope_live/web/chart_metadata.py:182
+#: src/hope_live/web/chart_metadata.py:189
 msgid "Share of the reached population by programme sector."
 msgstr "حصة السكان المستفيدين حسب قطاع البرنامج."
 
-#: src/hope_live/web/chart_metadata.py:185
+#: src/hope_live/web/chart_metadata.py:192
 msgid ""
 "Uses the same payee and qualifying-payment base as the reach timeline, "
 "grouped by programme sector. Shares are calculated from the active metric "
@@ -1703,826 +1791,133 @@ msgstr ""
 "يستخدم نفس قاعدة المستفيدين والمدفوعات المؤهلة المستخدمة في الخط الزمني "
 "للوصول، مجمّعة حسب قطاع البرنامج. وتُحسب الحصص من المؤشر النشط (الأفراد أو "
 "الأسر أو الأطفال أو الأشخاص ذوو الإعاقة). تستخدم مؤشرات الأسر التركيبة "
-"المسجلة؛ بينما تُبلّغ برامج الأخصائيين الاجتماعيين عن أعداد القوى العاملة "
-"بشكل منفصل."
+"المسجلة؛ بينما تُبلّغ برامج الأخصائيين الاجتماعيين عن أعداد القوى العاملة بشكل "
+"منفصل."
 
-#: src/hope_live/web/chart_metadata.py:190
-msgid "Children and PWD under-reporting caveats also apply here."
+#: src/hope_live/web/chart_metadata.py:198
+#, fuzzy
+#| msgid "Children and PWD under-reporting caveats also apply here."
+msgid ""
+"Children use the TFR/KAB fallback described under Children; PWD under-"
+"reporting caveats also apply."
 msgstr ""
-"تنطبق هنا أيضاً الملاحظات المتعلقة بنقص الإبلاغ عن أعداد الأطفال والأشخاص "
-"ذوي الإعاقة."
+"تنطبق هنا أيضاً الملاحظات المتعلقة بنقص الإبلاغ عن أعداد الأطفال والأشخاص ذوي "
+"الإعاقة."
 
-#: src/hope_live/web/chart_metadata.py:193
+#: src/hope_live/web/chart_metadata.py:202
 msgid "Share of the reached population by country."
 msgstr "حصة السكان المستفيدين حسب البلد."
 
-#: src/hope_live/web/chart_metadata.py:196
+#: src/hope_live/web/chart_metadata.py:205
 msgid ""
 "Uses the same payee and qualifying-payment base as the reach timeline, "
 "grouped by business area country. Shares are calculated from the active "
-"metric. Household metrics use recorded composition; social-worker programmes"
-" report workforce counts separately."
+"metric. Household metrics use recorded composition; social-worker programmes "
+"report workforce counts separately."
 msgstr ""
 "يستخدم نفس قاعدة المستفيدين والمدفوعات المؤهلة المستخدمة في الخط الزمني "
 "للوصول، مجمّعة حسب بلد منطقة العمل. وتُحسب الحصص من المؤشر النشط. تستخدم "
 "مؤشرات الأسر التركيبة المسجلة؛ بينما تُبلّغ برامج الأخصائيين الاجتماعيين عن "
 "أعداد القوى العاملة بشكل منفصل."
 
-#: src/hope_live/web/chart_metadata.py:201
+#: src/hope_live/web/chart_metadata.py:211
 msgid ""
-"All countries with data in the period are shown. Children and PWD caveats "
-"apply."
+"Top 10 countries by the active metric plus an Other bucket. Children use the "
+"TFR/KAB fallback; PWD caveats apply. Use the country filter to inspect any "
+"country."
 msgstr ""
-"تُعرض جميع البلدان التي تتوفر لها بيانات في الفترة المحددة. وتنطبق الملاحظات"
-" الخاصة بالأطفال والأشخاص ذوي الإعاقة."
 
-#: src/hope_live/web/chart_metadata.py:204
+#: src/hope_live/web/chart_metadata.py:216
 msgid "Share of the reached population by region."
 msgstr "حصة السكان المستفيدين حسب الإقليم."
 
-#: src/hope_live/web/chart_metadata.py:207
+#: src/hope_live/web/chart_metadata.py:219
 msgid ""
 "Uses the same payee and qualifying-payment base as the reach timeline, "
 "grouped by business-area region. Shares are calculated from the active "
 "metric (individuals, households, children or persons with disabilities)."
 msgstr ""
 "يستخدم نفس قاعدة المستفيدين والمدفوعات المؤهلة المستخدمة في الخط الزمني "
-"للوصول، مجمّعة حسب إقليم منطقة العمل. وتُحسب الحصص من المؤشر النشط (الأفراد "
-"أو الأسر أو الأطفال أو الأشخاص ذوو الإعاقة)."
+"للوصول، مجمّعة حسب إقليم منطقة العمل. وتُحسب الحصص من المؤشر النشط (الأفراد أو "
+"الأسر أو الأطفال أو الأشخاص ذوو الإعاقة)."
 
-#: src/hope_live/web/chart_metadata.py:211
+#: src/hope_live/web/chart_metadata.py:223
 msgid ""
 "This is an intermediate view between the global cards and the country chart."
 msgstr "يمثل هذا عرضاً وسيطاً بين البطاقات العالمية والرسم البياني حسب البلد."
 
-#: src/hope_live/web/chart_metadata.py:217
-msgid "Reconciled and still-open payments or amount over time."
-msgstr "المدفوعات المسوّاة والتي لا تزال مفتوحة أو مبالغها عبر الوقت."
+#: src/hope_live/web/chart_metadata.py:229
+msgid "Reconciled, pending reconciliation and unsuccessful delivery over time."
+msgstr "المدفوعات المسوّاة وقيد التسوية والتسليم غير الناجح عبر الوقت."
 
-#: src/hope_live/web/chart_metadata.py:218
-#: src/hope_live/web/chart_metadata.py:233
+#: src/hope_live/web/chart_metadata.py:230
+#: src/hope_live/web/chart_metadata.py:243
+#: src/hope_live/web/chart_metadata.py:532
+#: src/hope_live/web/chart_metadata.py:541
+#: src/hope_live/web/chart_metadata.py:550
+#: src/hope_live/web/chart_metadata.py:560
+#: src/hope_live/web/chart_metadata.py:643
 msgid "HOPE payments — country report completion feed."
 msgstr "مدفوعات HOPE — تغذية بيانات الإنجاز لتقرير البلد."
 
-#: src/hope_live/web/chart_metadata.py:220
-msgid ""
-"Reconciled includes Sent to Payment Gateway, Sent to FSP, Distribution "
-"Successful, Partially Distributed and Transaction Successful. All other non-"
-"failed statuses are Pending Reconciliation. Only payments in accepted, "
-"finished or closed plans are included; failed, removed and conflicted "
-"payments are excluded. USD is entitlement USD."
-msgstr ""
-"تشمل فئة «المسوّاة» الحالات: أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات"
-" المالية، التوزيع ناجح، موزع جزئياً، والمعاملة ناجحة. أما جميع الحالات "
-"الأخرى غير الفاشلة فتُعد «قيد التسوية». تُدرج فقط المدفوعات ضمن الخطط "
-"المقبولة أو المنتهية أو المغلقة؛ وتُستبعد المدفوعات الفاشلة والمحذوفة "
-"والمتعارضة. المبلغ بالدولار الأمريكي هو مبلغ الاستحقاق."
-
-#: src/hope_live/web/chart_metadata.py:226
-msgid ""
-"Reconciled is green and Pending Reconciliation is amber across the timeline "
-"and country charts. The status mapping is applied when the report rows are "
-"loaded; Pending Reconciliation includes pending and other non-reconciled "
-"statuses."
-msgstr ""
-"يُعرض «المسوّاة» باللون الأخضر و«قيد التسوية» باللون الكهرماني عبر رسوم الخط"
-" الزمني والبلدان. ويُطبَّق ربط الحالات عند تحميل صفوف التقرير؛ وتشمل «قيد "
-"التسوية» الحالات المعلقة وغيرها من الحالات غير المسوّاة."
-
 #: src/hope_live/web/chart_metadata.py:232
-msgid "Reconciled and still-open payments by country."
-msgstr "المدفوعات المسوّاة والتي لا تزال مفتوحة حسب البلد."
-
-#: src/hope_live/web/chart_metadata.py:235
-msgid ""
-"Uses the same completion base as the reconciliation timeline, grouped by "
-"business area country. Each bar is the stacked total of reconciled and "
-"still-open values for the active metric."
-msgstr ""
-"يستخدم نفس قاعدة بيانات الإنجاز المستخدمة في الخط الزمني للتسوية، مجمّعة حسب"
-" بلد منطقة العمل. ويمثل كل عمود المجموع المتراكم للقيم المسوّاة والمفتوحة "
-"للمؤشر النشط."
-
-#: src/hope_live/web/chart_metadata.py:241
-#, fuzzy, python-format
-#| msgid ""
-#| "All countries with completion data are shown. Absolute values is the "
-#| "default; 100% share shows each country's reconciled and pending split as "
-#| "percentages."
-msgid ""
-"All countries with completion data are shown. Absolute values is the "
-"default; 100% share shows each country's reconciled and pending split as "
-"percentages."
-msgstr ""
-"تُعرض جميع البلدان التي تتوفر لها بيانات إنجاز. «القيم المطلقة» هي العرض "
-"الافتراضي؛ بينما يعرض خيار النسب المئوية (100%) توزيع المدفوعات المسوّاة "
-"والمعلقة لكل بلد كنسب مئوية."
-
-#: src/hope_live/web/chart_metadata.py:246
-msgid "Reconciliation and delivery success rates by country."
-msgstr "معدلات التسوية ونجاح التسليم حسب البلد."
-
-#: src/hope_live/web/chart_metadata.py:247
-msgid "HOPE payments — financial and completion feeds."
-msgstr "مدفوعات HOPE — التغذيتان المالية وبيانات الإنجاز."
-
-#: src/hope_live/web/chart_metadata.py:249
-msgid ""
-"Reconciliation rate is reconciled divided by reconciled plus pending "
-"reconciliation in the completion feed. Delivery success rate is successful "
-"statuses divided by successful plus pending statuses in the financial feed. "
-"Only countries present in both feeds are shown."
-msgstr ""
-"يُحسب معدل التسوية بقسمة المدفوعات المسوّاة على مجموع المسوّاة وقيد التسوية "
-"في تغذية بيانات الإنجاز. ويُحسب معدل نجاح التسليم بقسمة الحالات الناجحة على "
-"مجموع الحالات الناجحة والمعلقة في التغذية المالية. وتُعرض فقط البلدان "
-"الموجودة في كلتا التغذيتين."
-
-#: src/hope_live/web/chart_metadata.py:256
-#, fuzzy, python-format
-#| msgid ""
-#| "All countries present in both feeds are shown, sorted by reconciliation "
-#| "rate. The dashed 80% line is a reference guide, not a threshold."
-msgid ""
-"All countries present in both feeds are shown, sorted by reconciliation "
-"rate. The dashed 80% line is a reference guide, not a threshold."
-msgstr ""
-"تُعرض جميع البلدان الموجودة في كلتا التغذيتين، مرتبة حسب معدل التسوية. ويمثل"
-" الخط المتقطع عند 80% خطاً إرشادياً مرجعياً وليس عتبة إلزامية."
-
-#: src/hope_live/web/chart_metadata.py:261
-msgid ""
-"Payment verification outcomes: selected, verified, pending and "
-"discrepancies."
-msgstr ""
-"نتائج التحقق من المدفوعات: المحددة للتحقق، التي تم التحقق منها، قيد التحقق، "
-"وذات التباينات."
-
-#: src/hope_live/web/chart_metadata.py:262
-msgid "HOPE payment verification plans — country report completion feed."
-msgstr "خطط التحقق من المدفوعات في HOPE — تغذية بيانات الإنجاز لتقرير البلد."
-
-#: src/hope_live/web/chart_metadata.py:264
-msgid ""
-"Uses the verification-plan summaries: selected is the sample size, verified "
-"is the received count, pending is the sample size minus the responded count,"
-" and discrepancies are not-received plus received-with-issues. The date "
-"basis is the verification-plan activation date, falling back to the "
-"completion date."
-msgstr ""
-"يستخدم ملخصات خطط التحقق: «المحددة» هي حجم العينة، و«التي تم التحقق منها» هي"
-" عدد المستلمة، و«قيد التحقق» هي حجم العينة مطروحاً منه عدد المستجيبين، "
-"و«التباينات» هي مجموع غير المستلمة والمستلمة مع وجود مشكلات. أساس التاريخ هو"
-" تاريخ تفعيل خطة التحقق، وعند عدم توفره يُستخدم تاريخ الإنجاز."
-
-#: src/hope_live/web/chart_metadata.py:270
-msgid ""
-"The completion rate is verified payments divided by selected payments. The "
-"panel appears when verification plans exist for the period."
-msgstr ""
-"معدل إتمام التحقق هو المدفوعات التي تم التحقق منها مقسومة على المدفوعات "
-"المحددة للتحقق. وتظهر اللوحة عند وجود خطط تحقق للفترة المحددة."
-
-#: src/hope_live/web/chart_metadata.py:278
-msgid ""
-"Grievance ticket volume over time, split into closed/resolved and "
-"open/active."
-msgstr "حجم بلاغات الشكاوى عبر الوقت، مقسماً إلى مغلقة/محلولة ومفتوحة/نشطة."
-
-#: src/hope_live/web/chart_metadata.py:279
-#: src/hope_live/web/chart_metadata.py:293
-#: src/hope_live/web/chart_metadata.py:303
-#: src/hope_live/web/chart_metadata.py:316
-#: src/hope_live/web/chart_metadata.py:325
-#: src/hope_live/web/chart_metadata.py:331
-#: src/hope_live/web/chart_metadata.py:346
-msgid "HOPE grievances — country report grievance feed."
-msgstr "شكاوى HOPE — تغذية بيانات الشكاوى لتقرير البلد."
-
-#: src/hope_live/web/chart_metadata.py:281
-msgid ""
-"Counts tickets by created date. Ignored tickets are excluded and business "
-"area must be set. Closed covers the Closed and Resolved statuses; Open & "
-"Active covers New, Assigned, In Progress, On Hold and For Approval."
-msgstr ""
-"يحسب البلاغات حسب تاريخ الإنشاء. تُستبعد البلاغات المتجاهلة ويجب أن تكون "
-"منطقة العمل محددة. تشمل فئة «المغلقة» حالتي مغلق ومحلول؛ وتشمل فئة «مفتوحة "
-"ونشطة» الحالات: جديد، مسند، قيد المعالجة، معلق، وللموافقة."
-
-#: src/hope_live/web/chart_metadata.py:286
-msgid ""
-"HOPE integer status codes are mapped to labels before charting. System flags"
-" are a separate source and are excluded by default; use the ticket-source "
-"toggle to include them."
-msgstr ""
-"تُربط رموز الحالة الرقمية في HOPE بتسمياتها قبل رسم المخطط. وتُعد تنبيهات "
-"النظام مصدراً منفصلاً وتُستبعد افتراضياً؛ استخدم زر مصدر البلاغ لتضمينها."
-
-#: src/hope_live/web/chart_metadata.py:292
-msgid "Grievance tickets by status."
-msgstr "بلاغات الشكاوى حسب الحالة."
-
-#: src/hope_live/web/chart_metadata.py:294
-msgid ""
-"Counts tickets by the status value for the active ticket source and period."
-msgstr "يحسب البلاغات حسب قيمة الحالة لمصدر البلاغ النشط والفترة المحددة."
-
-#: src/hope_live/web/chart_metadata.py:296
-msgid ""
-"Not specified means the source status field was blank. The doughnut is used "
-"until resolution-time data is available, when it is replaced by Average "
-"Grievance Resolution Time by Category."
-msgstr ""
-"تعني عبارة «غير محدد» أن حقل الحالة في المصدر كان فارغاً. ويُستخدم المخطط "
-"الحلقي إلى حين توفر بيانات وقت المعالجة، حيث يُستبدل بمخطط متوسط وقت معالجة "
-"الشكاوى حسب الفئة."
-
-#: src/hope_live/web/chart_metadata.py:302
-msgid "Average grievance resolution time by category."
-msgstr "متوسط وقت معالجة الشكاوى حسب الفئة."
-
-#: src/hope_live/web/chart_metadata.py:305
-msgid ""
-"Average days between ticket creation and last update for closed tickets "
-"(status 6) created in the selected period, grouped by category. updated_at "
-"is used as the closure proxy because HOPE does not expose a dedicated "
-"closure timestamp."
-msgstr ""
-"متوسط عدد الأيام بين إنشاء البلاغ وآخر تحديث للبلاغات المغلقة (الحالة 6) "
-"المنشأة في الفترة المحددة، مجمّعة حسب الفئة. ويُستخدم حقل تاريخ التحديث "
-"(updated_at) كبديل لتاريخ الإغلاق لأن نظام HOPE لا يوفر طابعاً زمنياً مخصصاً"
-" للإغلاق."
-
-#: src/hope_live/web/chart_metadata.py:310
-msgid ""
-"Only closed tickets with both timestamps are included. The status doughnut "
-"is shown instead until resolution rows exist."
-msgstr ""
-"تُدرج فقط البلاغات المغلقة التي يتوفر لها كلا الطابعين الزمنيين. ويُعرض "
-"المخطط الحلقي للحالات بدلاً من ذلك حتى تتوفر سجلات أوقات المعالجة."
-
-#: src/hope_live/web/chart_metadata.py:315
-msgid "Grievance tickets by priority."
-msgstr "بلاغات الشكاوى حسب الأولوية."
-
-#: src/hope_live/web/chart_metadata.py:317
-msgid ""
-"Counts tickets by the priority value for the selected period and country."
-msgstr "يحسب البلاغات حسب قيمة الأولوية للفترة والبلد المحددين."
-
-#: src/hope_live/web/chart_metadata.py:319
-msgid ""
-"Priority is an optional field in HOPE, so many tickets have none; these are "
-"reported as Not Set (source value 0)."
-msgstr ""
-"الأولوية حقل اختياري في نظام HOPE، لذا فإن العديد من البلاغات لا تحمل "
-"أولوية؛ وتُسجَّل تحت مسمى «غير محدد» (القيمة المصدرية 0)."
-
-#: src/hope_live/web/chart_metadata.py:324
-msgid "Grievance tickets by category."
-msgstr "بلاغات الشكاوى حسب الفئة."
-
-#: src/hope_live/web/chart_metadata.py:326
-msgid ""
-"Counts tickets by the category value for the selected period and country."
-msgstr "يحسب البلاغات حسب قيمة الفئة للفترة والبلد المحددين."
-
-#: src/hope_live/web/chart_metadata.py:327
-msgid ""
-"The chart shows the top 10 categories. Not specified means the category was "
-"blank."
-msgstr ""
-"يعرض الرسم البياني أعلى 10 فئات. وتعني عبارة «غير محدد» أن الفئة كانت فارغة."
-
-#: src/hope_live/web/chart_metadata.py:330
-msgid "Grievance tickets by subcategory."
-msgstr "بلاغات الشكاوى حسب الفئة الفرعية."
-
-#: src/hope_live/web/chart_metadata.py:333
-msgid ""
-"Counts tickets by the subcategory value (stored as issue_type in HOPE) for "
-"categories that define subcategories: Data Change, Sensitive Grievance, "
-"Grievance Complaint and Needs Adjudication."
-msgstr ""
-"يحسب البلاغات حسب قيمة الفئة الفرعية (المخزنة باسم issue_type في HOPE) "
-"للفئات التي تحدد فئات فرعية: تغيير البيانات، شكوى حساسة، شكوى، ويتطلب الفصل "
-"فيه."
-
-#: src/hope_live/web/chart_metadata.py:338
-msgid ""
-"The chart shows the top 10 subcategories. Payment Verification, feedback, "
-"referral, system-flagging and beneficiary categories have no subcategory and"
-" are excluded, so the chart total is lower than total tickets. HOPE calls "
-"this field Subcategory."
-msgstr ""
-"يعرض الرسم البياني أعلى 10 فئات فرعية. لا تحتوي فئات التحقق من الدفع "
-"والملاحظات والإحالة وتنبيهات النظام والمستفيدين على فئة فرعية وتُستبعد، لذا "
-"يكون إجمالي الرسم البياني أقل من إجمالي البلاغات. ويطلق نظام HOPE على هذا "
-"الحقل اسم «الفئة الفرعية»."
-
-#: src/hope_live/web/chart_metadata.py:345
-msgid ""
-"Grievance tickets by country, split into closed/resolved and open/active."
-msgstr "بلاغات الشكاوى حسب البلد، مقسمة إلى مغلقة/محلولة ومفتوحة/نشطة."
-
-#: src/hope_live/web/chart_metadata.py:348
-msgid ""
-"Uses the same ticket base as the grievance timeline, grouped by business "
-"area country. Each bar is the stacked total of closed/resolved and "
-"open/active tickets."
-msgstr ""
-"يستخدم نفس قاعدة البلاغات المستخدمة في الخط الزمني للشكاوى، مجمّعة حسب بلد "
-"منطقة العمل. ويمثل كل عمود المجموع المتراكم للبلاغات المغلقة/المحلولة "
-"والمفتوحة/النشطة."
-
-#: src/hope_live/web/chart_metadata.py:351
-msgid ""
-"All countries with tickets in the period are shown; long country names wrap "
-"on the axis."
-msgstr ""
-"تُعرض جميع البلدان التي لديها بلاغات في الفترة المحددة؛ وتلتف أسماء البلدان "
-"الطويلة على المحور."
-
-#: src/hope_live/web/chart_metadata.py:358
-msgid ""
-"Global delivery over time: cash disbursed and the number of individuals, "
-"families, children and social workers reached."
-msgstr ""
-"التنفيذ العالمي عبر الوقت: المبالغ النقدية المصروفة وعدد الأفراد والأسر "
-"والأطفال والأخصائيين الاجتماعيين المستفيدين."
-
-#: src/hope_live/web/chart_metadata.py:361
-msgid ""
-"HOPE payments and household registration data, aggregated by the country "
-"report."
-msgstr "بيانات مدفوعات HOPE وتسجيل الأسر، مجمّعة بواسطة تقرير البلد."
-
-#: src/hope_live/web/chart_metadata.py:363
-msgid ""
-"Cash sums delivered quantity in USD. Individuals sums the registered "
-"household size of reached households; Families counts those households; "
-"Children sums the children recorded in household composition; Social Workers"
-" counts frontline workers reached through social-worker programmes."
-msgstr ""
-"تجمع سلسلة «المبالغ النقدية» الكمية المسلّمة بالدولار الأمريكي. وتجمع سلسلة "
-"«الأفراد» حجم الأسرة المسجل للأسر المستفيدة؛ وتحسب سلسلة «الأسر» تلك الأسر؛ "
-"وتجمع سلسلة «الأطفال» عدد الأطفال المسجلين في تركيبة الأسرة؛ وتحسب سلسلة "
-"«الأخصائيون الاجتماعيون» العاملين في الخطوط الأمامية المستفيدين من خلال "
-"برامج الأخصائيين الاجتماعيين."
-
-#: src/hope_live/web/chart_metadata.py:370
-msgid ""
-"All years is the default and shows annual totals. Selecting a single year "
-"shows its monthly breakdown."
-msgstr ""
-"خيار «جميع السنوات» هو العرض الافتراضي ويعرض الإجماليات السنوية. بينما يعرض "
-"اختيار سنة واحدة تفصيلها الشهري."
-
-#: src/hope_live/web/chart_metadata.py:374
-msgid "Share of cash assistance delivered by programme sector."
-msgstr "حصة المساعدات النقدية المسلّمة حسب قطاع البرنامج."
-
-#: src/hope_live/web/chart_metadata.py:377
-msgid ""
-"Sums delivered quantity in USD for the selected year and country, grouped by"
-" programme sector. The chart shows the largest sectors and groups the "
-"remainder as Other."
-msgstr ""
-"يجمع الكمية المسلّمة بالدولار الأمريكي للسنة والبلد المحددين، مجمّعة حسب "
-"قطاع البرنامج. يعرض الرسم البياني القطاعات الأكبر ويجمع الباقي تحت فئة "
-"«أخرى»."
-
-#: src/hope_live/web/chart_metadata.py:381
-msgid "Percentages are of total cash delivered in the selected scope."
-msgstr ""
-"النسب المئوية محسوبة من إجمالي المبالغ النقدية المسلّمة في النطاق المحدد."
-
-#: src/hope_live/web/chart_metadata.py:384
-msgid "Share of cash assistance delivered by payment mechanism."
-msgstr "حصة المساعدات النقدية المسلّمة حسب آلية الصرف."
-
-#: src/hope_live/web/chart_metadata.py:387
-msgid ""
-"Sums delivered quantity in USD for the selected year and country, grouped by"
-" delivery mechanism. The chart shows the largest mechanisms and groups the "
-"remainder as Other."
-msgstr ""
-"يجمع الكمية المسلّمة بالدولار الأمريكي للسنة والبلد المحددين، مجمّعة حسب "
-"آلية الصرف. يعرض الرسم البياني الآليات الأكبر ويجمع الباقي تحت فئة «أخرى»."
-
-#: src/hope_live/web/chart_metadata.py:391
-msgid ""
-"Payment mechanism is the HOPE delivery mechanism attached to the payment."
-msgstr "آلية الصرف هي آلية التسليم المسجلة في نظام HOPE والمرتبطة بالدفعة."
-
-#: src/hope_live/web/chart_metadata.py:394
-msgid "Children reached through household programmes in the current data."
-msgstr "الأطفال المستفيدون من خلال برامج الأسر في البيانات الحالية."
-
-#: src/hope_live/web/chart_metadata.py:395
-#: src/hope_live/web/chart_metadata.py:408
-#: src/hope_live/web/chart_metadata.py:421
-msgid ""
-"HOPE household registration and payment data — country report demographic "
-"feed."
-msgstr ""
-"بيانات تسجيل الأسر والمدفوعات في HOPE — التغذية الديموغرافية لتقرير البلد."
-
-#: src/hope_live/web/chart_metadata.py:397
-msgid ""
-"Sums the children recorded in the composition of reached households. A "
-"household is counted when it has at least one qualifying payment in the "
-"period; the children count follows the household's recorded composition."
-msgstr ""
-"يجمع عدد الأطفال المسجلين في تركيبة الأسر المستفيدة. وتُحتسب الأسرة عندما "
-"يكون لديها دفعة مؤهلة واحدة على الأقل في الفترة؛ ويتبع عدد الأطفال تركيبة "
-"الأسرة المسجلة."
-
-#: src/hope_live/web/chart_metadata.py:402
-msgid ""
-"Where household composition or children's dates of birth are missing, the "
-"figure is understated. This is not an estimate of all children in need."
-msgstr ""
-"حيثما كانت بيانات تركيبة الأسرة أو تواريخ ميلاد الأطفال مفقودة، يكون الرقم "
-"أقل من الواقع. ولا يمثل هذا الرقم تقديراً لجميع الأطفال المحتاجين إلى "
-"المساعدة."
-
-#: src/hope_live/web/chart_metadata.py:407
-msgid "Families with at least one qualifying payment in the selected period."
-msgstr "الأسر التي حصلت على دفعة مؤهلة واحدة على الأقل في الفترة المحددة."
-
-#: src/hope_live/web/chart_metadata.py:410
-msgid ""
-"Counts reached households distinctly. Qualifying payments must belong to "
-"accepted, finished or closed payment plans; failed, removed, conflicted and "
-"excluded payments are not included."
-msgstr ""
-"يحسب الأسر المستفيدة دون تكرار. يجب أن تنتمي المدفوعات المؤهلة إلى خطط دفع "
-"مقبولة أو منتهية أو مغلقة؛ ولا تُدرج المدفوعات الفاشلة أو المحذوفة أو "
-"المتعارضة أو المستبعدة."
-
-#: src/hope_live/web/chart_metadata.py:415
-msgid ""
-"Families are counted from standard (household) programmes; social-worker "
-"programmes are reported separately."
-msgstr ""
-"تُحتسب الأسر من البرامج القياسية (برامج الأسر)؛ بينما يُبلَّغ عن برامج "
-"الأخصائيين الاجتماعيين بشكل منفصل."
-
-#: src/hope_live/web/chart_metadata.py:420
-msgid "People reached through household programmes in the current data."
-msgstr "الأشخاص المستفيدون من خلال برامج الأسر في البيانات الحالية."
-
-#: src/hope_live/web/chart_metadata.py:423
-msgid ""
-"Sums the registered household size of reached households. A household is "
-"counted when it has at least one qualifying payment in the period, using the"
-" delivery date, then the entitlement date, then the payment status date."
-msgstr ""
-"يجمع حجم الأسرة المسجل للأسر المستفيدة. وتُحتسب الأسرة عندما يكون لديها دفعة"
-" مؤهلة واحدة على الأقل في الفترة، باستخدام تاريخ التسليم، ثم تاريخ "
-"الاستحقاق، ثم تاريخ حالة الدفعة."
-
-#: src/hope_live/web/chart_metadata.py:427
-msgid ""
-"Frontline (incentive) workers are reported separately and are not part of "
-"this figure."
-msgstr ""
-"يُبلَّغ عن العاملين في الخطوط الأمامية (الحوافز) بشكل منفصل ولا يندرجون ضمن "
-"هذا الرقم."
-
-#: src/hope_live/web/chart_metadata.py:430
-msgid "Cash disbursed directly to beneficiaries in the current data."
-msgstr "المبالغ النقدية المصروفة مباشرة للمستفيدين في البيانات الحالية."
-
-#: src/hope_live/web/chart_metadata.py:433
-msgid ""
-"Sums delivered quantity in USD, grouped by sector to avoid double counting. "
-"Entitlement quantity is used only when a delivery amount is not recorded."
-msgstr ""
-"يجمع الكمية المسلّمة بالدولار الأمريكي، مجمّعة حسب القطاع لتجنب العد "
-"المزدوج. ولا تُستخدم كمية الاستحقاق إلا عند عدم تسجيل مبلغ التسليم."
-
-#: src/hope_live/web/chart_metadata.py:436
-msgid ""
-"The figure covers direct cash transfers, not the full operational budget."
-msgstr ""
-"يغطي هذا الرقم التحويلات النقدية المباشرة، وليس الميزانية التشغيلية الكاملة."
-
-#: src/hope_live/web/chart_metadata.py:439
-msgid "Number of cash transfers delivered in the current data."
-msgstr "عدد التحويلات النقدية المسلّمة في البيانات الحالية."
-
-#: src/hope_live/web/chart_metadata.py:442
-msgid ""
-"Sums payment records grouped by sector to avoid double counting. A payment "
-"record is not a unique recipient or a payment plan."
-msgstr ""
-"يجمع سجلات الدفع مجمّعة حسب القطاع لتجنب العد المزدوج. سجل الدفع ليس "
-"مستفيدًا فريدًا ولا خطة دفع."
-
-#: src/hope_live/web/chart_metadata.py:445
-msgid ""
-"Average transfer value divides cash disbursed by the number of payment "
-"records."
-msgstr ""
-"تقسم قيمة التحويل المتوسطة المبالغ النقدية المصروفة على عدد سجلات الدفع."
-
-#: src/hope_live/web/chart_metadata.py:448
-msgid "Frontline social workers assisted through social-worker programmes."
-msgstr ""
-"الأخصائيون الاجتماعيون في الخطوط الأمامية الذين تمت مساعدتهم من خلال برامج "
-"الأخصائيين الاجتماعيين."
-
-#: src/hope_live/web/chart_metadata.py:449
-msgid ""
-"HOPE social-worker programme records — country report demographic feed."
-msgstr ""
-"سجلات برامج الأخصائيين الاجتماعيين في HOPE — التغذية الديموغرافية لتقرير "
-"البلد."
-
-#: src/hope_live/web/chart_metadata.py:451
-msgid ""
-"Sums the beneficiaries recorded for social-worker programmes. In these "
-"programmes each record represents one worker, so the beneficiary total is "
-"the workforce count."
-msgstr ""
-"يجمع المستفيدين المسجلين في برامج الأخصائيين الاجتماعيين. في هذه البرامج "
-"يمثل كل سجل عاملاً واحداً، لذا فإن إجمالي المستفيدين هو عدد القوى العاملة."
-
-#: src/hope_live/web/chart_metadata.py:454
-msgid ""
-"Social-worker programmes are not part of household, children or persons-"
-"with-disabilities counts."
-msgstr ""
-"لا تندرج برامج الأخصائيين الاجتماعيين ضمن إحصاءات الأسر أو الأطفال أو "
-"الأشخاص ذوي الإعاقة."
-
-#: src/hope_live/templates/pages/landing.html
-msgid "Social Policy"
-msgstr "السياسات الاجتماعية"
-
-#: src/hope_live/templates/pages/landing.html
-msgid "Transfer to Account"
-msgstr "تحويل إلى حساب"
-
-#: src/hope_live/templates/pages/landing.html
-msgid "Cash Over the Counter"
-msgstr "صرف نقدي عبر منافذ الخدمة"
-
-#: src/hope_live/templates/pages/landing.html
-msgid "Voucher"
-msgstr "قسيمة"
-
-#: src/hope_live/templates/pages/landing.html
-msgid "ATM Card"
-msgstr "بطاقة صراف آلي"
-
-#: src/hope_live/templates/includes/kpi_card.html
-msgid ""
-"Disclaimer: All figures shown are indicative only and may vary due to "
-"rounding"
-msgstr ""
-"إخلاء مسؤولية: جميع الأرقام المعروضة استرشادية فقط وقد تختلف بسبب التقريب"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Formula"
-msgstr "الصيغة"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "How to read"
-msgstr "كيفية القراءة"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "How each metric on this page is calculated."
-msgstr "كيفية حساب كل مؤشر في هذه الصفحة."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "How calculated"
-msgstr "كيفية الحساب"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "In scope"
-msgstr "ضمن النطاق"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Delivered (paid)"
-msgstr "تم التسليم (مدفوع)"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Outstanding"
-msgstr "معلّق"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Other statuses"
-msgstr "حالات أخرى"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Reconciliation estimate"
-msgstr "تقدير المطابقة"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Reconciled (estimated)"
-msgstr "مطابق (تقديري)"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Awaiting reconciliation"
-msgstr "بانتظار المطابقة"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Total payment volume"
-msgstr "إجمالي حجم المدفوعات"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "How to read this"
-msgstr "كيفية قراءة ذلك"
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "Total payment volume = Delivered + Outstanding + Other statuses."
-msgstr "إجمالي حجم المدفوعات = تم التسليم + معلّق + حالات أخرى."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid ""
-"Delivered = Total amount paid card. Outstanding = Outstanding payments card."
-msgstr ""
-"تم التسليم = بطاقة «إجمالي المبالغ المدفوعة». معلّق = بطاقة «المدفوعات "
-"المعلقة»."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid ""
-"Estimated reconciled = Delivered × reconciliation rate. Awaiting "
-"reconciliation = Delivered − estimated reconciled."
-msgstr ""
-"المطابقة التقديرية = تم التسليم × معدل المطابقة. بانتظار المطابقة = تم "
-"التسليم − المطابقة التقديرية."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid ""
-"Delivered and Outstanding are the actual payment-status segments. In Amount "
-"(USD), they match the Total amount paid and Outstanding payments cards."
-msgstr ""
-"«تم التسليم» و«معلّق» هما شريحتان فعليتان من حالة الدفع. في «المبلغ (دولار "
-"أمريكي)»، يتطابقان مع بطاقتي «إجمالي المبالغ المدفوعة» و«المدفوعات المعلقة»."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid ""
-"Estimated as Delivered × the reconciliation rate from the completion "
-"dashboard. This is not a financial payment status."
-msgstr ""
-"يُقدّر كـ «تم التسليم × معدل المطابقة من لوحة الإنجاز». هذا ليس حالة مالية "
-"للدفع."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid ""
-"How the selected payments move from total volume to delivered and estimated "
-"reconciliation."
-msgstr ""
-"كيف تنتقل المدفوعات المحددة من الحجم الإجمالي إلى التسليم والمطابقة "
-"التقديرية."
-
-#: src/hope_live/templates/includes/methodology_panel.html
-msgid "No methodology notes are available for this page."
-msgstr "لا توجد ملاحظات منهجية متاحة لهذه الصفحة."
-
-#: src/hope_live/templates/pages/dashboard.html
-msgid ""
-"In Amount (USD), Delivered = Total amount paid card and Outstanding = "
-"Outstanding payments card."
-msgstr ""
-"في «المبلغ (دولار أمريكي)»، تم التسليم = بطاقة «إجمالي المبالغ المدفوعة» "
-"و«معلّق» = بطاقة «المدفوعات المعلقة»."
-
-msgid ""
-"Combines the undelivered remainder of Partially Distributed payments "
-"(entitlement minus delivered) with entitlement USD for Force failed, "
-"Transaction Erroneous and Not Distributed payments. Manually Cancelled is "
-"excluded."
-msgstr ""
-"يدمج الجزء غير المسلّم من المدفوعات الموزعة جزئياً (الاستحقاق مطروحاً منه "
-"المسلّم) مع مبلغ الاستحقاق بالدولار لحالات الفشل القسري والمعاملة الخاطئة "
-"وغير الموزعة. وتُستبعد المدفوعات الملغاة يدوياً."
-
-msgid "Completion-feed rate, separate from the financial delivery rate."
-msgstr "معدل خاص بتغذية الإنجاز، منفصل عن معدل التسليم المالي."
-
-msgid "Consistent with Outstanding on the Financial overview."
-msgstr "متسق مع المدفوعات المعلقة في النظرة العامة المالية."
-
-msgid ""
-"Counts payment records across all non-paid financial statuses (SENT TO "
-"PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses)."
-msgstr ""
-"يحسب سجلات الدفع عبر جميع الحالات المالية غير المسددة (أُرسلت إلى بوابة "
-"الدفع، أُرسلت إلى مقدم الخدمات المالية، قيد الانتظار، وغيرها من الحالات غير "
-"الفاشلة)."
-
-msgid ""
-"Counts payment records in Distribution Successful, Partially Distributed and"
-" Transaction Successful statuses."
-msgstr ""
-"يحسب سجلات الدفع في حالات التوزيع ناجح، وموزع جزئياً، والمعاملة ناجحة."
-
-msgid ""
-"Delivered and Outstanding are the actual payment-status segments. In Amount "
-"(USD), they match the Total amount paid and Outstanding payments cards; in "
-"Payments count, they match Paid payments and Outstanding payment records."
-msgstr ""
-"يمثل «تم التسليم» و«المعلقة» شريحتي حالة الدفع الفعليتين. في وضع المبلغ "
-"(دولار أمريكي)، يطابقان بطاقتي إجمالي المبالغ المدفوعة والمدفوعات المعلقة؛ "
-"وفي وضع عدد الدفعات، يطابقان المدفوعات المسددة وسجلات المدفوعات المعلقة."
-
-msgid ""
-"Delivered and Outstanding match the headline cards; reconciliation is an "
-"estimate."
-msgstr ""
-"يطابق «تم التسليم» و«المعلقة» البطاقات الرئيسية؛ أما التسوية فهي تقدير "
-"منفصل."
-
-msgid ""
-"Delivered and outstanding payments plus a separate reconciliation estimate."
-msgstr "المدفوعات المسلّمة والمعلقة بالإضافة إلى تقدير منفصل للتسوية."
-
-msgid "Delivered payments and amounts reconciled in the period."
-msgstr "المدفوعات والمبالغ المسلّمة المسوّاة في الفترة المحددة."
-
-msgid "Entitlement amount for all non-paid financial statuses."
-msgstr "مبلغ الاستحقاق لجميع الحالات المالية غير المسددة."
-
-msgid "Estimated reconciled = Delivered × reconciliation rate."
-msgstr "المسوّاة المقدّرة = تم التسليم × معدل التسوية."
-
-msgid ""
-"Green is Reconciled, amber is Pending Reconciliation and red is Unsuccessful"
-" delivery."
-msgstr "الأخضر للمسوّاة، والكهرماني لقيد التسوية، والأحمر للتسليم غير الناجح."
-
-msgid ""
-"In Amount (USD), Delivered = Total amount paid card and Outstanding = "
-"Outstanding payments card. In Payments count, Delivered = Paid payments card"
-" and Outstanding = Outstanding payment records card."
-msgstr ""
-"في وضع المبلغ (دولار أمريكي): تم التسليم = بطاقة إجمالي المبالغ المدفوعة، "
-"والمعلقة = بطاقة المدفوعات المعلقة. في وضع عدد الدفعات: تم التسليم = بطاقة "
-"المدفوعات المسددة، والمعلقة = بطاقة سجلات المدفوعات المعلقة."
-
-msgid "In Payments count mode, counts failed and not-delivered records only."
-msgstr "في وضع عدد الدفعات، يحسب السجلات الفاشلة وغير المسلّمة فقط."
-
-msgid "Matches Delivered in Payments count mode."
-msgstr "يطابق «تم التسليم» في وضع عدد الدفعات."
-
-msgid "Matches Outstanding in Amount (USD) mode."
-msgstr "يطابق «المعلقة» في وضع المبلغ (دولار أمريكي)."
-
-msgid "Matches Outstanding in Payments count mode."
-msgstr "يطابق «المعلقة» في وضع عدد الدفعات."
-
-msgid "Outstanding payment records"
-msgstr "سجلات المدفوعات المعلقة"
-
-msgid "Paid payments"
-msgstr "المدفوعات المسددة"
-
-msgid "Partially delivered payments are counted once here."
-msgstr "تُحتسب المدفوعات المسلّمة جزئياً مرة واحدة هنا."
-
-msgid "Payment records contributing to Outstanding payments."
-msgstr "سجلات الدفع المساهمة في المدفوعات المعلقة."
-
-msgid "Payment records contributing to Total amount paid."
-msgstr "سجلات الدفع المساهمة في إجمالي المبالغ المدفوعة."
-
-msgid "Payments awaiting delivery or reconciliation."
-msgstr "المدفوعات التي تنتظر التسليم أو التسوية."
-
-msgid ""
-"Reconciled divided by Reconciled plus Pending Reconciliation plus "
-"Unsuccessful delivery."
-msgstr "المسوّاة مقسومة على مجموع المسوّاة وقيد التسوية والتسليم غير الناجح."
-
 msgid ""
 "Reconciled uses delivered USD for fully and partially delivered payments. "
-"Pending Reconciliation uses entitlement USD for Sent to FSP, Sent to Payment"
-" Gateway, Pending and other active statuses. Unsuccessful delivery combines "
+"Pending Reconciliation uses entitlement USD for Sent to FSP, Sent to Payment "
+"Gateway, Pending and other active statuses. Unsuccessful delivery combines "
 "the undelivered remainder of partial payments (entitlement minus delivered) "
 "with entitlement USD for Force failed, Transaction Erroneous and Not "
 "Distributed payments. Manually Cancelled payments are excluded."
 msgstr ""
-"تستخدم «المسوّاة» المبلغ المسلّم بالدولار للمدفوعات الكاملة والجزئية. "
-"وتستخدم «قيد التسوية» مبلغ الاستحقاق لحالات أُرسلت إلى مقدم الخدمات المالية "
-"وبوابة الدفع وقيد الانتظار وغيرها من الحالات النشطة. ويدمج «التسليم غير "
-"الناجح» الجزء غير المسلّم من المدفوعات الجزئية (الاستحقاق مطروحاً منه "
-"المسلّم) مع مبلغ الاستحقاق لحالات الفشل والخطأ وعدم التوزيع. وتُستبعد "
-"المدفوعات الملغاة يدوياً."
+"تستخدم «المسوّاة» المبلغ المسلّم بالدولار للمدفوعات الكاملة والجزئية. وتستخدم "
+"«قيد التسوية» مبلغ الاستحقاق لحالات أُرسلت إلى مقدم الخدمات المالية وبوابة "
+"الدفع وقيد الانتظار وغيرها من الحالات النشطة. ويدمج «التسليم غير الناجح» "
+"الجزء غير المسلّم من المدفوعات الجزئية (الاستحقاق مطروحاً منه المسلّم) مع مبلغ "
+"الاستحقاق لحالات الفشل والخطأ وعدم التوزيع. وتُستبعد المدفوعات الملغاة يدوياً."
 
+#: src/hope_live/web/chart_metadata.py:239
+#: src/hope_live/web/chart_metadata.py:824
+msgid ""
+"Green is Reconciled, amber is Pending Reconciliation and red is Unsuccessful "
+"delivery."
+msgstr "الأخضر للمسوّاة، والكهرماني لقيد التسوية، والأحمر للتسليم غير الناجح."
+
+#: src/hope_live/web/chart_metadata.py:242
 msgid ""
 "Reconciled, pending reconciliation and unsuccessful delivery by country."
 msgstr "المدفوعات المسوّاة وقيد التسوية والتسليم غير الناجح حسب البلد."
 
+#: src/hope_live/web/chart_metadata.py:244
 msgid ""
-"Reconciled, pending reconciliation and unsuccessful delivery over time."
-msgstr "المدفوعات المسوّاة وقيد التسوية والتسليم غير الناجح عبر الوقت."
+"Uses the same status split as the reconciliation timeline, stacked by "
+"country."
+msgstr ""
+"يستخدم نفس تقسيم الحالات المعتمد في الخط الزمني للتسوية، مجمّعاً حسب البلد."
 
+#: src/hope_live/web/chart_metadata.py:247
+#, fuzzy, python-format
+#| msgid ""
+#| "Top 10 countries by the active metric plus Other for the remaining "
+#| "countries. Absolute values is the default; 100% share shows each "
+#| "country's split as percentages."
+msgid ""
+"Top 10 countries by the active metric plus Other for the remaining "
+"countries. Absolute values is the default; 100% share shows each country's "
+"split as percentages."
+msgstr ""
+"أعلى 10 بلدان حسب المؤشر النشط بالإضافة إلى فئة «أخرى» لبقية البلدان. «القيم "
+"المطلقة» هي العرض الافتراضي؛ وتعرض النسب المئوية (100%) توزيع كل بلد كنسب "
+"مئوية."
+
+#: src/hope_live/web/chart_metadata.py:252
+msgid "Reconciliation and delivery success rates by country."
+msgstr "معدلات التسوية ونجاح التسليم حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:253
+msgid "HOPE payments — financial and completion feeds."
+msgstr "مدفوعات HOPE — التغذيتان المالية وبيانات الإنجاز."
+
+#: src/hope_live/web/chart_metadata.py:255
 msgid ""
 "Reconciliation rate is Reconciled divided by Reconciled plus Pending "
 "Reconciliation plus Unsuccessful delivery. Delivery success rate is paid "
@@ -2533,9 +1928,577 @@ msgstr ""
 "غير الناجح. ومعدل نجاح التسليم يساوي المدفوعة مقسومة على مجموع المدفوعة "
 "والمعلقة في التغذية المالية. وتُعرض فقط البلدان الموجودة في كلتا التغذيتين."
 
-msgid "Share of non-cancelled payments reconciled."
-msgstr "نسبة المدفوعات غير الملغاة التي تمت تسويتها."
+#: src/hope_live/web/chart_metadata.py:261
+#, fuzzy, python-format
+#| msgid ""
+#| "All countries present in both feeds are shown, sorted by reconciliation "
+#| "rate. The dashed 80% line is a reference guide, not a threshold."
+msgid ""
+"Top 10 countries by reconciliation volume plus Other, which is a volume-"
+"weighted average of the remaining countries in both feeds. Sorted by "
+"reconciliation rate; the dashed 80% line is a reference guide, not a "
+"threshold."
+msgstr ""
+"تُعرض جميع البلدان الموجودة في كلتا التغذيتين، مرتبة حسب معدل التسوية. ويمثل "
+"الخط المتقطع عند 80% خطاً إرشادياً مرجعياً وليس عتبة إلزامية."
 
+#: src/hope_live/web/chart_metadata.py:267
+msgid ""
+"Payment verification outcomes: selected, verified, pending and discrepancies."
+msgstr ""
+"نتائج التحقق من المدفوعات: المحددة للتحقق، التي تم التحقق منها، قيد التحقق، "
+"وذات التباينات."
+
+#: src/hope_live/web/chart_metadata.py:268
+msgid "HOPE payment verification plans — country report completion feed."
+msgstr "خطط التحقق من المدفوعات في HOPE — تغذية بيانات الإنجاز لتقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:270
+msgid ""
+"Uses the verification-plan summaries: selected is the sample size, verified "
+"is the received count, pending is the sample size minus the responded count, "
+"and discrepancies are not-received plus received-with-issues. The date basis "
+"is the verification-plan activation date, falling back to the completion "
+"date."
+msgstr ""
+"يستخدم ملخصات خطط التحقق: «المحددة» هي حجم العينة، و«التي تم التحقق منها» هي "
+"عدد المستلمة، و«قيد التحقق» هي حجم العينة مطروحاً منه عدد المستجيبين، "
+"و«التباينات» هي مجموع غير المستلمة والمستلمة مع وجود مشكلات. أساس التاريخ هو "
+"تاريخ تفعيل خطة التحقق، وعند عدم توفره يُستخدم تاريخ الإنجاز."
+
+#: src/hope_live/web/chart_metadata.py:276
+msgid ""
+"The completion rate is verified payments divided by selected payments. The "
+"panel appears when verification plans exist for the period."
+msgstr ""
+"معدل إتمام التحقق هو المدفوعات التي تم التحقق منها مقسومة على المدفوعات "
+"المحددة للتحقق. وتظهر اللوحة عند وجود خطط تحقق للفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:284
+msgid ""
+"Grievance ticket volume over time, split into closed/resolved and open/"
+"active."
+msgstr "حجم بلاغات الشكاوى عبر الوقت، مقسماً إلى مغلقة/محلولة ومفتوحة/نشطة."
+
+#: src/hope_live/web/chart_metadata.py:285
+#: src/hope_live/web/chart_metadata.py:299
+#: src/hope_live/web/chart_metadata.py:309
+#: src/hope_live/web/chart_metadata.py:322
+#: src/hope_live/web/chart_metadata.py:331
+#: src/hope_live/web/chart_metadata.py:337
+#: src/hope_live/web/chart_metadata.py:352
+#: src/hope_live/web/chart_metadata.py:566
+#: src/hope_live/web/chart_metadata.py:653
+msgid "HOPE grievances — country report grievance feed."
+msgstr "شكاوى HOPE — تغذية بيانات الشكاوى لتقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:287
+msgid ""
+"Counts tickets by created date. Ignored tickets are excluded and business "
+"area must be set. Closed covers the Closed and Resolved statuses; Open & "
+"Active covers New, Assigned, In Progress, On Hold and For Approval."
+msgstr ""
+"يحسب البلاغات حسب تاريخ الإنشاء. تُستبعد البلاغات المتجاهلة ويجب أن تكون "
+"منطقة العمل محددة. تشمل فئة «المغلقة» حالتي مغلق ومحلول؛ وتشمل فئة «مفتوحة "
+"ونشطة» الحالات: جديد، مسند، قيد المعالجة، معلق، وللموافقة."
+
+#: src/hope_live/web/chart_metadata.py:292
+msgid ""
+"HOPE integer status codes are mapped to labels before charting. System flags "
+"are a separate source and are excluded by default; use the ticket-source "
+"toggle to include them."
+msgstr ""
+"تُربط رموز الحالة الرقمية في HOPE بتسمياتها قبل رسم المخطط. وتُعد تنبيهات "
+"النظام مصدراً منفصلاً وتُستبعد افتراضياً؛ استخدم زر مصدر البلاغ لتضمينها."
+
+#: src/hope_live/web/chart_metadata.py:298
+msgid "Grievance tickets by status."
+msgstr "بلاغات الشكاوى حسب الحالة."
+
+#: src/hope_live/web/chart_metadata.py:300
+msgid ""
+"Counts tickets by the status value for the active ticket source and period."
+msgstr "يحسب البلاغات حسب قيمة الحالة لمصدر البلاغ النشط والفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:302
+msgid ""
+"Not specified means the source status field was blank. The doughnut is used "
+"until resolution-time data is available, when it is replaced by Average "
+"Grievance Resolution Time by Category."
+msgstr ""
+"تعني عبارة «غير محدد» أن حقل الحالة في المصدر كان فارغاً. ويُستخدم المخطط "
+"الحلقي إلى حين توفر بيانات وقت المعالجة، حيث يُستبدل بمخطط متوسط وقت معالجة "
+"الشكاوى حسب الفئة."
+
+#: src/hope_live/web/chart_metadata.py:308
+msgid "Average grievance resolution time by category."
+msgstr "متوسط وقت معالجة الشكاوى حسب الفئة."
+
+#: src/hope_live/web/chart_metadata.py:311
+msgid ""
+"Average days between ticket creation and last update for closed tickets "
+"(status 6) created in the selected period, grouped by category. updated_at "
+"is used as the closure proxy because HOPE does not expose a dedicated "
+"closure timestamp."
+msgstr ""
+"متوسط عدد الأيام بين إنشاء البلاغ وآخر تحديث للبلاغات المغلقة (الحالة 6) "
+"المنشأة في الفترة المحددة، مجمّعة حسب الفئة. ويُستخدم حقل تاريخ التحديث "
+"(updated_at) كبديل لتاريخ الإغلاق لأن نظام HOPE لا يوفر طابعاً زمنياً مخصصاً "
+"للإغلاق."
+
+#: src/hope_live/web/chart_metadata.py:316
+msgid ""
+"Only closed tickets with both timestamps are included. The status doughnut "
+"is shown instead until resolution rows exist."
+msgstr ""
+"تُدرج فقط البلاغات المغلقة التي يتوفر لها كلا الطابعين الزمنيين. ويُعرض المخطط "
+"الحلقي للحالات بدلاً من ذلك حتى تتوفر سجلات أوقات المعالجة."
+
+#: src/hope_live/web/chart_metadata.py:321
+msgid "Grievance tickets by priority."
+msgstr "بلاغات الشكاوى حسب الأولوية."
+
+#: src/hope_live/web/chart_metadata.py:323
+msgid ""
+"Counts tickets by the priority value for the selected period and country."
+msgstr "يحسب البلاغات حسب قيمة الأولوية للفترة والبلد المحددين."
+
+#: src/hope_live/web/chart_metadata.py:325
+msgid ""
+"Priority is an optional field in HOPE, so many tickets have none; these are "
+"reported as Not Set (source value 0)."
+msgstr ""
+"الأولوية حقل اختياري في نظام HOPE، لذا فإن العديد من البلاغات لا تحمل "
+"أولوية؛ وتُسجَّل تحت مسمى «غير محدد» (القيمة المصدرية 0)."
+
+#: src/hope_live/web/chart_metadata.py:330
+msgid "Grievance tickets by category."
+msgstr "بلاغات الشكاوى حسب الفئة."
+
+#: src/hope_live/web/chart_metadata.py:332
+msgid ""
+"Counts tickets by the category value for the selected period and country."
+msgstr "يحسب البلاغات حسب قيمة الفئة للفترة والبلد المحددين."
+
+#: src/hope_live/web/chart_metadata.py:333
+msgid ""
+"The chart shows the top 10 categories. Not specified means the category was "
+"blank."
+msgstr ""
+"يعرض الرسم البياني أعلى 10 فئات. وتعني عبارة «غير محدد» أن الفئة كانت فارغة."
+
+#: src/hope_live/web/chart_metadata.py:336
+msgid "Grievance tickets by subcategory."
+msgstr "بلاغات الشكاوى حسب الفئة الفرعية."
+
+#: src/hope_live/web/chart_metadata.py:339
+msgid ""
+"Counts tickets by the subcategory value (stored as issue_type in HOPE) for "
+"categories that define subcategories: Data Change, Sensitive Grievance, "
+"Grievance Complaint and Needs Adjudication."
+msgstr ""
+"يحسب البلاغات حسب قيمة الفئة الفرعية (المخزنة باسم issue_type في HOPE) "
+"للفئات التي تحدد فئات فرعية: تغيير البيانات، شكوى حساسة، شكوى، ويتطلب الفصل "
+"فيه."
+
+#: src/hope_live/web/chart_metadata.py:344
+msgid ""
+"The chart shows the top 10 subcategories. Payment Verification, feedback, "
+"referral, system-flagging and beneficiary categories have no subcategory and "
+"are excluded, so the chart total is lower than total tickets. HOPE calls "
+"this field Subcategory."
+msgstr ""
+"يعرض الرسم البياني أعلى 10 فئات فرعية. لا تحتوي فئات التحقق من الدفع "
+"والملاحظات والإحالة وتنبيهات النظام والمستفيدين على فئة فرعية وتُستبعد، لذا "
+"يكون إجمالي الرسم البياني أقل من إجمالي البلاغات. ويطلق نظام HOPE على هذا "
+"الحقل اسم «الفئة الفرعية»."
+
+#: src/hope_live/web/chart_metadata.py:351
+msgid ""
+"Grievance tickets by country, split into closed/resolved and open/active."
+msgstr "بلاغات الشكاوى حسب البلد، مقسمة إلى مغلقة/محلولة ومفتوحة/نشطة."
+
+#: src/hope_live/web/chart_metadata.py:354
+msgid ""
+"Uses the same ticket base as the grievance timeline, grouped by business "
+"area country. Each bar is the stacked total of closed/resolved and open/"
+"active tickets."
+msgstr ""
+"يستخدم نفس قاعدة البلاغات المستخدمة في الخط الزمني للشكاوى، مجمّعة حسب بلد "
+"منطقة العمل. ويمثل كل عمود المجموع المتراكم للبلاغات المغلقة/المحلولة "
+"والمفتوحة/النشطة."
+
+#: src/hope_live/web/chart_metadata.py:358
+msgid ""
+"Top 10 countries by ticket volume plus Other; long country names wrap on the "
+"axis. Use the country filter to inspect any country."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:367
+msgid ""
+"Global delivery over time: cash disbursed and the number of individuals, "
+"families, children and social workers reached."
+msgstr ""
+"التنفيذ العالمي عبر الوقت: المبالغ النقدية المصروفة وعدد الأفراد والأسر "
+"والأطفال والأخصائيين الاجتماعيين المستفيدين."
+
+#: src/hope_live/web/chart_metadata.py:370
+msgid ""
+"HOPE payments and household registration data, aggregated by the country "
+"report."
+msgstr "بيانات مدفوعات HOPE وتسجيل الأسر، مجمّعة بواسطة تقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:372
+msgid ""
+"Cash sums delivered quantity in USD. Individuals sums the registered "
+"household size of reached households; Families counts those households; "
+"Children sums the children recorded in household composition; Social Workers "
+"counts frontline workers reached through social-worker programmes."
+msgstr ""
+"تجمع سلسلة «المبالغ النقدية» الكمية المسلّمة بالدولار الأمريكي. وتجمع سلسلة "
+"«الأفراد» حجم الأسرة المسجل للأسر المستفيدة؛ وتحسب سلسلة «الأسر» تلك الأسر؛ "
+"وتجمع سلسلة «الأطفال» عدد الأطفال المسجلين في تركيبة الأسرة؛ وتحسب سلسلة "
+"«الأخصائيون الاجتماعيون» العاملين في الخطوط الأمامية المستفيدين من خلال "
+"برامج الأخصائيين الاجتماعيين."
+
+#: src/hope_live/web/chart_metadata.py:379
+msgid ""
+"All years is the default and shows annual totals. Selecting a single year "
+"shows its monthly breakdown."
+msgstr ""
+"خيار «جميع السنوات» هو العرض الافتراضي ويعرض الإجماليات السنوية. بينما يعرض "
+"اختيار سنة واحدة تفصيلها الشهري."
+
+#: src/hope_live/web/chart_metadata.py:383
+msgid "Share of cash assistance delivered by programme sector."
+msgstr "حصة المساعدات النقدية المسلّمة حسب قطاع البرنامج."
+
+#: src/hope_live/web/chart_metadata.py:386
+msgid ""
+"Sums delivered quantity in USD for the selected year and country, grouped by "
+"programme sector. The chart shows the largest sectors and groups the "
+"remainder as Other."
+msgstr ""
+"يجمع الكمية المسلّمة بالدولار الأمريكي للسنة والبلد المحددين، مجمّعة حسب قطاع "
+"البرنامج. يعرض الرسم البياني القطاعات الأكبر ويجمع الباقي تحت فئة «أخرى»."
+
+#: src/hope_live/web/chart_metadata.py:390
+msgid "Percentages are of total cash delivered in the selected scope."
+msgstr ""
+"النسب المئوية محسوبة من إجمالي المبالغ النقدية المسلّمة في النطاق المحدد."
+
+#: src/hope_live/web/chart_metadata.py:393
+msgid "Share of cash assistance delivered by payment mechanism."
+msgstr "حصة المساعدات النقدية المسلّمة حسب آلية الصرف."
+
+#: src/hope_live/web/chart_metadata.py:396
+msgid ""
+"Sums delivered quantity in USD for the selected year and country, grouped by "
+"delivery mechanism. The chart shows the largest mechanisms and groups the "
+"remainder as Other."
+msgstr ""
+"يجمع الكمية المسلّمة بالدولار الأمريكي للسنة والبلد المحددين، مجمّعة حسب آلية "
+"الصرف. يعرض الرسم البياني الآليات الأكبر ويجمع الباقي تحت فئة «أخرى»."
+
+#: src/hope_live/web/chart_metadata.py:400
+msgid ""
+"Payment mechanism is the HOPE delivery mechanism attached to the payment."
+msgstr "آلية الصرف هي آلية التسليم المسجلة في نظام HOPE والمرتبطة بالدفعة."
+
+#: src/hope_live/web/chart_metadata.py:403
+msgid "Children reached through household programmes in the current data."
+msgstr "الأطفال المستفيدون من خلال برامج الأسر في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:404
+#: src/hope_live/web/chart_metadata.py:417
+#: src/hope_live/web/chart_metadata.py:430
+msgid ""
+"HOPE household registration and payment data — country report demographic "
+"feed."
+msgstr ""
+"بيانات تسجيل الأسر والمدفوعات في HOPE — التغذية الديموغرافية لتقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:406
+msgid ""
+"Sums the children recorded in the composition of reached households. A "
+"household is counted when it has at least one qualifying payment in the "
+"period; the children count follows the household's recorded composition."
+msgstr ""
+"يجمع عدد الأطفال المسجلين في تركيبة الأسر المستفيدة. وتُحتسب الأسرة عندما "
+"يكون لديها دفعة مؤهلة واحدة على الأقل في الفترة؛ ويتبع عدد الأطفال تركيبة "
+"الأسرة المسجلة."
+
+#: src/hope_live/web/chart_metadata.py:411
+msgid ""
+"Where household composition or children's dates of birth are missing, the "
+"figure is understated. This is not an estimate of all children in need."
+msgstr ""
+"حيثما كانت بيانات تركيبة الأسرة أو تواريخ ميلاد الأطفال مفقودة، يكون الرقم "
+"أقل من الواقع. ولا يمثل هذا الرقم تقديراً لجميع الأطفال المحتاجين إلى "
+"المساعدة."
+
+#: src/hope_live/web/chart_metadata.py:416
+msgid "Families with at least one qualifying payment in the selected period."
+msgstr "الأسر التي حصلت على دفعة مؤهلة واحدة على الأقل في الفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:419
+msgid ""
+"Counts reached households distinctly. Qualifying payments must belong to "
+"accepted, finished or closed payment plans; failed, removed, conflicted and "
+"excluded payments are not included."
+msgstr ""
+"يحسب الأسر المستفيدة دون تكرار. يجب أن تنتمي المدفوعات المؤهلة إلى خطط دفع "
+"مقبولة أو منتهية أو مغلقة؛ ولا تُدرج المدفوعات الفاشلة أو المحذوفة أو "
+"المتعارضة أو المستبعدة."
+
+#: src/hope_live/web/chart_metadata.py:424
+msgid ""
+"Families are counted from standard (household) programmes; social-worker "
+"programmes are reported separately."
+msgstr ""
+"تُحتسب الأسر من البرامج القياسية (برامج الأسر)؛ بينما يُبلَّغ عن برامج "
+"الأخصائيين الاجتماعيين بشكل منفصل."
+
+#: src/hope_live/web/chart_metadata.py:429
+msgid "People reached through household programmes in the current data."
+msgstr "الأشخاص المستفيدون من خلال برامج الأسر في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:432
+msgid ""
+"Sums the registered household size of reached households. A household is "
+"counted when it has at least one qualifying payment in the period, using the "
+"delivery date, then the entitlement date, then the payment status date."
+msgstr ""
+"يجمع حجم الأسرة المسجل للأسر المستفيدة. وتُحتسب الأسرة عندما يكون لديها دفعة "
+"مؤهلة واحدة على الأقل في الفترة، باستخدام تاريخ التسليم، ثم تاريخ الاستحقاق، "
+"ثم تاريخ حالة الدفعة."
+
+#: src/hope_live/web/chart_metadata.py:436
+msgid ""
+"Frontline (incentive) workers are reported separately and are not part of "
+"this figure."
+msgstr ""
+"يُبلَّغ عن العاملين في الخطوط الأمامية (الحوافز) بشكل منفصل ولا يندرجون ضمن هذا "
+"الرقم."
+
+#: src/hope_live/web/chart_metadata.py:439
+msgid "Cash disbursed directly to beneficiaries in the current data."
+msgstr "المبالغ النقدية المصروفة مباشرة للمستفيدين في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:442
+msgid ""
+"Sums delivered quantity in USD, grouped by sector to avoid double counting. "
+"Entitlement quantity is used only when a delivery amount is not recorded."
+msgstr ""
+"يجمع الكمية المسلّمة بالدولار الأمريكي، مجمّعة حسب القطاع لتجنب العد المزدوج. "
+"ولا تُستخدم كمية الاستحقاق إلا عند عدم تسجيل مبلغ التسليم."
+
+#: src/hope_live/web/chart_metadata.py:445
+msgid ""
+"The figure covers direct cash transfers, not the full operational budget."
+msgstr ""
+"يغطي هذا الرقم التحويلات النقدية المباشرة، وليس الميزانية التشغيلية الكاملة."
+
+#: src/hope_live/web/chart_metadata.py:448
+msgid "Number of cash transfers delivered in the current data."
+msgstr "عدد التحويلات النقدية المسلّمة في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:451
+msgid ""
+"Sums payment records grouped by sector to avoid double counting. A payment "
+"record is not a unique recipient or a payment plan."
+msgstr ""
+"يجمع سجلات الدفع مجمّعة حسب القطاع لتجنب العد المزدوج. سجل الدفع ليس مستفيدًا "
+"فريدًا ولا خطة دفع."
+
+#: src/hope_live/web/chart_metadata.py:454
+msgid ""
+"Average transfer value divides cash disbursed by the number of payment "
+"records."
+msgstr ""
+"تقسم قيمة التحويل المتوسطة المبالغ النقدية المصروفة على عدد سجلات الدفع."
+
+#: src/hope_live/web/chart_metadata.py:457
+msgid "Frontline social workers assisted through social-worker programmes."
+msgstr ""
+"الأخصائيون الاجتماعيون في الخطوط الأمامية الذين تمت مساعدتهم من خلال برامج "
+"الأخصائيين الاجتماعيين."
+
+#: src/hope_live/web/chart_metadata.py:458
+msgid "HOPE social-worker programme records — country report demographic feed."
+msgstr ""
+"سجلات برامج الأخصائيين الاجتماعيين في HOPE — التغذية الديموغرافية لتقرير "
+"البلد."
+
+#: src/hope_live/web/chart_metadata.py:460
+msgid ""
+"Sums the beneficiaries recorded for social-worker programmes. In these "
+"programmes each record represents one worker, so the beneficiary total is "
+"the workforce count."
+msgstr ""
+"يجمع المستفيدين المسجلين في برامج الأخصائيين الاجتماعيين. في هذه البرامج "
+"يمثل كل سجل عاملاً واحداً، لذا فإن إجمالي المستفيدين هو عدد القوى العاملة."
+
+#: src/hope_live/web/chart_metadata.py:463
+msgid ""
+"Social-worker programmes are not part of household, children or persons-with-"
+"disabilities counts."
+msgstr ""
+"لا تندرج برامج الأخصائيين الاجتماعيين ضمن إحصاءات الأسر أو الأطفال أو "
+"الأشخاص ذوي الإعاقة."
+
+#: src/hope_live/web/chart_metadata.py:473
+#, fuzzy
+#| msgid "Cash disbursed directly to beneficiaries in the current data."
+msgid "Cash delivered to beneficiaries for successful payment statuses."
+msgstr "المبالغ النقدية المصروفة مباشرة للمستفيدين في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:476
+#, fuzzy
+#| msgid ""
+#| "Sum of delivered quantity (USD) for successful payment statuses "
+#| "(Distribution Successful, Partially Distributed, Transaction Successful); "
+#| "entitlement quantity is used when delivery is not recorded."
+msgid ""
+"Sums delivered USD for Distribution Successful, Partially Distributed and "
+"Transaction Successful statuses. Entitlement is not used for paid amounts, "
+"so payments without a delivery record contribute zero."
+msgstr ""
+"مجموع المبالغ المسلّمة (بالدولار الأمريكي) لحالات الدفع الناجحة (التوزيع "
+"ناجح، موزع جزئياً، المعاملة ناجحة)؛ ويُستخدم مبلغ الاستحقاق عند عدم تسجيل مبلغ "
+"التسليم."
+
+#: src/hope_live/web/chart_metadata.py:480
+msgid "This is the Delivered amount, not the reconciled amount."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:483
+msgid "Payment records contributing to Total amount paid."
+msgstr "سجلات الدفع المساهمة في إجمالي المبالغ المدفوعة."
+
+#: src/hope_live/web/chart_metadata.py:486
+msgid ""
+"Counts payment records in Distribution Successful, Partially Distributed and "
+"Transaction Successful statuses."
+msgstr "يحسب سجلات الدفع في حالات التوزيع ناجح، وموزع جزئياً، والمعاملة ناجحة."
+
+#: src/hope_live/web/chart_metadata.py:489
+#: src/hope_live/web/chart_metadata.py:698
+msgid "Matches Delivered in Payments count mode."
+msgstr "يطابق «تم التسليم» في وضع عدد الدفعات."
+
+#: src/hope_live/web/chart_metadata.py:492
+msgid "Entitlement amount for all non-paid financial statuses."
+msgstr "مبلغ الاستحقاق لجميع الحالات المالية غير المسددة."
+
+#: src/hope_live/web/chart_metadata.py:495
+msgid ""
+"Sums entitlement USD for SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING and "
+"all other non-failed statuses under the active filters."
+msgstr ""
+"يجمع مبالغ الاستحقاق بالدولار الأمريكي لحالات أُرسلت إلى بوابة الدفع وأُرسلت "
+"إلى مقدم الخدمات المالية وقيد الانتظار وجميع الحالات الأخرى غير الفاشلة ضمن "
+"المرشحات النشطة."
+
+#: src/hope_live/web/chart_metadata.py:498
+msgid "Matches Outstanding in Amount (USD) mode."
+msgstr "يطابق «المعلقة» في وضع المبلغ (دولار أمريكي)."
+
+#: src/hope_live/web/chart_metadata.py:501
+msgid "Payment records contributing to Outstanding payments."
+msgstr "سجلات الدفع المساهمة في المدفوعات المعلقة."
+
+#: src/hope_live/web/chart_metadata.py:504
+msgid ""
+"Counts payment records across all non-paid financial statuses (SENT TO "
+"PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses)."
+msgstr ""
+"يحسب سجلات الدفع عبر جميع الحالات المالية غير المسددة (أُرسلت إلى بوابة "
+"الدفع، أُرسلت إلى مقدم الخدمات المالية، قيد الانتظار، وغيرها من الحالات غير "
+"الفاشلة)."
+
+#: src/hope_live/web/chart_metadata.py:507
+#: src/hope_live/web/chart_metadata.py:706
+msgid "Matches Outstanding in Payments count mode."
+msgstr "يطابق «المعلقة» في وضع عدد الدفعات."
+
+#: src/hope_live/web/chart_metadata.py:510
+#, fuzzy
+#| msgid "People reached through household programmes in the current data."
+msgid "People reached through standard household programmes in the period."
+msgstr "الأشخاص المستفيدون من خلال برامج الأسر في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:511
+#: src/hope_live/web/chart_metadata.py:520
+#: src/hope_live/web/chart_metadata.py:526
+#, fuzzy
+#| msgid "HOPE households and payments — country report demographic feed."
+msgid "HOPE household and payment data — country report demographic feed."
+msgstr "أسر ومدفوعات HOPE — التغذية الديموغرافية لتقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:513
+msgid ""
+"Sums total_beneficiaries for STANDARD programme sector rows. Each household "
+"is counted through its recorded composition for the selected period."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:516
+#, fuzzy
+#| msgid ""
+#| "Families are counted from standard (household) programmes; social-worker "
+#| "programmes are reported separately."
+msgid ""
+"Period reach, not annual unique people. Social-worker programmes are "
+"reported separately."
+msgstr ""
+"تُحتسب الأسر من البرامج القياسية (برامج الأسر)؛ بينما يُبلَّغ عن برامج "
+"الأخصائيين الاجتماعيين بشكل منفصل."
+
+#: src/hope_live/web/chart_metadata.py:519
+#, fuzzy
+#| msgid "People reached through household programmes in the current data."
+msgid "Households reached through standard programmes in the period."
+msgstr "الأشخاص المستفيدون من خلال برامج الأسر في البيانات الحالية."
+
+#: src/hope_live/web/chart_metadata.py:521
+#, fuzzy
+#| msgid "Sum of total_households for the sector dimension."
+msgid ""
+"Sums total_households for STANDARD programme sector rows in the selected "
+"period."
+msgstr "مجموع إجمالي الأسر (total_households) لبُعد القطاع."
+
+#: src/hope_live/web/chart_metadata.py:522
+#: src/hope_live/web/chart_metadata.py:761
+msgid "Households, not payment records or unique payment plans."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:525
+#, fuzzy
+#| msgid "Confirmed persons with disabilities reached."
+msgid "Confirmed persons with disabilities reached in the period."
+msgstr "الأشخاص ذوو الإعاقة المؤكدون الذين تم الوصول إليهم."
+
+#: src/hope_live/web/chart_metadata.py:527
+#, fuzzy
+#| msgid "Number of payment records in the selected period."
+msgid ""
+"Sums total_pwd for STANDARD programme sector rows in the selected period."
+msgstr "عدد سجلات الدفع في الفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:528
+#, fuzzy
+#| msgid ""
+#| "Some programmes do not collect this data, so the figure may be under-"
+#| "represented."
+msgid "Some programmes do not collect disability data, so this is a minimum."
+msgstr "لا تجمع بعض البرامج هذه البيانات، لذا قد يكون الرقم أقل من الواقع."
+
+#: src/hope_live/web/chart_metadata.py:531
+msgid "Delivered payments and amounts reconciled in the period."
+msgstr "المدفوعات والمبالغ المسلّمة المسوّاة في الفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:534
 msgid ""
 "Sums delivered USD and payment counts for Distribution Successful, "
 "Transaction Successful and Partially Distributed payments."
@@ -2543,6 +2506,16 @@ msgstr ""
 "يجمع المبالغ المسلّمة بالدولار وعدد الدفعات لحالات التوزيع ناجح، والمعاملة "
 "ناجحة، وموزع جزئياً."
 
+#: src/hope_live/web/chart_metadata.py:537
+#: src/hope_live/web/chart_metadata.py:808
+msgid "Partially delivered payments are counted once here."
+msgstr "تُحتسب المدفوعات المسلّمة جزئياً مرة واحدة هنا."
+
+#: src/hope_live/web/chart_metadata.py:540
+msgid "Payments awaiting delivery or reconciliation."
+msgstr "المدفوعات التي تنتظر التسليم أو التسوية."
+
+#: src/hope_live/web/chart_metadata.py:543
 msgid ""
 "Sums entitlement USD and payment counts for Sent to FSP, Sent to Payment "
 "Gateway, Pending and other active non-failed statuses."
@@ -2550,142 +2523,1257 @@ msgstr ""
 "يجمع مبالغ الاستحقاق بالدولار وعدد الدفعات لحالات أُرسلت إلى مقدم الخدمات "
 "المالية وبوابة الدفع وقيد الانتظار وغيرها من الحالات النشطة غير الفاشلة."
 
-msgid ""
-"Sums entitlement USD for SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING and "
-"all other non-failed statuses under the active filters."
-msgstr ""
-"يجمع مبالغ الاستحقاق بالدولار الأمريكي لحالات أُرسلت إلى بوابة الدفع وأُرسلت"
-" إلى مقدم الخدمات المالية وقيد الانتظار وجميع الحالات الأخرى غير الفاشلة ضمن"
-" المرشحات النشطة."
+#: src/hope_live/web/chart_metadata.py:546
+msgid "Consistent with Outstanding on the Financial overview."
+msgstr "متسق مع المدفوعات المعلقة في النظرة العامة المالية."
 
-msgid ""
-"Sums entitlement USD for all non-paid statuses in the financial feed (SENT "
-"TO PAYMENT GATEWAY, SENT TO FSP, PENDING and other non-failed statuses), "
-"grouped by country."
-msgstr ""
-"يجمع مبالغ الاستحقاق بالدولار الأمريكي لجميع الحالات غير المسددة في التغذية "
-"المالية (بما في ذلك أُرسلت إلى بوابة الدفع وأُرسلت إلى مقدم الخدمات المالية "
-"وقيد الانتظار وغيرها من الحالات غير الفاشلة)، مجمّعة حسب البلد."
-
-msgid ""
-"Top 10 countries by the active metric plus Other for the remaining "
-"countries. Absolute values is the default; 100% share shows each country's "
-"split as percentages."
-msgstr ""
-"أعلى 10 بلدان حسب المؤشر النشط بالإضافة إلى فئة «أخرى» لبقية البلدان. «القيم"
-" المطلقة» هي العرض الافتراضي؛ وتعرض النسب المئوية (100%) توزيع كل بلد كنسب "
-"مئوية."
-
-msgid "Total payment volume = Delivered + Outstanding."
-msgstr "إجمالي حجم المدفوعات = تم التسليم + المعلقة."
-
-msgid ""
-"Total payment volume is Delivered plus Outstanding. Delivered uses delivered"
-" USD for Distribution Successful, Partially Distributed and Transaction "
-"Successful. Outstanding uses entitlement USD for all other non-failed "
-"statuses. Estimated reconciled is Delivered multiplied by the completion "
-"reconciliation rate."
-msgstr ""
-"إجمالي حجم المدفوعات يساوي المسلّمة زائد المعلقة. تستخدم المسلّمة المبلغ "
-"المسلّم بالدولار الأمريكي للحالات الناجحة والجزئية، بينما تستخدم المعلقة "
-"مبلغ الاستحقاق لجميع الحالات الأخرى غير الفاشلة. وتُحسب المسوّاة المقدّرة "
-"بضرب المسلّمة في معدل التسوية."
-
+#: src/hope_live/web/chart_metadata.py:549
 msgid "Undelivered amounts and failed or not-delivered payments."
 msgstr "المبالغ غير المسلّمة والمدفوعات الفاشلة أو غير الموزعة."
 
-msgid "Unsuccessful delivery"
-msgstr "التسليم غير الناجح"
-
+#: src/hope_live/web/chart_metadata.py:552
 msgid ""
-"Uses the same status split as the reconciliation timeline, stacked by "
-"country."
+"Combines the undelivered remainder of Partially Distributed payments "
+"(entitlement minus delivered) with entitlement USD for Force failed, "
+"Transaction Erroneous and Not Distributed payments. Manually Cancelled is "
+"excluded."
 msgstr ""
-"يستخدم نفس تقسيم الحالات المعتمد في الخط الزمني للتسوية، مجمّعاً حسب البلد."
+"يدمج الجزء غير المسلّم من المدفوعات الموزعة جزئياً (الاستحقاق مطروحاً منه "
+"المسلّم) مع مبلغ الاستحقاق بالدولار لحالات الفشل القسري والمعاملة الخاطئة "
+"وغير الموزعة. وتُستبعد المدفوعات الملغاة يدوياً."
 
-#: src/hope_live/templates/includes/time_filter.html:21
-msgid "Last 12 months"
-msgstr "آخر 12 شهرًا"
+#: src/hope_live/web/chart_metadata.py:556
+#: src/hope_live/web/chart_metadata.py:816
+msgid "In Payments count mode, counts failed and not-delivered records only."
+msgstr "في وضع عدد الدفعات، يحسب السجلات الفاشلة وغير المسلّمة فقط."
 
-#: src/hope_live/templates/pages/risk.html:88
-msgid "Risk indicators"
-msgstr "مؤشرات المخاطر"
+#: src/hope_live/web/chart_metadata.py:559
+msgid "Share of non-cancelled payments reconciled."
+msgstr "نسبة المدفوعات غير الملغاة التي تمت تسويتها."
 
-#: src/hope_live/templates/pages/risk.html:89
-msgid "Indicators with an active flag"
+#: src/hope_live/web/chart_metadata.py:561
+msgid ""
+"Reconciled divided by Reconciled plus Pending Reconciliation plus "
+"Unsuccessful delivery."
+msgstr "المسوّاة مقسومة على مجموع المسوّاة وقيد التسوية والتسليم غير الناجح."
+
+#: src/hope_live/web/chart_metadata.py:562
+msgid "Completion-feed rate, separate from the financial delivery rate."
+msgstr "معدل خاص بتغذية الإنجاز، منفصل عن معدل التسليم المالي."
+
+#: src/hope_live/web/chart_metadata.py:565
+#, fuzzy
+#| msgid ""
+#| "Counts tickets by the priority value for the selected period and country."
+msgid "Grievance tickets in the selected period and source."
+msgstr "يحسب البلاغات حسب قيمة الأولوية للفترة والبلد المحددين."
+
+#: src/hope_live/web/chart_metadata.py:567
+#, fuzzy
+#| msgid ""
+#| "Counts tickets by the status value for the active ticket source and "
+#| "period."
+msgid "Sums ticket_count for the active ticket source, country and period."
+msgstr "يحسب البلاغات حسب قيمة الحالة لمصدر البلاغ النشط والفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:568
+msgid "Use Include system flags to count system-generated tickets as well."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:571
+#, fuzzy
+#| msgid "Indicators with an active flag"
+msgid "Number of risk indicators with an active flag."
 msgstr "المؤشرات التي لديها إشارة نشطة"
 
-#: src/hope_live/templates/pages/risk.html:101
-msgid "Critical indicators"
-msgstr "المؤشرات الحرجة"
+#: src/hope_live/web/chart_metadata.py:572
+#: src/hope_live/web/chart_metadata.py:582
+#: src/hope_live/web/chart_metadata.py:601
+#: src/hope_live/web/chart_metadata.py:612
+#: src/hope_live/web/chart_metadata.py:618
+#: src/hope_live/web/chart_metadata.py:628
+#, fuzzy
+#| msgid "HOPE grievances"
+msgid "HOPE risk feed."
+msgstr "شكاوى نظام HOPE"
 
-#: src/hope_live/templates/pages/risk.html:102
-msgid "Require immediate action"
-msgstr "تتطلب إجراءً فوريًا"
-
-#: src/hope_live/templates/pages/risk.html:158
+#: src/hope_live/web/chart_metadata.py:574
 msgid ""
-"Thresholds vary by indicator; open the indicator info for the exact bands."
+"Aggregates numerator and denominator by risk code under the active filters, "
+"recalculates the weighted percentage and severity, and counts indicators in "
+"Caution, Warning or Critical. It does not sum affected records across "
+"indicators."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:578
+msgid ""
+"One indicator may affect many people, payments or plans; the card counts "
+"indicators."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:581
+#, fuzzy
+#| msgid "Count of risk indicators at critical severity."
+msgid "Risk indicators currently at critical severity."
+msgstr "عدد مؤشرات المخاطر ذات الخطورة الحرجة."
+
+#: src/hope_live/web/chart_metadata.py:584
+msgid ""
+"Recalculates weighted severity from the aggregated numerator and "
+"denominator, then counts indicators at critical."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:587
+#, fuzzy
+#| msgid ""
+#| "Thresholds vary by indicator; open the indicator info for the exact bands."
+msgid "Threshold bands vary by indicator and are defined in the Risk Register."
 msgstr ""
 "تختلف الحدود حسب المؤشر؛ افتح معلومات المؤشر للاطلاع على النطاقات الدقيقة."
 
-msgid "Risk distribution by status"
-msgstr "توزيع المخاطر حسب الحالة"
+#: src/hope_live/web/chart_metadata.py:590
+msgid "RAG severity bands used by the risk dashboard."
+msgstr ""
 
-msgid "Counts of indicators, not summed affected records"
+#: src/hope_live/web/chart_metadata.py:591
+msgid "Risk Register thresholds."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:593
+msgid ""
+"Each indicator has its own Caution, Warning and Critical bands. Denominators "
+"below 30 use count bands. A zero denominator is No data; a positive "
+"denominator with zero issues is Normal."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:597
+msgid "The old fixed 80% / 100% / 150% guide does not apply to all indicators."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:600
+#, fuzzy
+#| msgid "Risk distribution by module"
+msgid "Indicator status distribution by operational module."
+msgstr "توزيع المخاطر حسب الوحدة"
+
+#: src/hope_live/web/chart_metadata.py:603
+msgid ""
+"Counts indicators by weighted status in each module. The stacked bar shows "
+"Critical, Warning, Caution, Normal and No data indicator counts."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:607
+msgid ""
+"Click a module to narrow the operational cards; the percentages are of "
+"indicators, not records."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:611
+#, fuzzy
+#| msgid "Count of flagged risk indicators across all modules."
+msgid "Daily count of flagged risk indicators."
+msgstr "عدد مؤشرات المخاطر المرصودة عبر جميع الوحدات."
+
+#: src/hope_live/web/chart_metadata.py:613
+msgid ""
+"Counts distinct risk codes with a flag on each date under the active filters."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:614
+msgid ""
+"The timeline shows when flags were reported, not when the underlying "
+"operational issue began."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:617
+#, fuzzy
+#| msgid "Itemized operational metrics by indicator and programme"
+msgid "Itemized risk indicators by country and programme."
+msgstr "المؤشرات التشغيلية التفصيلية حسب المؤشر والبرنامج"
+
+#: src/hope_live/web/chart_metadata.py:620
+msgid ""
+"One row per risk code, country and programme. Numerator and denominator are "
+"summed; the weighted percentage and status are recalculated from those "
+"totals. Threshold and recommended action are shown from the Risk Register."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:624
+msgid ""
+"The table respects the active country, programme, category and module "
+"filters."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:627
+#, fuzzy
+#| msgid "Operational risk dashboard"
+msgid "Operational risk cards grouped by module."
+msgstr "لوحة معلومات المخاطر التشغيلية"
+
+#: src/hope_live/web/chart_metadata.py:630
+msgid ""
+"Numerator and denominator are summed by risk code; the weighted percentage "
+"and status are recalculated. Cards are grouped under their operational "
+"module."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:633
+#: src/hope_live/web/chart_metadata.py:909
+msgid "Select a module in Risk distribution by module to focus the cards."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:642
+#, fuzzy
+#| msgid "Payments pending reconciliation."
+msgid "Payee Type filter for payment reconciliation."
+msgstr "المدفوعات المعلقة قيد التسوية."
+
+#: src/hope_live/web/chart_metadata.py:645
+msgid ""
+"Filters reconciliation and verification rows by the payment programme "
+"cohort: STANDARD (Household) or SOCIAL (Social Worker). Payments without a "
+"programme cohort are treated as STANDARD."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:649
+msgid ""
+"The same cohort filter applies to reconciliation, verification and delivery-"
+"success views."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:652
+#, fuzzy
+#| msgid "Number of grievance tickets."
+msgid "Payee Type filter for grievance tickets."
+msgstr "عدد بلاغات الشكاوى والملاحظات."
+
+#: src/hope_live/web/chart_metadata.py:655
+msgid ""
+"Each ticket is assigned to one cohort only. It is SOCIAL if any linked "
+"programme is a social-worker programme, otherwise STANDARD if any linked "
+"programme is a household programme, otherwise UNSPECIFIED. The ticket is "
+"never duplicated across cohorts."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:659
+msgid "Unspecified Payee Type covers tickets with no linked programme."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:668
+msgid "Reach by age group and gender."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:669
+#, fuzzy
+#| msgid ""
+#| "HOPE household registration and payment data — country report demographic "
+#| "feed."
+msgid ""
+"HOPE household composition with KAB fallback — country report demographic "
+"feed."
+msgstr ""
+"بيانات تسجيل الأسر والمدفوعات في HOPE — التغذية الديموغرافية لتقرير البلد."
+
+#: src/hope_live/web/chart_metadata.py:671
+msgid ""
+"Sums household age-group and gender counters, using KAB counters when "
+"available and legacy household composition otherwise. Households are "
+"deduplicated per month. Counts may not sum to total individuals where "
+"composition is missing."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:676
+msgid ""
+"This is period reach, not annual unique children or people. Social-worker "
+"programmes contribute age/gender counts when their household composition is "
+"recorded."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:687
+#, fuzzy
+#| msgid ""
+#| "Counts payment records in Distribution Successful, Partially Distributed "
+#| "and Transaction Successful statuses."
+msgid ""
+"Sum delivered USD for Distribution Successful + Partially Distributed + "
+"Transaction Successful statuses."
+msgstr "يحسب سجلات الدفع في حالات التوزيع ناجح، وموزع جزئياً، والمعاملة ناجحة."
+
+#: src/hope_live/web/chart_metadata.py:690
+msgid ""
+"This is the Delivered amount. It is not the reconciled amount and it matches "
+"the Delivered segment of the payment pipeline."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:696
+#, fuzzy
+#| msgid ""
+#| "Counts payment records in Distribution Successful, Partially Distributed "
+#| "and Transaction Successful statuses."
+msgid ""
+"Count payment records for Distribution Successful + Partially Distributed + "
+"Transaction Successful."
+msgstr "يحسب سجلات الدفع في حالات التوزيع ناجح، وموزع جزئياً، والمعاملة ناجحة."
+
+#: src/hope_live/web/chart_metadata.py:701
+#, fuzzy
+#| msgid "Entitlement amount for all non-paid financial statuses."
+msgid "Sum entitlement USD for all non-paid statuses in the financial feed."
+msgstr "مبلغ الاستحقاق لجميع الحالات المالية غير المسددة."
+
+#: src/hope_live/web/chart_metadata.py:702
+#, fuzzy
+#| msgid "Matches Outstanding in Payments count mode."
+msgid "Matches Outstanding in the payment pipeline."
+msgstr "يطابق «المعلقة» في وضع عدد الدفعات."
+
+#: src/hope_live/web/chart_metadata.py:705
+#, fuzzy
+#| msgid "Entitlement amount for all non-paid financial statuses."
+msgid "Count payment records for all non-paid statuses in the financial feed."
+msgstr "مبلغ الاستحقاق لجميع الحالات المالية غير المسددة."
+
+#: src/hope_live/web/chart_metadata.py:710
+msgid ""
+"Sum delivered USD or payment count by delivery date; fall back to "
+"entitlement date, then status date."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:712
+msgid ""
+"USD is delivered quantity only; entitlement is not used for paid amounts."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:716
+#, fuzzy
+#| msgid "Estimated reconciled = Delivered × reconciliation rate."
+msgid ""
+"Total payment volume = Delivered + Outstanding. Estimated reconciled = "
+"Delivered × reconciliation rate."
+msgstr "المسوّاة المقدّرة = تم التسليم × معدل التسوية."
+
+#: src/hope_live/web/chart_metadata.py:719
+#, fuzzy
+#| msgid ""
+#| "Delivered and Outstanding match the headline cards; reconciliation is an "
+#| "estimate."
+msgid ""
+"Delivered and Outstanding are actual financial statuses matching the "
+"headline cards. Reconciliation is a separate estimate from the completion "
+"feed."
+msgstr ""
+"يطابق «تم التسليم» و«المعلقة» البطاقات الرئيسية؛ أما التسوية فهي تقدير منفصل."
+
+#: src/hope_live/web/chart_metadata.py:724
+#, fuzzy
+#| msgid "Cash disbursed or payments by programme sector."
+msgid "Group delivered USD or payment count by programme sector."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب قطاع البرنامج."
+
+#: src/hope_live/web/chart_metadata.py:725
+#: src/hope_live/web/chart_metadata.py:729
+msgid "The metric toggle switches between USD and payment records."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:728
+#, fuzzy
+#| msgid "Cash disbursed or payments by delivery mechanism."
+msgid "Group delivered USD or payment count by delivery mechanism."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب آلية الصرف."
+
+#: src/hope_live/web/chart_metadata.py:732
+#, fuzzy
+#| msgid "Cash disbursed or payments by UNICEF region."
+msgid "Group delivered USD or payment count by UNICEF region."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب إقليم اليونيسف."
+
+#: src/hope_live/web/chart_metadata.py:733
+msgid "Bars are ordered by value and shaded from highest to lowest."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:736
+#, fuzzy
+#| msgid "Cash disbursed (paid) or payments by country."
+msgid "Group delivered USD or payment count by country."
+msgstr "المبالغ النقدية المصروفة (المدفوعة) أو المدفوعات حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:737
+msgid "Outstanding by country is shown separately and is always in USD."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:740
+#, fuzzy
+#| msgid "Entitlement amount for all non-paid financial statuses."
+msgid "Sum entitlement USD for all non-paid statuses by country."
+msgstr "مبلغ الاستحقاق لجميع الحالات المالية غير المسددة."
+
+#: src/hope_live/web/chart_metadata.py:741
+#, fuzzy
+#| msgid ""
+#| "Always shown in USD, independent of the amount/payment-count toggle. All "
+#| "countries with outstanding amounts are shown."
+msgid "Always USD, independent of the amount/payment-count toggle."
+msgstr ""
+"تُعرض دائماً بالدولار الأمريكي، بغض النظر عن زر التبديل بين المبلغ وعدد "
+"المدفوعات. وتُعرض جميع البلدان التي لديها مبالغ معلقة."
+
+#: src/hope_live/web/chart_metadata.py:744
+#, fuzzy
+#| msgid "Cash disbursed or payments by programme."
+msgid "Group delivered USD or payment count by programme."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب البرنامج."
+
+#: src/hope_live/web/chart_metadata.py:745
+#, fuzzy
+#| msgid "The chart shows the top 10 programmes, plus an Other bucket."
+msgid "Top 10 programmes plus an Other bucket."
+msgstr "يعرض الرسم البياني أعلى 10 برامج، بالإضافة إلى فئة «أخرى»."
+
+#: src/hope_live/web/chart_metadata.py:748
+#, fuzzy
+#| msgid "Cash disbursed or payments by financial service provider."
+msgid "Group delivered USD or payment count by financial service provider."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب مقدم الخدمات المالية."
+
+#: src/hope_live/web/chart_metadata.py:749
+#, fuzzy
+#| msgid "The chart shows the top 10 providers, plus an Other bucket."
+msgid "Top 10 providers plus an Other bucket."
+msgstr "يعرض الرسم البياني أعلى 10 مقدمي خدمات، بالإضافة إلى فئة «أخرى»."
+
+#: src/hope_live/web/chart_metadata.py:752
+#, fuzzy
+#| msgid "Cash disbursed or payments by implementing partner."
+msgid "Group delivered USD or payment count by implementing partner."
+msgstr "المبالغ النقدية المصروفة أو المدفوعات حسب الشريك المنفذ."
+
+#: src/hope_live/web/chart_metadata.py:753
+#, fuzzy
+#| msgid ""
+#| "The card appears once the financial feed provides the implementing-"
+#| "partner dimension. Top 10 partners plus an Other bucket."
+msgid ""
+"The card appears when the feed provides the implementing-partner dimension."
+msgstr ""
+"تظهر البطاقة بمجرد توفير التغذية المالية لبُعد الشريك المنفذ. تعرض أعلى 10 "
+"شركاء بالإضافة إلى فئة «أخرى»."
+
+#: src/hope_live/web/chart_metadata.py:756
+#, fuzzy
+#| msgid "Sum of total_beneficiaries for the sector dimension."
+msgid "Sum total_beneficiaries for STANDARD programme sector rows."
+msgstr "مجموع إجمالي المستفيدين (total_beneficiaries) لبُعد القطاع."
+
+#: src/hope_live/web/chart_metadata.py:757
+msgid ""
+"Period reach, not annual unique people. Social workers are reported "
+"separately."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:760
+#, fuzzy
+#| msgid "Sum of total_households for the sector dimension."
+msgid "Sum total_households for STANDARD programme sector rows."
+msgstr "مجموع إجمالي الأسر (total_households) لبُعد القطاع."
+
+#: src/hope_live/web/chart_metadata.py:765
+msgid ""
+"Recorded children_count, or the country/year TFR fallback, or KAB children "
+"count; cap at household size - 1."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:769
+msgid ""
+"Social-worker programmes contribute zero children. The TFR fallback is "
+"capped so it cannot exceed the household size minus one adult. Missing "
+"composition understates recorded counts; this is period reach."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:775
+msgid "Sum total_pwd for STANDARD programme sector rows."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:776
+#, fuzzy
+#| msgid ""
+#| "Some programmes do not collect this data, so the figure may be under-"
+#| "represented."
+msgid ""
+"Some programmes do not collect disability data, so treat this as a minimum."
+msgstr "لا تجمع بعض البرامج هذه البيانات، لذا قد يكون الرقم أقل من الواقع."
+
+#: src/hope_live/web/chart_metadata.py:780
+#, fuzzy
+#| msgid ""
+#| "People reached in households with at least one qualifying payment in the "
+#| "period."
+msgid ""
+"Count households with at least one qualifying payment; individuals, children "
+"and PWD come from household composition."
+msgstr ""
+"الأشخاص المستفيدون في الأسر التي حصلت على دفعة مؤهلة واحدة على الأقل خلال "
+"الفترة."
+
+#: src/hope_live/web/chart_metadata.py:784
+msgid ""
+"Households are deduplicated per month, so multiple payments do not multiply "
+"their size. Qualifying payments must belong to accepted, finished or closed "
+"plans."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:789
+#, fuzzy
+#| msgid "View demographic metrics by:"
+msgid "Show the selected demographic metric by period."
+msgstr "عرض المؤشرات الديموغرافية حسب:"
+
+#: src/hope_live/web/chart_metadata.py:791
+msgid ""
+"Social-worker programmes report workforce counts separately; household "
+"metrics do not apply to them."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:795
+#, fuzzy
+#| msgid "Share of the reached population by programme sector."
+msgid "Share of the selected metric by programme sector."
+msgstr "حصة السكان المستفيدين حسب قطاع البرنامج."
+
+#: src/hope_live/web/chart_metadata.py:796
+msgid ""
+"Shares use the active metric and respect the cohort and country filters."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:799
+#, fuzzy
+#| msgid "Share of the reached population by country."
+msgid "Share of the selected metric by country."
+msgstr "حصة السكان المستفيدين حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:800
+#, fuzzy
+#| msgid ""
+#| "All countries with data in the period are shown. Children and PWD caveats "
+#| "apply."
+msgid "All countries with data in the period are shown."
+msgstr ""
+"تُعرض جميع البلدان التي تتوفر لها بيانات في الفترة المحددة. وتنطبق الملاحظات "
+"الخاصة بالأطفال والأشخاص ذوي الإعاقة."
+
+#: src/hope_live/web/chart_metadata.py:803
+#, fuzzy
+#| msgid "Share of the reached population by region."
+msgid "Share of the selected metric by UNICEF region."
+msgstr "حصة السكان المستفيدين حسب الإقليم."
+
+#: src/hope_live/web/chart_metadata.py:804
+#, fuzzy
+#| msgid ""
+#| "This is an intermediate view between the global cards and the country "
+#| "chart."
+msgid "An intermediate view between the global cards and the country chart."
+msgstr "يمثل هذا عرضاً وسيطاً بين البطاقات العالمية والرسم البياني حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:807
+#, fuzzy
+#| msgid ""
+#| "Sums delivered USD and payment counts for Distribution Successful, "
+#| "Transaction Successful and Partially Distributed payments."
+msgid ""
+"Sum delivered USD or payment count for fully and partially delivered "
+"payments."
+msgstr ""
+"يجمع المبالغ المسلّمة بالدولار وعدد الدفعات لحالات التوزيع ناجح، والمعاملة "
+"ناجحة، وموزع جزئياً."
+
+#: src/hope_live/web/chart_metadata.py:811
+#, fuzzy
+#| msgid ""
+#| "Sums entitlement USD and payment counts for Sent to FSP, Sent to Payment "
+#| "Gateway, Pending and other active non-failed statuses."
+msgid ""
+"Sum entitlement USD or payment count for Sent to FSP, Sent to Payment "
+"Gateway and Pending."
+msgstr ""
+"يجمع مبالغ الاستحقاق بالدولار وعدد الدفعات لحالات أُرسلت إلى مقدم الخدمات "
+"المالية وبوابة الدفع وقيد الانتظار وغيرها من الحالات النشطة غير الفاشلة."
+
+#: src/hope_live/web/chart_metadata.py:812
+#, fuzzy
+#| msgid "Consistent with Outstanding on the Financial overview."
+msgid "Matches Outstanding on the Financial overview."
+msgstr "متسق مع المدفوعات المعلقة في النظرة العامة المالية."
+
+#: src/hope_live/web/chart_metadata.py:815
+msgid ""
+"Partial remainder (entitlement − delivered) + Unsuccessful + Not delivered."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:819
+#, fuzzy
+#| msgid ""
+#| "Reconciled divided by Reconciled plus Pending Reconciliation plus "
+#| "Unsuccessful delivery."
+msgid ""
+"Reconciled ÷ (Reconciled + Pending Reconciliation + Unsuccessful delivery)."
+msgstr "المسوّاة مقسومة على مجموع المسوّاة وقيد التسوية والتسليم غير الناجح."
+
+#: src/hope_live/web/chart_metadata.py:820
+#, fuzzy
+#| msgid "Completion-feed rate, separate from the financial delivery rate."
+msgid ""
+"Completion-feed rate, separate from the financial delivery success rate."
+msgstr "معدل خاص بتغذية الإنجاز، منفصل عن معدل التسليم المالي."
+
+#: src/hope_live/web/chart_metadata.py:823
+#, fuzzy
+#| msgid ""
+#| "Reconciled, pending reconciliation and unsuccessful delivery by country."
+msgid ""
+"Show Reconciled, Pending Reconciliation and Unsuccessful delivery by month."
+msgstr "المدفوعات المسوّاة وقيد التسوية والتسليم غير الناجح حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:827
+#, fuzzy
+#| msgid ""
+#| "Reconciled, pending reconciliation and unsuccessful delivery by country."
+msgid ""
+"Show Reconciled, Pending Reconciliation and Unsuccessful delivery by country."
+msgstr "المدفوعات المسوّاة وقيد التسوية والتسليم غير الناجح حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:828
+msgid ""
+"Absolute values is the default; percentages show the split within each "
+"country."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:832
+#, fuzzy
+#| msgid ""
+#| "Reconciliation rate is Reconciled divided by Reconciled plus Pending "
+#| "Reconciliation plus Unsuccessful delivery. Delivery success rate is paid "
+#| "divided by paid plus outstanding in the financial feed. Only countries in "
+#| "both feeds are shown."
+msgid ""
+"Reconciliation rate = Reconciled ÷ (Reconciled + Pending Reconciliation + "
+"Unsuccessful delivery). Delivery success = paid ÷ (paid + outstanding)."
+msgstr ""
+"معدل التسوية يساوي المسوّاة مقسومة على مجموع المسوّاة وقيد التسوية والتسليم "
+"غير الناجح. ومعدل نجاح التسليم يساوي المدفوعة مقسومة على مجموع المدفوعة "
+"والمعلقة في التغذية المالية. وتُعرض فقط البلدان الموجودة في كلتا التغذيتين."
+
+#: src/hope_live/web/chart_metadata.py:835
+#, python-format
+msgid "The dashed 80% line is a reference guide, not a threshold."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:839
+msgid ""
+"Selected = sample size; verified = received; pending = sample − responded; "
+"discrepancies = not received + received with issues."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:842
+#, fuzzy
+#| msgid ""
+#| "The completion rate is verified payments divided by selected payments. "
+#| "The panel appears when verification plans exist for the period."
+msgid ""
+"Completion rate = verified ÷ selected. The panel appears when verification "
+"plans exist."
+msgstr ""
+"معدل إتمام التحقق هو المدفوعات التي تم التحقق منها مقسومة على المدفوعات "
+"المحددة للتحقق. وتظهر اللوحة عند وجود خطط تحقق للفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:845
+#, fuzzy
+#| msgid ""
+#| "Counts tickets by the status value for the active ticket source and "
+#| "period."
+msgid "Sum ticket_count for the active ticket source and filters."
+msgstr "يحسب البلاغات حسب قيمة الحالة لمصدر البلاغ النشط والفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:846
+#, fuzzy
+#| msgid ""
+#| "HOPE integer status codes are mapped to labels before charting. System "
+#| "flags are a separate source and are excluded by default; use the ticket-"
+#| "source toggle to include them."
+msgid ""
+"System flags are excluded by default; use the ticket-source toggle to "
+"include them."
+msgstr ""
+"تُربط رموز الحالة الرقمية في HOPE بتسمياتها قبل رسم المخطط. وتُعد تنبيهات "
+"النظام مصدراً منفصلاً وتُستبعد افتراضياً؛ استخدم زر مصدر البلاغ لتضمينها."
+
+#: src/hope_live/web/chart_metadata.py:849
+msgid "Count open/active and closed/resolved tickets by created date."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:850
+msgid ""
+"Closed covers Closed and Resolved; Open & Active covers the remaining "
+"workflow statuses."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:853
+#, fuzzy
+#| msgid ""
+#| "Counts tickets by the status value for the active ticket source and "
+#| "period."
+msgid "Count tickets by status for the active source and period."
+msgstr "يحسب البلاغات حسب قيمة الحالة لمصدر البلاغ النشط والفترة المحددة."
+
+#: src/hope_live/web/chart_metadata.py:854
+msgid "The doughnut is replaced by resolution time when resolution rows exist."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:857
+#, fuzzy
+#| msgid ""
+#| "Average days from ticket creation to the last update for closed tickets."
+msgid ""
+"Average days from ticket creation to last update for closed tickets, grouped "
+"by category."
+msgstr "متوسط عدد الأيام من إنشاء البلاغ إلى آخر تحديث للبلاغات المغلقة."
+
+#: src/hope_live/web/chart_metadata.py:858
+msgid ""
+"updated_at is the closure proxy; tickets without both timestamps are "
+"excluded."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:861
+#, fuzzy
+#| msgid "Grievance tickets by priority."
+msgid "Count tickets by priority value."
+msgstr "بلاغات الشكاوى حسب الأولوية."
+
+#: src/hope_live/web/chart_metadata.py:862
+#, fuzzy
+#| msgid ""
+#| "Priority is an optional field in HOPE; tickets without a priority appear "
+#| "as Not Set."
+msgid "Priority is optional in HOPE; missing values appear as Not Set."
+msgstr ""
+"الأولوية حقل اختياري في نظام HOPE؛ وتظهر البلاغات التي لا تحمل أولوية تحت "
+"مسمى «غير محدد»."
+
+#: src/hope_live/web/chart_metadata.py:865
+#, fuzzy
+#| msgid "Tickets by category"
+msgid "Count tickets by category."
+msgstr "البلاغات حسب الفئة"
+
+#: src/hope_live/web/chart_metadata.py:866
+#, fuzzy
+#| msgid ""
+#| "The chart shows the top 10 categories. Not specified means the category "
+#| "was blank."
+msgid ""
+"Top 10 categories are shown. Not specified means the category was blank."
+msgstr ""
+"يعرض الرسم البياني أعلى 10 فئات. وتعني عبارة «غير محدد» أن الفئة كانت فارغة."
+
+#: src/hope_live/web/chart_metadata.py:869
+#, fuzzy
+#| msgid ""
+#| "Counts tickets by the category value for the selected period and country."
+msgid "Count tickets by subcategory for categories that define one."
+msgstr "يحسب البلاغات حسب قيمة الفئة للفترة والبلد المحددين."
+
+#: src/hope_live/web/chart_metadata.py:871
+msgid ""
+"Payment Verification, feedback, referral, system-flagging and beneficiary "
+"categories have no subcategory."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:875
+msgid "Stack closed/resolved and open/active tickets by country."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:876
+#, fuzzy
+#| msgid ""
+#| "Uses the same status split as the reconciliation timeline, stacked by "
+#| "country."
+msgid "Uses the same ticket base as the grievance timeline."
+msgstr ""
+"يستخدم نفس تقسيم الحالات المعتمد في الخط الزمني للتسوية، مجمّعاً حسب البلد."
+
+#: src/hope_live/web/chart_metadata.py:879
+msgid ""
+"Count indicators with weighted status Caution, Warning or Critical under the "
+"active filters."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:880
+#, fuzzy
+#| msgid "Counts of indicators, not summed affected records"
+msgid "This counts indicators, not affected people, payments or plans."
 msgstr "عدد المؤشرات، وليس مجموع السجلات المتأثرة"
 
-msgid "Indicators"
-msgstr "المؤشرات"
-
-msgid "Flagged indicators"
-msgstr "المؤشرات المبلّغ عنها"
-
-msgid "Register"
-msgstr "السجل"
-
-msgid "Status"
-msgstr "الحالة"
-
-msgid "Weighted %"
-msgstr "% مرجحة"
-
-msgid "Issues / denominator"
-msgstr "الحالات / المقام"
-
-msgid "Threshold"
-msgstr "الحد"
-
-msgid "Recommended action"
-msgstr "الإجراء الموصى به"
-
-msgid "No flagged operational risks"
-msgstr "لا توجد مخاطر تشغيلية مبلّغ عنها"
-
+#: src/hope_live/web/chart_metadata.py:883
 msgid ""
-"All indicators with data are within normal tolerances for the selected "
-"filters. Indicators without data are shown in the status distribution."
+"Count indicators whose weighted status is Critical under the active filters."
 msgstr ""
-"جميع المؤشرات التي لديها بيانات ضمن الحدود الطبيعية للفلاتر المحددة. تظهر "
-"المؤشرات التي لا تحتوي على بيانات في توزيع الحالة."
 
-msgid "Small sample"
-msgstr "عينة صغيرة"
+#: src/hope_live/web/chart_metadata.py:884
+#, fuzzy
+#| msgid "Counts of indicators, not summed affected records"
+msgid "Critical indicator count, not the sum of affected records."
+msgstr "عدد المؤشرات، وليس مجموع السجلات المتأثرة"
 
-msgid "Count bands are used when the denominator is below 30"
-msgstr "تُستخدم نطاقات العد عندما يكون المقام أقل من 30"
+#: src/hope_live/web/chart_metadata.py:887
+msgid ""
+"Indicator-specific bands; count bands below 30; No data when the denominator "
+"is zero."
+msgstr ""
 
-msgid "indicators"
-msgstr "مؤشرات"
+#: src/hope_live/web/chart_metadata.py:888
+msgid ""
+"Normal means a positive denominator with zero issues; No data means no "
+"usable denominator."
+msgstr ""
 
-msgid "Action"
-msgstr "إجراء"
+#: src/hope_live/web/chart_metadata.py:891
+msgid "Count indicators by weighted status in each module."
+msgstr ""
 
-msgid "indicators flagged"
-msgstr "مؤشرات مبلّغ عنها"
+#: src/hope_live/web/chart_metadata.py:892
+msgid ""
+"Click a module to narrow the operational cards; percentages are of "
+"indicators, not records."
+msgstr ""
 
-msgid "flagged"
-msgstr "مبلّغ عنها"
+#: src/hope_live/web/chart_metadata.py:895
+msgid "Count distinct flagged risk codes by date for the active filters."
+msgstr ""
 
-msgid "normal or no data"
-msgstr "طبيعية أو بدون بيانات"
+#: src/hope_live/web/chart_metadata.py:896
+msgid "Shows when flags were reported, not when the underlying issue began."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:900
+msgid ""
+"One row per risk code × country × programme; sum numerator and denominator, "
+"recalculate the weighted percentage and status, and show threshold and "
+"recommended action."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:903
+msgid "Respects the active country, programme, category and module filters."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:907
+msgid ""
+"Sum numerator and denominator by risk code; recalculate weighted percentage "
+"and status; group by module."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:912
+msgid ""
+"Filter by programme cohort: STANDARD = Household, SOCIAL = Social Worker."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:913
+msgid ""
+"The cohort filter applies to reconciliation, verification and delivery-"
+"success views."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:917
+msgid ""
+"SOCIAL if any linked programme is social; otherwise STANDARD if any linked "
+"programme is household; otherwise UNSPECIFIED."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:920
+msgid ""
+"Each ticket is assigned to one cohort only, so totals across cohorts add up "
+"to All."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:924
+msgid ""
+"Sum female and male age-band household counters, using KAB values when "
+"available and legacy composition otherwise."
+msgstr ""
+
+#: src/hope_live/web/chart_metadata.py:928
+msgid ""
+"Counts may not sum to total individuals where composition is missing. This "
+"is period reach and respects the country and Payee Type filters."
+msgstr ""
+
+#, python-format
+#~ msgid "Copyright © %(year)s - All rights reserved by UNICEF - %(version)s"
+#~ msgstr "حقوق النشر © %(year)s - جميع الحقوق محفوظة لليونيسف - %(version)s"
+
+#~ msgid "Information"
+#~ msgstr "معلومات"
+
+#~ msgid "Method"
+#~ msgstr "المنهجية"
+
+#~ msgid "Payments that have been reconciled."
+#~ msgstr "المدفوعات التي تمت تسويتها."
+
+#~ msgid "HOPE payments"
+#~ msgstr "مدفوعات نظام HOPE"
+
+#~ msgid "Count of payments with reconciled status."
+#~ msgstr "عدد المدفوعات ذات حالة التسوية المكتملة."
+
+#~ msgid "Count of payments still awaiting reconciliation."
+#~ msgstr "عدد المدفوعات التي لا تزال بانتظار التسوية."
+
+#~ msgid "Share of payments reconciled."
+#~ msgstr "نسبة المدفوعات التي تمت تسويتها."
+
+#~ msgid "Reconciled payments divided by total payments."
+#~ msgstr "المدفوعات المسوّاة مقسومة على إجمالي المدفوعات."
+
+#~ msgid "Cash paid out to beneficiaries in USD."
+#~ msgstr "المبالغ النقدية المدفوعة للمستفيدين بالدولار الأمريكي."
+
+#~ msgid "Number of Payment Records"
+#~ msgstr "عدد سجلات الدفع"
+
+#~ msgid ""
+#~ "Count of payment records under the active metric, cohort and filters — "
+#~ "not payment plans, unique recipients, or only completed payments."
+#~ msgstr ""
+#~ "عدد سجلات الدفع ضمن المؤشر النشط والفئة والمرشحات المحددة — وليس خطط "
+#~ "الدفع أو المستفيدين الفريدين أو المدفوعات المكتملة فقط."
+
+#~ msgid "Amount not yet paid."
+#~ msgstr "المبالغ التي لم تُدفع بعد."
+
+#~ msgid ""
+#~ "Sum of entitlement (USD) for payments still in pending statuses: SENT TO "
+#~ "PAYMENT GATEWAY, SENT TO FSP and PENDING."
+#~ msgstr ""
+#~ "مجموع مبالغ الاستحقاق (بالدولار الأمريكي) للمدفوعات التي لا تزال في حالات "
+#~ "معلقة: أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات المالية، وقيد "
+#~ "الانتظار."
+
+#~ msgid "From payments in the pipeline through to reconciled payments."
+#~ msgstr "من المدفوعات قيد المعالجة وصولاً إلى المدفوعات المسوّاة."
+
+#~ msgid "Number of individuals reached."
+#~ msgstr "عدد الأفراد المستفيدين."
+
+#~ msgid "HOPE demographics"
+#~ msgstr "البيانات الديموغرافية في HOPE"
+
+#~ msgid "Number of households reached."
+#~ msgstr "عدد الأسر المستفيدة."
+
+#~ msgid ""
+#~ "Note: children and PWD figures rely on recorded household composition."
+#~ msgstr ""
+#~ "ملاحظة: تعتمد أرقام الأطفال والأشخاص ذوي الإعاقة على التركيبة المسجلة "
+#~ "للأسر."
+
+#~ msgid "Sum of ticket_count."
+#~ msgstr "مجموع عدد البلاغات (ticket_count)."
+
+#~ msgid "Children Reached"
+#~ msgstr "الأطفال المستفيدون"
+
+#~ msgid "HOPE reach"
+#~ msgstr "التغطية عبر HOPE"
+
+#~ msgid "Families Reached"
+#~ msgstr "الأسر المستفيدة"
+
+#~ msgid "Individuals Reached"
+#~ msgstr "الأفراد المستفيدون"
+
+#~ msgid "People reached"
+#~ msgstr "الأشخاص المستفيدون"
+
+#~ msgid "Social Workers Reached"
+#~ msgstr "الأخصائيون الاجتماعيون المستفيدون"
+
+#~ msgid "Frontline workforce assisted"
+#~ msgstr "العاملون في الخطوط الأمامية الذين تمت مساعدتهم"
+
+#~ msgid "Cash Delivered (USD)"
+#~ msgstr "المبالغ النقدية المسلّمة (دولار أمريكي)"
+
+#~ msgid "Responsible data"
+#~ msgstr "الإدارة المسؤولة للبيانات"
+
+#~ msgid "Total risk items"
+#~ msgstr "إجمالي عناصر المخاطر"
+
+#~ msgid "Across all operational modules"
+#~ msgstr "عبر جميع الوحدات التشغيلية"
+
+#~ msgid "Total count of operational risk issues across all active modules."
+#~ msgstr "العدد الإجمالي لمشكلات المخاطر التشغيلية عبر جميع الوحدات النشطة."
+
+#~ msgid "HOPE"
+#~ msgstr "HOPE"
+
+#~ msgid "Critical risks"
+#~ msgstr "المخاطر الحرجة"
+
+#~ msgid "Requires immediate action"
+#~ msgstr "تتطلب إجراءً فورياً"
+
+#~ msgid "Risks at or above the 150% threshold requiring immediate action."
+#~ msgstr "المخاطر التي تبلغ عتبة 150% أو تتجاوزها وتتطلب إجراءً فورياً."
+
+#~ msgid "Daily volume"
+#~ msgstr "الحجم اليومي"
+
+#~ msgid "Severity"
+#~ msgstr "الخطورة"
+
+#, python-format
+#~ msgid "%%"
+#~ msgstr "%%"
+
+#~ msgid ""
+#~ "Payment pipeline from total payment volume through delivered to "
+#~ "reconciled."
+#~ msgstr ""
+#~ "مسار معالجة المدفوعات من إجمالي حجم المدفوعات مروراً بالمسلّمة وصولاً إلى "
+#~ "المسوّاة."
+
+#~ msgid ""
+#~ "In pipeline is the total payment volume for the active metric — the "
+#~ "funnel's starting population, not only pending payments. Delivered counts "
+#~ "Distribution Successful, Partially Distributed and Transaction "
+#~ "Successful. Reconciled is delivered multiplied by the reconciliation rate "
+#~ "from the completion dataset for the same period and cohort."
+#~ msgstr ""
+#~ "يمثل «قيد المعالجة» إجمالي حجم المدفوعات للمؤشر النشط — أي الفئة "
+#~ "الابتدائية للمسار وليس المدفوعات المعلقة فقط. وتحسب «تم التسليم» الحالات: "
+#~ "التوزيع ناجح، موزع جزئياً، والمعاملة ناجحة. أما «المسوّاة» فهي المسلّمة "
+#~ "مضروبة في معدل التسوية من مجموعة بيانات الإنجاز لنفس الفترة والفئة."
+
+#~ msgid ""
+#~ "Pending in pipeline is shown below the chart as a subset of in-pipeline, "
+#~ "not as a separate failure stage."
+#~ msgstr ""
+#~ "يُعرض «معلق قيد المعالجة» أسفل الرسم البياني كمجموعة فرعية من «قيد "
+#~ "المعالجة»، وليس كمرحلة فشل منفصلة."
+
+#~ msgid ""
+#~ "All countries with financial data in the period are shown. Outstanding by "
+#~ "country is shown beside it."
+#~ msgstr ""
+#~ "تُعرض جميع البلدان التي تتوفر لها بيانات مالية في الفترة المحددة. وتُعرض "
+#~ "المبالغ المعلقة حسب البلد بجانبها."
+
+#~ msgid ""
+#~ "Sums the entitlement quantity in USD for payments still in pending "
+#~ "statuses (SENT TO PAYMENT GATEWAY, SENT TO FSP, PENDING), grouped by "
+#~ "country. Payments in successful statuses have already been paid and are "
+#~ "excluded."
+#~ msgstr ""
+#~ "يجمع كمية الاستحقاق بالدولار الأمريكي للمدفوعات التي لا تزال في حالات "
+#~ "معلقة (أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات المالية، قيد "
+#~ "الانتظار)، مجمّعة حسب البلد. أما المدفوعات في الحالات الناجحة فقد دُفعت "
+#~ "بالفعل وتُستبعد."
+
+#~ msgid ""
+#~ "A household counts once per period when it has a qualifying payment. "
+#~ "Individuals, children and persons with disabilities come from the "
+#~ "household's recorded composition. Date basis: payment delivery date, then "
+#~ "entitlement date, then payment status date. Only accepted, finished or "
+#~ "closed plans are included; failed, removed, conflicted and excluded "
+#~ "payments are excluded."
+#~ msgstr ""
+#~ "تُحتسب الأسرة مرة واحدة لكل فترة عندما يكون لديها دفعة مؤهلة. ويُستمد عدد "
+#~ "الأفراد والأطفال والأشخاص ذوي الإعاقة من تركيبة الأسرة المسجلة. أساس "
+#~ "التاريخ: تاريخ تسليم الدفعة، ثم تاريخ الاستحقاق، ثم تاريخ حالة الدفعة. "
+#~ "تُدرج فقط الخطط المقبولة أو المنتهية أو المغلقة؛ وتُستبعد المدفوعات الفاشلة "
+#~ "والمحذوفة والمتعارضة والمستبعدة."
+
+#~ msgid ""
+#~ "Children and PWD figures rely on recorded household fields, so missing "
+#~ "composition or dates of birth understate the totals."
+#~ msgstr ""
+#~ "تعتمد أرقام الأطفال والأشخاص ذوي الإعاقة على حقول الأسرة المسجلة، لذا فإن "
+#~ "نقص بيانات تركيبة الأسرة أو تواريخ الميلاد يقلل الإجماليات عن الواقع."
+
+#~ msgid ""
+#~ "Sums each household's recorded children count (the household composition "
+#~ "count where available, otherwise the beneficiary-recorded children "
+#~ "count). Households with no recorded count contribute zero."
+#~ msgstr ""
+#~ "يجمع عدد الأطفال المسجل لكل أسرة (عدد الأطفال في تركيبة الأسرة عند توفره، "
+#~ "وإلا عدد الأطفال المسجل لدى المستفيد). وتسهم الأسر التي لا يوجد لها عدد "
+#~ "مسجل بقيمة صفر."
+
+#~ msgid ""
+#~ "Where household composition has not been recalculated or children's dates "
+#~ "of birth are missing, the figure is understated. An improved estimate "
+#~ "based on household members is being added to the feed."
+#~ msgstr ""
+#~ "حيثما لم تُعد حساب تركيبة الأسرة أو كانت تواريخ ميلاد الأطفال مفقودة، يكون "
+#~ "الرقم أقل من الواقع. وتجري إضافة تقدير محسّن يستند إلى أفراد الأسرة إلى "
+#~ "تغذية البيانات."
+
+#~ msgid "Reconciled and still-open payments or amount over time."
+#~ msgstr "المدفوعات المسوّاة والتي لا تزال مفتوحة أو مبالغها عبر الوقت."
+
+#~ msgid ""
+#~ "Reconciled includes Sent to Payment Gateway, Sent to FSP, Distribution "
+#~ "Successful, Partially Distributed and Transaction Successful. All other "
+#~ "non-failed statuses are Pending Reconciliation. Only payments in "
+#~ "accepted, finished or closed plans are included; failed, removed and "
+#~ "conflicted payments are excluded. USD is entitlement USD."
+#~ msgstr ""
+#~ "تشمل فئة «المسوّاة» الحالات: أُرسلت إلى بوابة الدفع، أُرسلت إلى مقدم الخدمات "
+#~ "المالية، التوزيع ناجح، موزع جزئياً، والمعاملة ناجحة. أما جميع الحالات "
+#~ "الأخرى غير الفاشلة فتُعد «قيد التسوية». تُدرج فقط المدفوعات ضمن الخطط "
+#~ "المقبولة أو المنتهية أو المغلقة؛ وتُستبعد المدفوعات الفاشلة والمحذوفة "
+#~ "والمتعارضة. المبلغ بالدولار الأمريكي هو مبلغ الاستحقاق."
+
+#~ msgid ""
+#~ "Reconciled is green and Pending Reconciliation is amber across the "
+#~ "timeline and country charts. The status mapping is applied when the "
+#~ "report rows are loaded; Pending Reconciliation includes pending and other "
+#~ "non-reconciled statuses."
+#~ msgstr ""
+#~ "يُعرض «المسوّاة» باللون الأخضر و«قيد التسوية» باللون الكهرماني عبر رسوم "
+#~ "الخط الزمني والبلدان. ويُطبَّق ربط الحالات عند تحميل صفوف التقرير؛ وتشمل "
+#~ "«قيد التسوية» الحالات المعلقة وغيرها من الحالات غير المسوّاة."
+
+#~ msgid "Reconciled and still-open payments by country."
+#~ msgstr "المدفوعات المسوّاة والتي لا تزال مفتوحة حسب البلد."
+
+#~ msgid ""
+#~ "Uses the same completion base as the reconciliation timeline, grouped by "
+#~ "business area country. Each bar is the stacked total of reconciled and "
+#~ "still-open values for the active metric."
+#~ msgstr ""
+#~ "يستخدم نفس قاعدة بيانات الإنجاز المستخدمة في الخط الزمني للتسوية، مجمّعة "
+#~ "حسب بلد منطقة العمل. ويمثل كل عمود المجموع المتراكم للقيم المسوّاة "
+#~ "والمفتوحة للمؤشر النشط."
+
+#, fuzzy, python-format
+#~| msgid ""
+#~| "All countries with completion data are shown. Absolute values is the "
+#~| "default; 100% share shows each country's reconciled and pending split as "
+#~| "percentages."
+#~ msgid ""
+#~ "All countries with completion data are shown. Absolute values is the "
+#~ "default; 100% share shows each country's reconciled and pending split as "
+#~ "percentages."
+#~ msgstr ""
+#~ "تُعرض جميع البلدان التي تتوفر لها بيانات إنجاز. «القيم المطلقة» هي العرض "
+#~ "الافتراضي؛ بينما يعرض خيار النسب المئوية (100%) توزيع المدفوعات المسوّاة "
+#~ "والمعلقة لكل بلد كنسب مئوية."
+
+#~ msgid ""
+#~ "Reconciliation rate is reconciled divided by reconciled plus pending "
+#~ "reconciliation in the completion feed. Delivery success rate is "
+#~ "successful statuses divided by successful plus pending statuses in the "
+#~ "financial feed. Only countries present in both feeds are shown."
+#~ msgstr ""
+#~ "يُحسب معدل التسوية بقسمة المدفوعات المسوّاة على مجموع المسوّاة وقيد التسوية "
+#~ "في تغذية بيانات الإنجاز. ويُحسب معدل نجاح التسليم بقسمة الحالات الناجحة "
+#~ "على مجموع الحالات الناجحة والمعلقة في التغذية المالية. وتُعرض فقط البلدان "
+#~ "الموجودة في كلتا التغذيتين."
+
+#~ msgid ""
+#~ "All countries with tickets in the period are shown; long country names "
+#~ "wrap on the axis."
+#~ msgstr ""
+#~ "تُعرض جميع البلدان التي لديها بلاغات في الفترة المحددة؛ وتلتف أسماء "
+#~ "البلدان الطويلة على المحور."
+
+#~ msgid "Formula"
+#~ msgstr "الصيغة"
+
+#~ msgid "How to read"
+#~ msgstr "كيفية القراءة"
+
+#~ msgid "How each metric on this page is calculated."
+#~ msgstr "كيفية حساب كل مؤشر في هذه الصفحة."
+
+#~ msgid "How calculated"
+#~ msgstr "كيفية الحساب"
+
+#~ msgid "In scope"
+#~ msgstr "ضمن النطاق"
+
+#~ msgid "Other statuses"
+#~ msgstr "حالات أخرى"
+
+#~ msgid "Awaiting reconciliation"
+#~ msgstr "بانتظار المطابقة"
+
+#~ msgid "Total payment volume = Delivered + Outstanding + Other statuses."
+#~ msgstr "إجمالي حجم المدفوعات = تم التسليم + معلّق + حالات أخرى."
+
+#~ msgid ""
+#~ "Delivered = Total amount paid card. Outstanding = Outstanding payments "
+#~ "card."
+#~ msgstr ""
+#~ "تم التسليم = بطاقة «إجمالي المبالغ المدفوعة». معلّق = بطاقة «المدفوعات "
+#~ "المعلقة»."
+
+#~ msgid ""
+#~ "Estimated reconciled = Delivered × reconciliation rate. Awaiting "
+#~ "reconciliation = Delivered − estimated reconciled."
+#~ msgstr ""
+#~ "المطابقة التقديرية = تم التسليم × معدل المطابقة. بانتظار المطابقة = تم "
+#~ "التسليم − المطابقة التقديرية."
+
+#~ msgid ""
+#~ "Delivered and Outstanding are the actual payment-status segments. In "
+#~ "Amount (USD), they match the Total amount paid and Outstanding payments "
+#~ "cards."
+#~ msgstr ""
+#~ "«تم التسليم» و«معلّق» هما شريحتان فعليتان من حالة الدفع. في «المبلغ (دولار "
+#~ "أمريكي)»، يتطابقان مع بطاقتي «إجمالي المبالغ المدفوعة» و«المدفوعات "
+#~ "المعلقة»."
+
+#~ msgid "No methodology notes are available for this page."
+#~ msgstr "لا توجد ملاحظات منهجية متاحة لهذه الصفحة."
+
+#~ msgid ""
+#~ "In Amount (USD), Delivered = Total amount paid card and Outstanding = "
+#~ "Outstanding payments card."
+#~ msgstr ""
+#~ "في «المبلغ (دولار أمريكي)»، تم التسليم = بطاقة «إجمالي المبالغ المدفوعة» "
+#~ "و«معلّق» = بطاقة «المدفوعات المعلقة»."
+
+#~ msgid "No flagged operational risks"
+#~ msgstr "لا توجد مخاطر تشغيلية مبلّغ عنها"
+
+#~ msgid ""
+#~ "All indicators with data are within normal tolerances for the selected "
+#~ "filters. Indicators without data are shown in the status distribution."
+#~ msgstr ""
+#~ "جميع المؤشرات التي لديها بيانات ضمن الحدود الطبيعية للفلاتر المحددة. تظهر "
+#~ "المؤشرات التي لا تحتوي على بيانات في توزيع الحالة."
+
+#~ msgid "Small sample"
+#~ msgstr "عينة صغيرة"
+
+#~ msgid "Count bands are used when the denominator is below 30"
+#~ msgstr "تُستخدم نطاقات العد عندما يكون المقام أقل من 30"
+
+#~ msgid "indicators"
+#~ msgstr "مؤشرات"
+
+#~ msgid "Action"
+#~ msgstr "إجراء"
+
+#~ msgid "indicators flagged"
+#~ msgstr "مؤشرات مبلّغ عنها"
+
+#~ msgid "flagged"
+#~ msgstr "مبلّغ عنها"
+
+#~ msgid "normal or no data"
+#~ msgstr "طبيعية أو بدون بيانات"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 08:41+0100\n"
+"POT-Creation-Date: 2026-12-08 09:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,10 +15,13 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:224
-#: src/hope_live/theme/static/js/completion_visuals.js:227
+#: src/hope_live/theme/static/js/completion_visuals.js:293
+#: src/hope_live/theme/static/js/completion_visuals.js:296
+#: src/hope_live/theme/static/js/completion_visuals.js:301
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 #, javascript-format
 msgid "%s out of %s total"
@@ -26,251 +29,274 @@ msgstr "%s из %s всего"
 
 #: src/hope_live/theme/static/js/completion_visuals.js:309
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Partial remainder"
+msgstr "Недоставленный остаток"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:311
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful"
+msgstr "Неуспешно"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:312
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Not delivered"
+msgstr "Не доставлено"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:396
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "payments"
 msgstr "платежи"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:335
-#: src/hope_live/theme/static/js/completion_visuals.js:360
-#: src/hope_live/theme/static/js/completion_visuals.js:449
-#: src/hope_live/theme/static/js/completion_visuals.js:462
-#: src/hope_live/theme/static/js/completion_visuals.js:487
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:451
+#: src/hope_live/theme/static/js/completion_visuals.js:588
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:627
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
-#: src/hope_live/theme/static/js/dashboard_visuals.js:706
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Reconciled"
 msgstr "Сверено"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:335
-#: src/hope_live/theme/static/js/completion_visuals.js:368
-#: src/hope_live/theme/static/js/completion_visuals.js:450
-#: src/hope_live/theme/static/js/completion_visuals.js:462
-#: src/hope_live/theme/static/js/completion_visuals.js:496
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:459
+#: src/hope_live/theme/static/js/completion_visuals.js:589
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:636
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation"
 msgstr "Ожидают сверки"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:451
-#: src/hope_live/theme/static/js/completion_visuals.js:456
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:467
+#: src/hope_live/theme/static/js/completion_visuals.js:590
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:645
+#: src/hope_live/theme/static/js/completion_visuals.js:926
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery"
+msgstr "Неуспешная доставка"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:498
+#: src/hope_live/theme/static/js/completion_visuals.js:729
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/dashboard_visuals.js:495
+#: src/hope_live/theme/static/js/dashboard_visuals.js:648
+#: src/hope_live/theme/static/js/dashboard_visuals.js:667
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:264
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+#: src/hope_live/theme/static/js/grievance_visuals.js:621
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Other"
+msgstr "Прочее"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:591
+#: src/hope_live/theme/static/js/completion_visuals.js:596
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:417
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Total"
 msgstr "Всего"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:574
+#: src/hope_live/theme/static/js/completion_visuals.js:750
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "No country has both completion and financial data for this period."
-msgstr ""
-"Нет стран с данными о завершении и финансовыми данными за этот период."
+msgstr "Нет стран с данными о завершении и финансовыми данными за этот период."
 
-#: src/hope_live/theme/static/js/completion_visuals.js:593
-#: src/hope_live/theme/static/js/completion_visuals.js:600
-#: src/hope_live/theme/static/js/completion_visuals.js:628
+#: src/hope_live/theme/static/js/completion_visuals.js:769
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:804
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation rate"
 msgstr "Уровень сверки"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:595
-#: src/hope_live/theme/static/js/completion_visuals.js:600
-#: src/hope_live/theme/static/js/completion_visuals.js:658
+#: src/hope_live/theme/static/js/completion_visuals.js:771
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:834
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Delivery success rate"
 msgstr "Уровень успешной доставки"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:648
+#: src/hope_live/theme/static/js/completion_visuals.js:824
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "80% reference"
 msgstr "Ориентир 80%"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:737
+#: src/hope_live/theme/static/js/completion_visuals.js:918
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled amount (USD)"
 msgstr "Сверенная сумма (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:738
+#: src/hope_live/theme/static/js/completion_visuals.js:919
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation amount (USD)"
 msgstr "Сумма, ожидающая сверки (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:739
+#: src/hope_live/theme/static/js/completion_visuals.js:920
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery (USD)"
+msgstr "Неуспешная доставка (USD)"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:921
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline (USD)"
 msgstr "Хронология сверки (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:740
+#: src/hope_live/theme/static/js/completion_visuals.js:922
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country (USD)"
 msgstr "Статус сверки по странам (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:742
+#: src/hope_live/theme/static/js/completion_visuals.js:924
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled payments"
 msgstr "Сверенные платежи"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:743
+#: src/hope_live/theme/static/js/completion_visuals.js:925
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation payments"
 msgstr "Платежи, ожидающие сверки"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:744
+#: src/hope_live/theme/static/js/completion_visuals.js:927
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline"
 msgstr "Хронология сверки"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:745
+#: src/hope_live/theme/static/js/completion_visuals.js:928
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country"
 msgstr "Статус сверки по странам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:59
+#: src/hope_live/theme/static/js/dashboard_visuals.js:67
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Middle East and North Africa (MENA)"
 msgstr "Ближний Восток и Северная Африка (MENA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:60
+#: src/hope_live/theme/static/js/dashboard_visuals.js:68
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Eastern and Southern Africa (ESA)"
 msgstr "Восточная и Южная Африка (ESA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:61
+#: src/hope_live/theme/static/js/dashboard_visuals.js:69
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Europe and Central Asia (ECA)"
 msgstr "Европа и Центральная Азия (ECA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:62
+#: src/hope_live/theme/static/js/dashboard_visuals.js:70
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "West and Central Africa (WCA)"
 msgstr "Западная и Центральная Африка (WCA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:63
+#: src/hope_live/theme/static/js/dashboard_visuals.js:71
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Latin America and Caribbean (LAC)"
 msgstr "Латинская Америка и Карибский бассейн (LAC)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:64
+#: src/hope_live/theme/static/js/dashboard_visuals.js:72
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "East Asia and Pacific (EAP)"
 msgstr "Восточная Азия и Тихоокеанский регион (EAP)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:65
+#: src/hope_live/theme/static/js/dashboard_visuals.js:73
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "South Asia (SA)"
 msgstr "Южная Азия (SA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:306
+#: src/hope_live/theme/static/js/dashboard_visuals.js:315
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Spending timeline"
 msgstr "График расходов"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:307
+#: src/hope_live/theme/static/js/dashboard_visuals.js:316
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by sector"
 msgstr "Выплаченные средства по секторам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:308
+#: src/hope_live/theme/static/js/dashboard_visuals.js:317
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by delivery type"
 msgstr "Выплаченные средства по механизмам доставки"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:309
+#: src/hope_live/theme/static/js/dashboard_visuals.js:318
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by region"
 msgstr "Выплаченные средства по регионам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:310
+#: src/hope_live/theme/static/js/dashboard_visuals.js:319
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed (paid) by country"
 msgstr "Выплаченные средства по странам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:311
+#: src/hope_live/theme/static/js/dashboard_visuals.js:320
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by programme"
 msgstr "Выплаченные средства по программам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:312
+#: src/hope_live/theme/static/js/dashboard_visuals.js:321
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by financial service provider (FSP)"
 msgstr "Выплаченные средства по поставщикам финансовых услуг (ПФУ)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:314
+#: src/hope_live/theme/static/js/dashboard_visuals.js:323
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments timeline"
 msgstr "Хронология платежей"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:315
+#: src/hope_live/theme/static/js/dashboard_visuals.js:324
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by sector"
 msgstr "Платежи по секторам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:316
+#: src/hope_live/theme/static/js/dashboard_visuals.js:325
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by delivery type"
 msgstr "Платежи по механизмам доставки"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:317
+#: src/hope_live/theme/static/js/dashboard_visuals.js:326
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by region"
 msgstr "Платежи по регионам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:318
+#: src/hope_live/theme/static/js/dashboard_visuals.js:327
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by country"
 msgstr "Платежи по странам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:319
+#: src/hope_live/theme/static/js/dashboard_visuals.js:328
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by programme"
 msgstr "Платежи по программам"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:320
+#: src/hope_live/theme/static/js/dashboard_visuals.js:329
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by financial service provider (FSP)"
 msgstr "Платежи по поставщикам финансовых услуг (ПФУ)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:346
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Spending"
 msgstr "Расходы"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:346
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments"
 msgstr "Платежи"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:489
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Other"
-msgstr "Прочее"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:704
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "In pipeline"
-msgstr "В обработке"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:705
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Delivered"
-msgstr "Доставлено"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:747
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Pending in pipeline"
-msgstr "Ожидает в обработке"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:780
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-#: src/hope_live/theme/static/js/grievance_visuals.js:712
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Show top 10"
 msgstr "Показать топ-10"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:780
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-#: src/hope_live/theme/static/js/grievance_visuals.js:712
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Show all"
 msgstr "Показать все"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:16
-#: src/hope_live/theme/static/js/demographic_visuals.js:472
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals reached"
 msgstr "Охвачено человек"
@@ -290,79 +316,99 @@ msgstr "Охвачено детей"
 msgid "Persons with disabilities reached"
 msgstr "Охвачено лиц с инвалидностью"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:438
+#: src/hope_live/theme/static/js/demographic_visuals.js:402
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "No age/gender composition data for the selected period."
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:412
+#: src/hope_live/theme/static/js/demographic_visuals.js:415
+#: src/hope_live/theme/static/js/demographic_visuals.js:435
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Female"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:413
+#: src/hope_live/theme/static/js/demographic_visuals.js:416
+#: src/hope_live/theme/static/js/demographic_visuals.js:450
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Male"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:529
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Timeline"
 msgstr "Хронология"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:441
+#: src/hope_live/theme/static/js/demographic_visuals.js:532
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Sector share of"
 msgstr "Доля по секторам:"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:444
+#: src/hope_live/theme/static/js/demographic_visuals.js:535
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Country share of"
 msgstr "Доля по странам:"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:472
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers reached"
 msgstr "Охвачено работников"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:475
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers"
 msgstr "Работники"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:475
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals"
 msgstr "Получатели"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:6
-#: src/hope_live/theme/static/js/grievance_visuals.js:232
+#: src/hope_live/theme/static/js/grievance_visuals.js:241
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "New (Not Assigned)"
 msgstr "Новый (не назначен)"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:7
-#: src/hope_live/theme/static/js/grievance_visuals.js:233
+#: src/hope_live/theme/static/js/grievance_visuals.js:242
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Assigned"
 msgstr "Назначен"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:8
-#: src/hope_live/theme/static/js/grievance_visuals.js:234
+#: src/hope_live/theme/static/js/grievance_visuals.js:243
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "In Progress"
 msgstr "В процессе"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:9
-#: src/hope_live/theme/static/js/grievance_visuals.js:235
+#: src/hope_live/theme/static/js/grievance_visuals.js:244
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "On Hold"
 msgstr "На удержании"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:10
-#: src/hope_live/theme/static/js/grievance_visuals.js:236
+#: src/hope_live/theme/static/js/grievance_visuals.js:245
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "For Approval"
 msgstr "На утверждении"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:11
-#: src/hope_live/theme/static/js/grievance_visuals.js:237
-#: src/hope_live/theme/static/js/grievance_visuals.js:282
-#: src/hope_live/theme/static/js/grievance_visuals.js:302
-#: src/hope_live/theme/static/js/grievance_visuals.js:656
-#: src/hope_live/theme/static/js/grievance_visuals.js:676
+#: src/hope_live/theme/static/js/grievance_visuals.js:246
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:315
+#: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:704
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Closed"
 msgstr "Закрыт"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:15
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
-#: src/hope_live/theme/static/js/risk_visuals.js:47
+#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:84
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment Verification"
 msgstr "Верификация платежа"
@@ -566,33 +612,33 @@ msgstr "Сходство биометрических данных"
 msgid "Update Delegate"
 msgstr "Обновить представителя"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:238
-#: src/hope_live/theme/static/js/grievance_visuals.js:830
+#: src/hope_live/theme/static/js/grievance_visuals.js:247
+#: src/hope_live/theme/static/js/grievance_visuals.js:861
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Not specified"
 msgstr "Не указано"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:276
-#: src/hope_live/theme/static/js/grievance_visuals.js:648
+#: src/hope_live/theme/static/js/grievance_visuals.js:289
+#: src/hope_live/theme/static/js/grievance_visuals.js:676
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "tickets"
 msgstr "обращений"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:282
-#: src/hope_live/theme/static/js/grievance_visuals.js:318
-#: src/hope_live/theme/static/js/grievance_visuals.js:656
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:331
 #: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:712
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Open & Active"
 msgstr "Открыто и активно"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:384
-#: src/hope_live/theme/static/js/grievance_visuals.js:422
+#: src/hope_live/theme/static/js/grievance_visuals.js:398
+#: src/hope_live/theme/static/js/grievance_visuals.js:436
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "days"
 msgstr "дней"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:385
+#: src/hope_live/theme/static/js/grievance_visuals.js:399
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "closed tickets"
 msgstr "закрытых обращений"
@@ -617,63 +663,68 @@ msgstr "Внимание"
 msgid "Normal"
 msgstr "Норма"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:12
-#: src/hope_live/theme/static/js/risk_visuals.js:190
-#: src/hope_live/theme/static/js/risk_visuals.js:312
+#: src/hope_live/theme/static/js/risk_visuals.js:10
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No data"
+msgstr ""
+
+#: src/hope_live/theme/static/js/risk_visuals.js:13
+#: src/hope_live/theme/static/js/risk_visuals.js:419
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Increasing"
 msgstr "Рост"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:13
-#: src/hope_live/theme/static/js/risk_visuals.js:193
-#: src/hope_live/theme/static/js/risk_visuals.js:314
+#: src/hope_live/theme/static/js/risk_visuals.js:14
+#: src/hope_live/theme/static/js/risk_visuals.js:422
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Decreasing"
 msgstr "Снижение"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:14
-#: src/hope_live/theme/static/js/risk_visuals.js:195
+#: src/hope_live/theme/static/js/risk_visuals.js:15
+#: src/hope_live/theme/static/js/risk_visuals.js:424
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Neutral"
 msgstr "Без изменений"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:19
-#: src/hope_live/theme/static/js/risk_visuals.js:26
+#: src/hope_live/theme/static/js/risk_visuals.js:24
+#: src/hope_live/theme/static/js/risk_visuals.js:30
+#: src/hope_live/theme/static/js/risk_visuals.js:72
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment Operations"
 msgstr "Платежные операции"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:20
-#: src/hope_live/theme/static/js/risk_visuals.js:27
+#: src/hope_live/theme/static/js/risk_visuals.js:25
+#: src/hope_live/theme/static/js/risk_visuals.js:31
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment, Reconciliation & Verification bottlenecks"
 msgstr "Узкие места в платежах, сверке и верификации"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:33
+#: src/hope_live/theme/static/js/risk_visuals.js:36
+#: src/hope_live/theme/static/js/risk_visuals.js:90
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Registration & Population"
 msgstr "Регистрация и данные о населении"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:34
+#: src/hope_live/theme/static/js/risk_visuals.js:37
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "KYC, Identity documents & Geographic verification"
 msgstr ""
 "Проверка получателей (KYC), документы, удостоверяющие личность, и "
 "географическая верификация"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:40
+#: src/hope_live/theme/static/js/risk_visuals.js:42
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Deduplication & Adjudication"
 msgstr "Дедупликация и урегулирование совпадений"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:41
+#: src/hope_live/theme/static/js/risk_visuals.js:43
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Biometric, Needs-Adjudication & Cross-channel duplicate issues"
 msgstr ""
 "Биометрические дубликаты, случаи, требующие рассмотрения, и межканальные "
 "совпадения"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:49
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "PVP execution, overdue tickets & high failure rates"
 msgstr ""
@@ -681,168 +732,109 @@ msgstr ""
 "доля ошибок"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:54
-#: src/hope_live/theme/static/js/risk_visuals.js:61
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+#: src/hope_live/theme/static/js/risk_visuals.js:96
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Grievances & Safeguarding"
 msgstr "Обращения и защита от эксплуатации и надругательств"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:55
-#: src/hope_live/theme/static/js/risk_visuals.js:62
+#: src/hope_live/theme/static/js/risk_visuals.js:61
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Sensitive complaints, zero-reporting & FSP concentrations"
 msgstr "Конфиденциальные жалобы, отсутствие отчетов и концентрация ПФУ"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:68
+#: src/hope_live/theme/static/js/risk_visuals.js:66
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Targeting & Eligibility"
 msgstr "Адресность и критерии отбора"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:69
+#: src/hope_live/theme/static/js/risk_visuals.js:67
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Vulnerability criteria & payment readiness anomalies"
 msgstr "Аномалии критериев уязвимости и готовности к выплатам"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:190
+#: src/hope_live/theme/static/js/risk_visuals.js:73
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Up"
-msgstr "Рост"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:193
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Down"
-msgstr "Снижение"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:195
-#: src/hope_live/theme/static/js/risk_visuals.js:310
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Stable"
-msgstr "Стабильно"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:209
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "modules"
-msgstr "модулей"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:213
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No active module issues"
-msgstr "Нет активных проблем по модулям"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:272
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No Operational Risk Anomalies"
-msgstr "Операционных рисков и аномалий не выявлено"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:273
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid ""
-"All operational thresholds are within normal tolerances for the selected "
-"filters."
-msgstr ""
-"Все операционные показатели находятся в пределах нормы для выбранных "
-"фильтров."
-
-#: src/hope_live/theme/static/js/risk_visuals.js:289
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Operational metrics and bottlenecks"
-msgstr "Операционные показатели и узкие места"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:317
-#: src/hope_live/theme/static/js/risk_visuals.js:401
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "issues"
-msgstr "проблем"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:350
-#: src/hope_live/theme/static/js/risk_visuals.js:426
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Issues"
-msgstr "Проблемы"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:411
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Download PNG"
-msgstr "Скачать PNG"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:577
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No matching results"
-msgstr "Совпадений не найдено"
-
-msgid "Not delivered"
-msgstr "Не доставлено"
-
-msgid "Partial remainder"
-msgstr "Недоставленный остаток"
-
-msgid "Unsuccessful"
-msgstr "Неуспешно"
-
-msgid "Unsuccessful delivery"
-msgstr "Неуспешная доставка"
-
-msgid "Unsuccessful delivery (USD)"
-msgstr "Неуспешная доставка (USD)"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:40
-msgid "Payment Reconciliation"
-msgstr "Сверка платежей"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:46
 msgid "Fund commitments, needs adjudication and payment readiness"
 msgstr ""
 "Обязательства по финансированию, урегулирование потребностей и готовность к "
 "платежам"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:53
+#: src/hope_live/theme/static/js/risk_visuals.js:78
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Payment Reconciliation"
+msgstr "Сверка платежей"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:79
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Unreconciled amounts and reconciliation performance"
 msgstr "Несверенные суммы и эффективность сверки"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:60
+#: src/hope_live/theme/static/js/risk_visuals.js:85
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Verification coverage and overdue tickets"
 msgstr "Охват верификации и просроченные заявки"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:67
+#: src/hope_live/theme/static/js/risk_visuals.js:91
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Minimum identity data completeness"
 msgstr "Полнота минимальных идентификационных данных"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:74
+#: src/hope_live/theme/static/js/risk_visuals.js:97
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Grievance reporting and safeguarding signals"
 msgstr "Сообщения об обращениях и сигналы защиты"
 
-msgid "Risk distribution by status"
-msgstr "Распределение рисков по статусу"
+#: src/hope_live/theme/static/js/risk_visuals.js:383
+#: src/hope_live/theme/static/js/risk_visuals.js:487
+#: src/hope_live/theme/static/js/risk_visuals.js:590
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "indicators"
+msgstr "показатели"
 
-msgid "Counts of indicators, not summed affected records"
-msgstr "Количество показателей, а не сумма затронутых записей"
+#: src/hope_live/theme/static/js/risk_visuals.js:419
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Up"
+msgstr "Рост"
 
-msgid "Indicators"
-msgstr "Показатели"
+#: src/hope_live/theme/static/js/risk_visuals.js:422
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Down"
+msgstr "Снижение"
 
-msgid "Flagged indicators"
-msgstr "Отмеченные показатели"
+#: src/hope_live/theme/static/js/risk_visuals.js:424
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Stable"
+msgstr "Стабильно"
 
-msgid "Register"
-msgstr "Реестр"
+#: src/hope_live/theme/static/js/risk_visuals.js:444
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "modules"
+msgstr "модулей"
 
-msgid "Status"
-msgstr "Статус"
+#: src/hope_live/theme/static/js/risk_visuals.js:448
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No active module issues"
+msgstr "Нет активных проблем по модулям"
 
-msgid "Weighted %"
-msgstr "% с учетом веса"
+#: src/hope_live/theme/static/js/risk_visuals.js:493
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "flagged"
+msgstr "отмечено"
 
-msgid "Issues / denominator"
-msgstr "Случаи / знаменатель"
+#: src/hope_live/theme/static/js/risk_visuals.js:493
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "normal or no data"
+msgstr "нормальные или без данных"
 
-msgid "Threshold"
-msgstr "Порог"
-
-msgid "Recommended action"
-msgstr "Рекомендуемое действие"
-
+#: src/hope_live/theme/static/js/risk_visuals.js:522
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No flagged operational risks"
 msgstr "Нет отмеченных операционных рисков"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:523
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid ""
 "All indicators with data are within normal tolerances for the selected "
 "filters. Indicators without data are shown in the status distribution."
@@ -850,23 +842,100 @@ msgstr ""
 "Все показатели с данными находятся в пределах нормы для выбранных фильтров. "
 "Показатели без данных отображаются в распределении по статусу."
 
-msgid "Small sample"
-msgstr "Малая выборка"
+#: src/hope_live/theme/static/js/risk_visuals.js:538
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Operational metrics and bottlenecks"
+msgstr "Операционные показатели и узкие места"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:545
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "issues"
+msgstr "проблем"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Count bands are used when the denominator is below 30"
 msgstr "Диапазоны по количеству используются, когда знаменатель меньше 30"
 
-msgid "indicators"
-msgstr "показатели"
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Small sample"
+msgstr "Малая выборка"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:573
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Threshold"
+msgstr "Порог"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:574
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Action"
 msgstr "Действие"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:667
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "indicators flagged"
 msgstr "отмеченных показателей"
 
-msgid "flagged"
-msgstr "отмечено"
+#: src/hope_live/theme/static/js/risk_visuals.js:677
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Download PNG"
+msgstr "Скачать PNG"
 
-msgid "normal or no data"
-msgstr "нормальные или без данных"
+#: src/hope_live/theme/static/js/risk_visuals.js:692
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Indicators"
+msgstr "Показатели"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:853
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No matching results"
+msgstr "Совпадений не найдено"
+
+#~ msgid "In pipeline"
+#~ msgstr "В обработке"
+
+#~ msgid "Delivered"
+#~ msgstr "Доставлено"
+
+#~ msgid "Pending in pipeline"
+#~ msgstr "Ожидает в обработке"
+
+#~ msgid "No Operational Risk Anomalies"
+#~ msgstr "Операционных рисков и аномалий не выявлено"
+
+#~ msgid ""
+#~ "All operational thresholds are within normal tolerances for the selected "
+#~ "filters."
+#~ msgstr ""
+#~ "Все операционные показатели находятся в пределах нормы для выбранных "
+#~ "фильтров."
+
+#~ msgid "Issues"
+#~ msgstr "Проблемы"
+
+#~ msgid "Risk distribution by status"
+#~ msgstr "Распределение рисков по статусу"
+
+#~ msgid "Counts of indicators, not summed affected records"
+#~ msgstr "Количество показателей, а не сумма затронутых записей"
+
+#~ msgid "Flagged indicators"
+#~ msgstr "Отмеченные показатели"
+
+#~ msgid "Register"
+#~ msgstr "Реестр"
+
+#~ msgid "Status"
+#~ msgstr "Статус"
+
+#~ msgid "Weighted %"
+#~ msgstr "% с учетом веса"
+
+#~ msgid "Issues / denominator"
+#~ msgstr "Случаи / знаменатель"
+
+#~ msgid "Recommended action"
+#~ msgstr "Рекомендуемое действие"

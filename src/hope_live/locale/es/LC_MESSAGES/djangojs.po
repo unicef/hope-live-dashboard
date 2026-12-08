@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 08:41+0100\n"
+"POT-Creation-Date: 2026-12-08 09:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,8 +17,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:224
-#: src/hope_live/theme/static/js/completion_visuals.js:227
+#: src/hope_live/theme/static/js/completion_visuals.js:293
+#: src/hope_live/theme/static/js/completion_visuals.js:296
+#: src/hope_live/theme/static/js/completion_visuals.js:301
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 #, javascript-format
 msgid "%s out of %s total"
@@ -26,251 +27,275 @@ msgstr "%s de %s en total"
 
 #: src/hope_live/theme/static/js/completion_visuals.js:309
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Partial remainder"
+msgstr "Resto parcial"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:311
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful"
+msgstr "Fallido"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:312
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Not delivered"
+msgstr "No entregado"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:396
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "payments"
 msgstr "pagos"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:335
-#: src/hope_live/theme/static/js/completion_visuals.js:360
-#: src/hope_live/theme/static/js/completion_visuals.js:449
-#: src/hope_live/theme/static/js/completion_visuals.js:462
-#: src/hope_live/theme/static/js/completion_visuals.js:487
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:451
+#: src/hope_live/theme/static/js/completion_visuals.js:588
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:627
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
-#: src/hope_live/theme/static/js/dashboard_visuals.js:706
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Reconciled"
 msgstr "Conciliado"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:335
-#: src/hope_live/theme/static/js/completion_visuals.js:368
-#: src/hope_live/theme/static/js/completion_visuals.js:450
-#: src/hope_live/theme/static/js/completion_visuals.js:462
-#: src/hope_live/theme/static/js/completion_visuals.js:496
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:459
+#: src/hope_live/theme/static/js/completion_visuals.js:589
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:636
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation"
 msgstr "Pendientes de conciliación"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:451
-#: src/hope_live/theme/static/js/completion_visuals.js:456
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:467
+#: src/hope_live/theme/static/js/completion_visuals.js:590
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:645
+#: src/hope_live/theme/static/js/completion_visuals.js:926
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery"
+msgstr "Entrega fallida"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:498
+#: src/hope_live/theme/static/js/completion_visuals.js:729
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/dashboard_visuals.js:495
+#: src/hope_live/theme/static/js/dashboard_visuals.js:648
+#: src/hope_live/theme/static/js/dashboard_visuals.js:667
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:264
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+#: src/hope_live/theme/static/js/grievance_visuals.js:621
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Other"
+msgstr "Otros"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:591
+#: src/hope_live/theme/static/js/completion_visuals.js:596
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:417
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Total"
 msgstr "Total"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:574
+#: src/hope_live/theme/static/js/completion_visuals.js:750
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "No country has both completion and financial data for this period."
 msgstr ""
 "Ningún país tiene datos de finalización y financieros para este período."
 
-#: src/hope_live/theme/static/js/completion_visuals.js:593
-#: src/hope_live/theme/static/js/completion_visuals.js:600
-#: src/hope_live/theme/static/js/completion_visuals.js:628
+#: src/hope_live/theme/static/js/completion_visuals.js:769
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:804
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation rate"
 msgstr "Tasa de conciliación"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:595
-#: src/hope_live/theme/static/js/completion_visuals.js:600
-#: src/hope_live/theme/static/js/completion_visuals.js:658
+#: src/hope_live/theme/static/js/completion_visuals.js:771
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:834
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Delivery success rate"
 msgstr "Tasa de éxito de entrega"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:648
+#: src/hope_live/theme/static/js/completion_visuals.js:824
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "80% reference"
 msgstr "Referencia del 80%"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:737
+#: src/hope_live/theme/static/js/completion_visuals.js:918
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled amount (USD)"
 msgstr "Monto conciliado (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:738
+#: src/hope_live/theme/static/js/completion_visuals.js:919
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation amount (USD)"
 msgstr "Monto pendiente de conciliación (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:739
+#: src/hope_live/theme/static/js/completion_visuals.js:920
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery (USD)"
+msgstr "Entrega fallida (USD)"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:921
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline (USD)"
 msgstr "Cronología de conciliación (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:740
+#: src/hope_live/theme/static/js/completion_visuals.js:922
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country (USD)"
 msgstr "Estado de conciliación por país (USD)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:742
+#: src/hope_live/theme/static/js/completion_visuals.js:924
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled payments"
 msgstr "Pagos conciliados"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:743
+#: src/hope_live/theme/static/js/completion_visuals.js:925
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Pending Reconciliation payments"
 msgstr "Pagos pendientes de conciliación"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:744
+#: src/hope_live/theme/static/js/completion_visuals.js:927
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline"
 msgstr "Cronología de conciliación"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:745
+#: src/hope_live/theme/static/js/completion_visuals.js:928
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country"
 msgstr "Estado de conciliación por país"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:59
+#: src/hope_live/theme/static/js/dashboard_visuals.js:67
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Middle East and North Africa (MENA)"
 msgstr "Oriente Medio y Norte de África (MENA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:60
+#: src/hope_live/theme/static/js/dashboard_visuals.js:68
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Eastern and Southern Africa (ESA)"
 msgstr "África Oriental y Meridional (ESA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:61
+#: src/hope_live/theme/static/js/dashboard_visuals.js:69
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Europe and Central Asia (ECA)"
 msgstr "Europa y Asia Central (ECA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:62
+#: src/hope_live/theme/static/js/dashboard_visuals.js:70
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "West and Central Africa (WCA)"
 msgstr "África Occidental y Central (WCA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:63
+#: src/hope_live/theme/static/js/dashboard_visuals.js:71
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Latin America and Caribbean (LAC)"
 msgstr "América Latina y el Caribe (LAC)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:64
+#: src/hope_live/theme/static/js/dashboard_visuals.js:72
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "East Asia and Pacific (EAP)"
 msgstr "Asia Oriental y el Pacífico (EAP)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:65
+#: src/hope_live/theme/static/js/dashboard_visuals.js:73
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "South Asia (SA)"
 msgstr "Asia Meridional (SA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:306
+#: src/hope_live/theme/static/js/dashboard_visuals.js:315
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Spending timeline"
 msgstr "Cronograma de gastos"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:307
+#: src/hope_live/theme/static/js/dashboard_visuals.js:316
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by sector"
 msgstr "Efectivo desembolsado por sector"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:308
+#: src/hope_live/theme/static/js/dashboard_visuals.js:317
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by delivery type"
 msgstr "Efectivo desembolsado por mecanismo de entrega"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:309
+#: src/hope_live/theme/static/js/dashboard_visuals.js:318
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by region"
 msgstr "Efectivo desembolsado por región"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:310
+#: src/hope_live/theme/static/js/dashboard_visuals.js:319
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed (paid) by country"
 msgstr "Efectivo desembolsado (pagado) por país"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:311
+#: src/hope_live/theme/static/js/dashboard_visuals.js:320
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by programme"
 msgstr "Efectivo desembolsado por programa"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:312
+#: src/hope_live/theme/static/js/dashboard_visuals.js:321
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Cash disbursed by financial service provider (FSP)"
 msgstr "Efectivo desembolsado por proveedor de servicios financieros (PSF)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:314
+#: src/hope_live/theme/static/js/dashboard_visuals.js:323
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments timeline"
 msgstr "Cronología de pagos"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:315
+#: src/hope_live/theme/static/js/dashboard_visuals.js:324
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by sector"
 msgstr "Pagos por sector"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:316
+#: src/hope_live/theme/static/js/dashboard_visuals.js:325
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by delivery type"
 msgstr "Pagos por mecanismo de entrega"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:317
+#: src/hope_live/theme/static/js/dashboard_visuals.js:326
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by region"
 msgstr "Pagos por región"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:318
+#: src/hope_live/theme/static/js/dashboard_visuals.js:327
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by country"
 msgstr "Pagos por país"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:319
+#: src/hope_live/theme/static/js/dashboard_visuals.js:328
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by programme"
 msgstr "Pagos por programa"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:320
+#: src/hope_live/theme/static/js/dashboard_visuals.js:329
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments by financial service provider (FSP)"
 msgstr "Pagos por proveedor de servicios financieros (PSF)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:346
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Spending"
 msgstr "Gastos"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:346
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments"
 msgstr "Pagos"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:489
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Other"
-msgstr "Otros"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:704
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "In pipeline"
-msgstr "En curso"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:705
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Delivered"
-msgstr "Entregado"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:747
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Pending in pipeline"
-msgstr "Pendiente en curso"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:780
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-#: src/hope_live/theme/static/js/grievance_visuals.js:712
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Show top 10"
 msgstr "Mostrar los 10 principales"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:780
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-#: src/hope_live/theme/static/js/grievance_visuals.js:712
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Show all"
 msgstr "Mostrar todo"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:16
-#: src/hope_live/theme/static/js/demographic_visuals.js:472
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals reached"
 msgstr "Personas alcanzadas"
@@ -290,79 +315,99 @@ msgstr "Niños alcanzados"
 msgid "Persons with disabilities reached"
 msgstr "Personas con discapacidad alcanzadas"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:438
+#: src/hope_live/theme/static/js/demographic_visuals.js:402
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "No age/gender composition data for the selected period."
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:412
+#: src/hope_live/theme/static/js/demographic_visuals.js:415
+#: src/hope_live/theme/static/js/demographic_visuals.js:435
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Female"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:413
+#: src/hope_live/theme/static/js/demographic_visuals.js:416
+#: src/hope_live/theme/static/js/demographic_visuals.js:450
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Male"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:529
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Timeline"
 msgstr "Cronología"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:441
+#: src/hope_live/theme/static/js/demographic_visuals.js:532
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Sector share of"
 msgstr "Participación por sector de"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:444
+#: src/hope_live/theme/static/js/demographic_visuals.js:535
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Country share of"
 msgstr "Participación por país de"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:472
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers reached"
 msgstr "Trabajadores alcanzados"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:475
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers"
 msgstr "Trabajadores"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:475
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals"
 msgstr "Personas"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:6
-#: src/hope_live/theme/static/js/grievance_visuals.js:232
+#: src/hope_live/theme/static/js/grievance_visuals.js:241
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "New (Not Assigned)"
 msgstr "Nuevo (sin asignar)"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:7
-#: src/hope_live/theme/static/js/grievance_visuals.js:233
+#: src/hope_live/theme/static/js/grievance_visuals.js:242
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Assigned"
 msgstr "Asignado"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:8
-#: src/hope_live/theme/static/js/grievance_visuals.js:234
+#: src/hope_live/theme/static/js/grievance_visuals.js:243
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "In Progress"
 msgstr "En progreso"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:9
-#: src/hope_live/theme/static/js/grievance_visuals.js:235
+#: src/hope_live/theme/static/js/grievance_visuals.js:244
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "On Hold"
 msgstr "En espera"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:10
-#: src/hope_live/theme/static/js/grievance_visuals.js:236
+#: src/hope_live/theme/static/js/grievance_visuals.js:245
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "For Approval"
 msgstr "Para aprobación"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:11
-#: src/hope_live/theme/static/js/grievance_visuals.js:237
-#: src/hope_live/theme/static/js/grievance_visuals.js:282
-#: src/hope_live/theme/static/js/grievance_visuals.js:302
-#: src/hope_live/theme/static/js/grievance_visuals.js:656
-#: src/hope_live/theme/static/js/grievance_visuals.js:676
+#: src/hope_live/theme/static/js/grievance_visuals.js:246
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:315
+#: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:704
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Closed"
 msgstr "Cerrado"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:15
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
-#: src/hope_live/theme/static/js/risk_visuals.js:47
+#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:84
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment Verification"
 msgstr "Verificación de pago"
@@ -563,33 +608,33 @@ msgstr "Similitud de datos biométricos"
 msgid "Update Delegate"
 msgstr "Actualizar delegado"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:238
-#: src/hope_live/theme/static/js/grievance_visuals.js:830
+#: src/hope_live/theme/static/js/grievance_visuals.js:247
+#: src/hope_live/theme/static/js/grievance_visuals.js:861
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Not specified"
 msgstr "No especificado"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:276
-#: src/hope_live/theme/static/js/grievance_visuals.js:648
+#: src/hope_live/theme/static/js/grievance_visuals.js:289
+#: src/hope_live/theme/static/js/grievance_visuals.js:676
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "tickets"
 msgstr "casos"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:282
-#: src/hope_live/theme/static/js/grievance_visuals.js:318
-#: src/hope_live/theme/static/js/grievance_visuals.js:656
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:331
 #: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:712
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Open & Active"
 msgstr "Abierto y activo"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:384
-#: src/hope_live/theme/static/js/grievance_visuals.js:422
+#: src/hope_live/theme/static/js/grievance_visuals.js:398
+#: src/hope_live/theme/static/js/grievance_visuals.js:436
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "days"
 msgstr "días"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:385
+#: src/hope_live/theme/static/js/grievance_visuals.js:399
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "closed tickets"
 msgstr "casos cerrados"
@@ -614,63 +659,67 @@ msgstr "Precaución"
 msgid "Normal"
 msgstr "Normal"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:12
-#: src/hope_live/theme/static/js/risk_visuals.js:190
-#: src/hope_live/theme/static/js/risk_visuals.js:312
+#: src/hope_live/theme/static/js/risk_visuals.js:10
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No data"
+msgstr ""
+
+#: src/hope_live/theme/static/js/risk_visuals.js:13
+#: src/hope_live/theme/static/js/risk_visuals.js:419
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Increasing"
 msgstr "En aumento"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:13
-#: src/hope_live/theme/static/js/risk_visuals.js:193
-#: src/hope_live/theme/static/js/risk_visuals.js:314
+#: src/hope_live/theme/static/js/risk_visuals.js:14
+#: src/hope_live/theme/static/js/risk_visuals.js:422
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Decreasing"
 msgstr "En descenso"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:14
-#: src/hope_live/theme/static/js/risk_visuals.js:195
+#: src/hope_live/theme/static/js/risk_visuals.js:15
+#: src/hope_live/theme/static/js/risk_visuals.js:424
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Neutral"
 msgstr "Estable"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:19
-#: src/hope_live/theme/static/js/risk_visuals.js:26
+#: src/hope_live/theme/static/js/risk_visuals.js:24
+#: src/hope_live/theme/static/js/risk_visuals.js:30
+#: src/hope_live/theme/static/js/risk_visuals.js:72
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment Operations"
 msgstr "Operaciones de pago"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:20
-#: src/hope_live/theme/static/js/risk_visuals.js:27
+#: src/hope_live/theme/static/js/risk_visuals.js:25
+#: src/hope_live/theme/static/js/risk_visuals.js:31
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment, Reconciliation & Verification bottlenecks"
 msgstr "Cuellos de botella en pagos, conciliación y verificación"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:33
+#: src/hope_live/theme/static/js/risk_visuals.js:36
+#: src/hope_live/theme/static/js/risk_visuals.js:90
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Registration & Population"
 msgstr "Registro y población"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:34
+#: src/hope_live/theme/static/js/risk_visuals.js:37
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "KYC, Identity documents & Geographic verification"
 msgstr ""
-"Conozca a su cliente (KYC), documentos de identidad y verificación "
-"geográfica"
+"Conozca a su cliente (KYC), documentos de identidad y verificación geográfica"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:40
+#: src/hope_live/theme/static/js/risk_visuals.js:42
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Deduplication & Adjudication"
 msgstr "Deduplicación y adjudicación"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:41
+#: src/hope_live/theme/static/js/risk_visuals.js:43
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Biometric, Needs-Adjudication & Cross-channel duplicate issues"
 msgstr ""
 "Problemas de duplicados biométricos, casos pendientes de adjudicación y "
 "duplicados entre canales"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:49
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "PVP execution, overdue tickets & high failure rates"
 msgstr ""
@@ -678,169 +727,110 @@ msgstr ""
 "tasas de fallo"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:54
-#: src/hope_live/theme/static/js/risk_visuals.js:61
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+#: src/hope_live/theme/static/js/risk_visuals.js:96
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Grievances & Safeguarding"
 msgstr "Quejas y salvaguardia"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:55
-#: src/hope_live/theme/static/js/risk_visuals.js:62
+#: src/hope_live/theme/static/js/risk_visuals.js:61
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Sensitive complaints, zero-reporting & FSP concentrations"
 msgstr ""
 "Quejas sensibles, ausencia de reportes y concentración de proveedores "
 "financieros (PSF)"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:68
+#: src/hope_live/theme/static/js/risk_visuals.js:66
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Targeting & Eligibility"
 msgstr "Focalización y elegibilidad"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:69
+#: src/hope_live/theme/static/js/risk_visuals.js:67
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Vulnerability criteria & payment readiness anomalies"
 msgstr "Anomalías en criterios de vulnerabilidad y preparación para el pago"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:190
+#: src/hope_live/theme/static/js/risk_visuals.js:73
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Up"
-msgstr "Al alza"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:193
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Down"
-msgstr "A la baja"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:195
-#: src/hope_live/theme/static/js/risk_visuals.js:310
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Stable"
-msgstr "Estable"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:209
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "modules"
-msgstr "módulos"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:213
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No active module issues"
-msgstr "Sin incidencias activas en los módulos"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:272
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No Operational Risk Anomalies"
-msgstr "Sin anomalías de riesgo operativo"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:273
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid ""
-"All operational thresholds are within normal tolerances for the selected "
-"filters."
-msgstr ""
-"Todos los umbrales operativos están dentro de las tolerancias normales para "
-"los filtros seleccionados."
-
-#: src/hope_live/theme/static/js/risk_visuals.js:289
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Operational metrics and bottlenecks"
-msgstr "Métricas operativas y cuellos de botella"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:317
-#: src/hope_live/theme/static/js/risk_visuals.js:401
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "issues"
-msgstr "incidencias"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:350
-#: src/hope_live/theme/static/js/risk_visuals.js:426
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Issues"
-msgstr "Incidencias"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:411
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Download PNG"
-msgstr "Descargar PNG"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:577
-#: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No matching results"
-msgstr "No hay resultados coincidentes"
-
-msgid "Not delivered"
-msgstr "No entregado"
-
-msgid "Partial remainder"
-msgstr "Resto parcial"
-
-msgid "Unsuccessful"
-msgstr "Fallido"
-
-msgid "Unsuccessful delivery"
-msgstr "Entrega fallida"
-
-msgid "Unsuccessful delivery (USD)"
-msgstr "Entrega fallida (USD)"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:40
-msgid "Payment Reconciliation"
-msgstr "Conciliación de pagos"
-
-#: src/hope_live/theme/static/js/risk_visuals.js:46
 msgid "Fund commitments, needs adjudication and payment readiness"
 msgstr ""
 "Compromisos de fondos, adjudicación de necesidades y preparación de pagos"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:53
+#: src/hope_live/theme/static/js/risk_visuals.js:78
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Payment Reconciliation"
+msgstr "Conciliación de pagos"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:79
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Unreconciled amounts and reconciliation performance"
 msgstr "Montos no conciliados y desempeño de la conciliación"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:60
+#: src/hope_live/theme/static/js/risk_visuals.js:85
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Verification coverage and overdue tickets"
 msgstr "Cobertura de verificación y tickets vencidos"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:67
+#: src/hope_live/theme/static/js/risk_visuals.js:91
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Minimum identity data completeness"
 msgstr "Integridad de los datos de identidad mínimos"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:74
+#: src/hope_live/theme/static/js/risk_visuals.js:97
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Grievance reporting and safeguarding signals"
 msgstr "Reporte de quejas y señales de salvaguardia"
 
-msgid "Risk distribution by status"
-msgstr "Distribución de riesgos por estado"
+#: src/hope_live/theme/static/js/risk_visuals.js:383
+#: src/hope_live/theme/static/js/risk_visuals.js:487
+#: src/hope_live/theme/static/js/risk_visuals.js:590
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "indicators"
+msgstr "indicadores"
 
-msgid "Counts of indicators, not summed affected records"
-msgstr "Recuento de indicadores, no suma de registros afectados"
+#: src/hope_live/theme/static/js/risk_visuals.js:419
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Up"
+msgstr "Al alza"
 
-msgid "Indicators"
-msgstr "Indicadores"
+#: src/hope_live/theme/static/js/risk_visuals.js:422
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Down"
+msgstr "A la baja"
 
-msgid "Flagged indicators"
-msgstr "Indicadores señalados"
+#: src/hope_live/theme/static/js/risk_visuals.js:424
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Stable"
+msgstr "Estable"
 
-msgid "Register"
-msgstr "Registro"
+#: src/hope_live/theme/static/js/risk_visuals.js:444
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "modules"
+msgstr "módulos"
 
-msgid "Status"
-msgstr "Estado"
+#: src/hope_live/theme/static/js/risk_visuals.js:448
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No active module issues"
+msgstr "Sin incidencias activas en los módulos"
 
-msgid "Weighted %"
-msgstr "% ponderado"
+#: src/hope_live/theme/static/js/risk_visuals.js:493
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "flagged"
+msgstr "señalados"
 
-msgid "Issues / denominator"
-msgstr "Casos / denominador"
+#: src/hope_live/theme/static/js/risk_visuals.js:493
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "normal or no data"
+msgstr "normales o sin datos"
 
-msgid "Threshold"
-msgstr "Umbral"
-
-msgid "Recommended action"
-msgstr "Acción recomendada"
-
+#: src/hope_live/theme/static/js/risk_visuals.js:522
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No flagged operational risks"
 msgstr "No hay riesgos operativos señalados"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:523
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid ""
 "All indicators with data are within normal tolerances for the selected "
 "filters. Indicators without data are shown in the status distribution."
@@ -849,23 +839,100 @@ msgstr ""
 "para los filtros seleccionados. Los indicadores sin datos se muestran en la "
 "distribución por estado."
 
-msgid "Small sample"
-msgstr "Muestra pequeña"
+#: src/hope_live/theme/static/js/risk_visuals.js:538
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Operational metrics and bottlenecks"
+msgstr "Métricas operativas y cuellos de botella"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:545
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "issues"
+msgstr "incidencias"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Count bands are used when the denominator is below 30"
 msgstr "Se usan bandas de recuento cuando el denominador es inferior a 30"
 
-msgid "indicators"
-msgstr "indicadores"
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Small sample"
+msgstr "Muestra pequeña"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:573
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Threshold"
+msgstr "Umbral"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:574
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Action"
 msgstr "Acción"
 
+#: src/hope_live/theme/static/js/risk_visuals.js:667
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "indicators flagged"
 msgstr "indicadores señalados"
 
-msgid "flagged"
-msgstr "señalados"
+#: src/hope_live/theme/static/js/risk_visuals.js:677
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Download PNG"
+msgstr "Descargar PNG"
 
-msgid "normal or no data"
-msgstr "normales o sin datos"
+#: src/hope_live/theme/static/js/risk_visuals.js:692
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Indicators"
+msgstr "Indicadores"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:853
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No matching results"
+msgstr "No hay resultados coincidentes"
+
+#~ msgid "In pipeline"
+#~ msgstr "En curso"
+
+#~ msgid "Delivered"
+#~ msgstr "Entregado"
+
+#~ msgid "Pending in pipeline"
+#~ msgstr "Pendiente en curso"
+
+#~ msgid "No Operational Risk Anomalies"
+#~ msgstr "Sin anomalías de riesgo operativo"
+
+#~ msgid ""
+#~ "All operational thresholds are within normal tolerances for the selected "
+#~ "filters."
+#~ msgstr ""
+#~ "Todos los umbrales operativos están dentro de las tolerancias normales "
+#~ "para los filtros seleccionados."
+
+#~ msgid "Issues"
+#~ msgstr "Incidencias"
+
+#~ msgid "Risk distribution by status"
+#~ msgstr "Distribución de riesgos por estado"
+
+#~ msgid "Counts of indicators, not summed affected records"
+#~ msgstr "Recuento de indicadores, no suma de registros afectados"
+
+#~ msgid "Flagged indicators"
+#~ msgstr "Indicadores señalados"
+
+#~ msgid "Register"
+#~ msgstr "Registro"
+
+#~ msgid "Status"
+#~ msgstr "Estado"
+
+#~ msgid "Weighted %"
+#~ msgstr "% ponderado"
+
+#~ msgid "Issues / denominator"
+#~ msgstr "Casos / denominador"
+
+#~ msgid "Recommended action"
+#~ msgstr "Acción recomendada"
