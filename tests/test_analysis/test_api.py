@@ -22,7 +22,9 @@ def test_aggregate_list_risk_unauthenticated_forbidden(api_client):
 
 
 @pytest.mark.django_db
-def test_aggregate_list_disables_browser_cache(api_client, user_factory):
+def test_aggregate_list_uses_short_browser_cache(api_client, user_factory):
+    from django.conf import settings
+
     user = user_factory()
     api_client.force_authenticate(user=user)
     RiskAggregateFactory()
@@ -32,8 +34,25 @@ def test_aggregate_list_disables_browser_cache(api_client, user_factory):
 
     assert first.status_code == 200
     assert second.status_code == 200
-    assert "no-store" in first["Cache-Control"]
-    assert "no-store" in second["Cache-Control"]
+    expected = f"max-age={settings.AGGREGATE_CACHE_SECONDS}"
+    assert expected in first["Cache-Control"]
+    assert expected in second["Cache-Control"]
+
+
+@pytest.mark.django_db
+def test_aggregate_list_gzip(api_client, user_factory):
+    user = user_factory()
+    api_client.force_authenticate(user=user)
+    RiskAggregateFactory.create_batch(3)
+
+    response = api_client.get(
+        "/api/analysis/daily-aggregates/",
+        {"dashboard": "risk"},
+        HTTP_ACCEPT_ENCODING="gzip",
+    )
+
+    assert response.status_code == 200
+    assert response["Content-Encoding"] == "gzip"
 
 
 @pytest.mark.django_db

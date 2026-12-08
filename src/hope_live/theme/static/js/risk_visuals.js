@@ -122,6 +122,25 @@ document.addEventListener('DOMContentLoaded', function () {
     const FLAGGED_STATUSES = new Set(['critical', 'warning', 'caution']);
     const STATUS_RANK = { critical: 4, warning: 3, caution: 2, normal: 1, no_data: 0 };
 
+    const riskLoadingState = document.getElementById('risk-loading-state');
+    const riskLoadingSpinner = document.getElementById('risk-loading-spinner');
+    const riskLoadingText = document.getElementById('risk-loading-text');
+    const riskLoadingRetry = document.getElementById('risk-loading-retry');
+
+    function setRiskLoadingState(state) {
+        if (!riskLoadingState) return;
+        const isLoading = state === 'loading';
+        const isError = state === 'error';
+        riskLoadingState.classList.toggle('hidden', state === 'ready');
+        if (riskLoadingSpinner) riskLoadingSpinner.classList.toggle('hidden', !isLoading);
+        if (riskLoadingRetry) riskLoadingRetry.classList.toggle('hidden', !isError);
+        if (riskLoadingText) {
+            riskLoadingText.textContent = isError
+                ? gettext('Unable to load risk data. Please try again.')
+                : gettext('Loading risk data…');
+        }
+    }
+
     function countSeverity(count) {
         if (count <= 0) return 'normal';
         if (count <= 2) return 'caution';
@@ -701,6 +720,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- Load Data ---
     async function loadRange(startDate, endDate) {
+        setRiskLoadingState('loading');
         try {
             const from = timeFilter.formatDateStr(startDate);
             const to = timeFilter.formatDateStr(endDate);
@@ -716,6 +736,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!response.ok) {
                 if (response.status === 403) {
                     console.error('Authentication required. Please log in.');
+                    setRiskLoadingState('error');
                     return;
                 }
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -757,8 +778,10 @@ document.addEventListener('DOMContentLoaded', function () {
             timeFilter.setBuffer(startDate, endDate);
             populateFilters(data);
             updateAll();
+            setRiskLoadingState('ready');
         } catch (error) {
             console.error('Error loading risk data:', error);
+            setRiskLoadingState('error');
         }
     }
 
@@ -774,6 +797,12 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     });
+
+    if (riskLoadingRetry) {
+        riskLoadingRetry.addEventListener('click', () => {
+            loadRange(timeFilter.currentRange.start, timeFilter.currentRange.end);
+        });
+    }
 
     // --- Category Tabs ---
     const categoryTabs = document.querySelectorAll('.risk-category-tab');

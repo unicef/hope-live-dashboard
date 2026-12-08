@@ -43,6 +43,10 @@
 </head>
 
 <body class="flex min-h-screen bg-white text-black antialiased font-sans">
+    <div id="global-loading-bar" class="fixed inset-x-0 top-0 z-[100] h-0.5 bg-transparent opacity-0 transition-opacity duration-150 pointer-events-none" aria-hidden="true">
+        <div id="global-loading-bar-fill" class="h-full w-0 bg-unicef-blue transition-all duration-300"></div>
+    </div>
+    <div id="global-loading-status" class="sr-only" role="status" aria-live="polite"></div>
     {% include "includes/icons_sprite.html" %}
     {% block menu %}
         {% include "menu.html" %}
@@ -61,6 +65,66 @@
         {% endblock footer %}
     </div>
 
+    <script>
+        (function () {
+            var bar = document.getElementById('global-loading-bar');
+            var fill = document.getElementById('global-loading-bar-fill');
+            var status = document.getElementById('global-loading-status');
+            var main = document.querySelector('main');
+            var originalFetch = window.fetch;
+            var pending = 0;
+            var resetTimer = null;
+
+            if (!originalFetch) return;
+
+            function setLoading(active) {
+                if (active) {
+                    pending += 1;
+                    if (resetTimer) {
+                        window.clearTimeout(resetTimer);
+                        resetTimer = null;
+                    }
+                    if (bar) {
+                        bar.classList.remove('opacity-0');
+                        bar.classList.add('opacity-100');
+                    }
+                    if (fill) fill.style.width = '65%';
+                    if (main) main.setAttribute('aria-busy', 'true');
+                    if (status) {
+                        status.textContent = typeof gettext === 'function'
+                            ? gettext('Loading dashboard data…')
+                            : 'Loading dashboard data…';
+                    }
+                    return;
+                }
+
+                pending = Math.max(0, pending - 1);
+                if (pending > 0) return;
+                if (fill) fill.style.width = '100%';
+                if (main) main.removeAttribute('aria-busy');
+                if (status) status.textContent = '';
+                resetTimer = window.setTimeout(function () {
+                    if (bar) {
+                        bar.classList.add('opacity-0');
+                        bar.classList.remove('opacity-100');
+                    }
+                    if (fill) fill.style.width = '0';
+                }, 250);
+            }
+
+            window.fetch = function () {
+                var input = arguments[0];
+                var url = typeof input === 'string' ? input : (input && input.url) || '';
+                if (url.indexOf('/api/analysis/daily-aggregates') === -1) {
+                    return originalFetch.apply(this, arguments);
+                }
+                setLoading(true);
+                return originalFetch.apply(this, arguments).finally(function () {
+                    setLoading(false);
+                });
+            };
+        })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 
