@@ -236,9 +236,24 @@ document.addEventListener('DOMContentLoaded', function () {
     function collectFilteredRisks() {
         const byRisk = new Map();
         const byRow = new Map();
+        const records = ndx.allFiltered();
+        const risksWithValidDenominator = new Set(
+            records
+                .filter(record => record.severity_mode === 'count' || Number(record.denominator) > 0)
+                .map(record => record.risk_code)
+        );
 
-        ndx.allFiltered().forEach(record => {
+        records.forEach(record => {
             if (!record.risk_code) return;
+            // Old rows synced before numerator/denominator existed must not
+            // inflate a ratio when a valid denominator row exists for the code.
+            if (
+                record.severity_mode !== 'count'
+                && Number(record.denominator) <= 0
+                && risksWithValidDenominator.has(record.risk_code)
+            ) {
+                return;
+            }
 
             let risk = byRisk.get(record.risk_code);
             if (!risk) {
