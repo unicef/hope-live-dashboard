@@ -151,6 +151,11 @@
         </div>
         <div class="max-w-[1600px] mx-auto px-4 lg:px-6 py-6 lg:py-8">
             <!-- KPI strip -->
+            {% translate "Children Reached" as t_children_reached %}
+            {% translate "Families Reached" as t_families_reached %}
+            {% translate "Individuals Reached" as t_individuals_reached %}
+            {% translate "Social Workers Reached" as t_social_workers_reached %}
+            {% translate "Cash Delivered (USD)" as t_cash_delivered %}
             <div id="landing-kpis" class="grid grid-cols-1 xl:grid-cols-5 gap-4 mb-6">
                 <div class="xl:col-span-4 flex flex-col">
                     <div class="flex items-center gap-2 text-base font-bold tracking-wider text-black mb-2">
@@ -158,10 +163,10 @@
                         {% translate "People & Families" %}
                     </div>
                     <div class="grid flex-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        {% include "includes/kpi_card.html" with id="kpi-children" label="Children Reached" value=total_children|default:"0" icon="baby" only %}
-                        {% include "includes/kpi_card.html" with id="kpi-families" label="Families Reached" value=total_households|default:"0" icon="house" only %}
-                        {% include "includes/kpi_card.html" with id="kpi-individuals" label="Individuals Reached" value=total_individuals_reached|default:"0" icon="users" only %}
-                        {% include "includes/kpi_card.html" with id="kpi-social-workers" label="Social Workers Reached" value=total_social_workers|default:"0" icon="heart-handshake" only %}
+                        {% include "includes/kpi_card.html" with id="kpi-children" label=t_children_reached value=total_children|default:"0" icon="baby" only %}
+                        {% include "includes/kpi_card.html" with id="kpi-families" label=t_families_reached value=total_households|default:"0" icon="house" only %}
+                        {% include "includes/kpi_card.html" with id="kpi-individuals" label=t_individuals_reached value=total_individuals_reached|default:"0" icon="users" only %}
+                        {% include "includes/kpi_card.html" with id="kpi-social-workers" label=t_social_workers_reached value=total_social_workers|default:"0" icon="heart-handshake" only %}
                     </div>
                 </div>
                 <div class="xl:col-span-1 flex flex-col">
@@ -170,7 +175,7 @@
                         {% translate "Cash" %}
                     </div>
                     <div class="flex-1">
-                        {% include "includes/kpi_card.html" with id="kpi-cash" label="Cash Delivered (USD)" value=total_cash_disbursed|default:"0" prefix="$" icon="banknote" payments_id="kpi-payments" payments_value=total_payments|default:"0" average_id="kpi-average-transfer" average_value=average_transfer|default:"0" disclaimer=True only %}
+                        {% include "includes/kpi_card.html" with id="kpi-cash" label=t_cash_delivered value=total_cash_disbursed|default:"0" prefix="$" icon="banknote" payments_id="kpi-payments" payments_value=total_payments|default:"0" average_id="kpi-average-transfer" average_value=average_transfer|default:"0" disclaimer=True only %}
                     </div>
                 </div>
             </div>

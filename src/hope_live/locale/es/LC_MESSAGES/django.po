@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:45+0000\n"
+"POT-Creation-Date: 2026-12-29 13:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,27 +19,27 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? "
 "1 : 2;\n"
 
-#: src/hope_live/config/settings.py:168
+#: src/hope_live/config/settings.py:173
 msgid "Spanish"
 msgstr "Español"
 
-#: src/hope_live/config/settings.py:169
+#: src/hope_live/config/settings.py:174
 msgid "French"
 msgstr "Francés"
 
-#: src/hope_live/config/settings.py:170
+#: src/hope_live/config/settings.py:175
 msgid "English"
 msgstr "Inglés"
 
-#: src/hope_live/config/settings.py:171
+#: src/hope_live/config/settings.py:176
 msgid "Arabic"
 msgstr "Árabe"
 
-#: src/hope_live/config/settings.py:172
+#: src/hope_live/config/settings.py:177
 msgid "Russian"
 msgstr "Ruso"
 
-#: src/hope_live/config/settings.py:173
+#: src/hope_live/config/settings.py:178
 msgid "Chinese"
 msgstr "Chino"
 
@@ -81,7 +81,7 @@ msgstr "Reportar un problema"
 #: src/hope_live/templates/includes/chart_info.html:5
 #: src/hope_live/templates/includes/chart_info.html:13
 #: src/hope_live/templates/includes/chart_info.html:15
-#: src/hope_live/templates/pages/landing.html:298
+#: src/hope_live/templates/pages/landing.html:303
 msgid "Methodology"
 msgstr "Metodología"
 
@@ -279,7 +279,7 @@ msgstr "Recuento de pagos"
 
 #: src/hope_live/templates/pages/completion.html:28
 #: src/hope_live/templates/pages/dashboard.html:25
-#: src/hope_live/templates/pages/risk.html:199
+#: src/hope_live/templates/pages/risk.html:209
 msgid "Amount (USD)"
 msgstr "Monto (USD)"
 
@@ -287,7 +287,7 @@ msgstr "Monto (USD)"
 #: src/hope_live/templates/pages/dashboard.html:48
 #: src/hope_live/templates/pages/demographic.html:55
 #: src/hope_live/templates/pages/grievance.html:32
-#: src/hope_live/templates/pages/risk.html:45
+#: src/hope_live/templates/pages/risk.html:55
 msgid "Country:"
 msgstr "País:"
 
@@ -300,8 +300,8 @@ msgstr "País:"
 #: src/hope_live/templates/pages/grievance.html:33
 #: src/hope_live/templates/pages/grievance.html:34
 #: src/hope_live/templates/pages/landing.html:100
-#: src/hope_live/templates/pages/landing.html:312
-#: src/hope_live/templates/pages/risk.html:49
+#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/risk.html:59
 msgid "All countries"
 msgstr "Todos los países"
 
@@ -566,8 +566,8 @@ msgid "View demographic metrics by:"
 msgstr "Ver métricas demográficas por:"
 
 #: src/hope_live/templates/pages/demographic.html:26
-#: src/hope_live/templates/pages/landing.html:196
-#: src/hope_live/templates/pages/landing.html:316
+#: src/hope_live/templates/pages/landing.html:201
+#: src/hope_live/templates/pages/landing.html:321
 msgid "Individuals"
 msgstr "Personas"
 
@@ -576,8 +576,8 @@ msgid "Households"
 msgstr "Hogares"
 
 #: src/hope_live/templates/pages/demographic.html:32
-#: src/hope_live/templates/pages/landing.html:194
-#: src/hope_live/templates/pages/landing.html:314
+#: src/hope_live/templates/pages/landing.html:199
+#: src/hope_live/templates/pages/landing.html:319
 msgid "Children"
 msgstr "Niños"
 
@@ -733,7 +733,7 @@ msgid "Closed"
 msgstr "Cerrado"
 
 #: src/hope_live/templates/pages/grievance.html:95
-#: src/hope_live/templates/pages/landing.html:321
+#: src/hope_live/templates/pages/landing.html:326
 msgid "Not specified"
 msgstr "No especificado"
 
@@ -849,12 +849,12 @@ msgid "Year"
 msgstr "Año"
 
 #: src/hope_live/templates/pages/landing.html:88
-#: src/hope_live/templates/pages/landing.html:311
+#: src/hope_live/templates/pages/landing.html:316
 msgid "All years"
 msgstr "Todos los años"
 
 #: src/hope_live/templates/pages/landing.html:93
-#: src/hope_live/templates/pages/risk.html:192
+#: src/hope_live/templates/pages/risk.html:202
 msgid "Country"
 msgstr "País"
 
@@ -880,83 +880,103 @@ msgid "Reset"
 msgstr "Restablecer"
 
 #: src/hope_live/templates/pages/landing.html:143
-#: src/hope_live/templates/pages/landing.html:323
+#: src/hope_live/templates/pages/landing.html:328
 msgid "Play years"
 msgstr "Reproducir años"
 
+#: src/hope_live/templates/pages/landing.html:154
+msgid "Children Reached"
+msgstr "Niños alcanzados"
+
+#: src/hope_live/templates/pages/landing.html:155
+msgid "Families Reached"
+msgstr "Familias alcanzadas"
+
+#: src/hope_live/templates/pages/landing.html:156
+msgid "Individuals Reached"
+msgstr "Personas alcanzadas"
+
+#: src/hope_live/templates/pages/landing.html:157
+msgid "Social Workers Reached"
+msgstr "Trabajadores sociales alcanzados"
+
 #: src/hope_live/templates/pages/landing.html:158
+msgid "Cash Delivered (USD)"
+msgstr "Efectivo entregado (USD)"
+
+#: src/hope_live/templates/pages/landing.html:163
 msgid "People & Families"
 msgstr "Personas y familias"
 
-#: src/hope_live/templates/pages/landing.html:170
-#: src/hope_live/templates/pages/landing.html:198
-#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/landing.html:175
+#: src/hope_live/templates/pages/landing.html:203
+#: src/hope_live/templates/pages/landing.html:322
 msgid "Cash"
 msgstr "Efectivo"
 
-#: src/hope_live/templates/pages/landing.html:186
+#: src/hope_live/templates/pages/landing.html:191
 msgid "Where cash assistance reaches children and families"
 msgstr "Dónde llega la asistencia monetaria a niños y familias"
 
-#: src/hope_live/templates/pages/landing.html:187
+#: src/hope_live/templates/pages/landing.html:192
 msgid "Country-level reach for the selected year"
 msgstr "Cobertura por país para el año seleccionado"
 
-#: src/hope_live/templates/pages/landing.html:191
+#: src/hope_live/templates/pages/landing.html:196
 msgid "Map metric"
 msgstr "Indicador del mapa"
 
-#: src/hope_live/templates/pages/landing.html:195
-#: src/hope_live/templates/pages/landing.html:315
+#: src/hope_live/templates/pages/landing.html:200
+#: src/hope_live/templates/pages/landing.html:320
 msgid "Families"
 msgstr "Familias"
 
-#: src/hope_live/templates/pages/landing.html:197
-#: src/hope_live/templates/pages/landing.html:330
+#: src/hope_live/templates/pages/landing.html:202
+#: src/hope_live/templates/pages/landing.html:335
 msgid "Social Workers"
 msgstr "Trabajadores sociales"
 
-#: src/hope_live/templates/pages/landing.html:207
-#: src/hope_live/templates/pages/landing.html:208
+#: src/hope_live/templates/pages/landing.html:212
+#: src/hope_live/templates/pages/landing.html:213
 msgid "Reset view"
 msgstr "Restablecer vista"
 
-#: src/hope_live/templates/pages/landing.html:213
-#: src/hope_live/templates/pages/landing.html:214
+#: src/hope_live/templates/pages/landing.html:218
+#: src/hope_live/templates/pages/landing.html:219
 msgid "Zoom in"
 msgstr "Acercar"
 
-#: src/hope_live/templates/pages/landing.html:219
-#: src/hope_live/templates/pages/landing.html:220
+#: src/hope_live/templates/pages/landing.html:224
+#: src/hope_live/templates/pages/landing.html:225
 msgid "Zoom out"
 msgstr "Alejar"
 
-#: src/hope_live/templates/pages/landing.html:226
+#: src/hope_live/templates/pages/landing.html:231
 msgid ""
 "Darker shading means a higher value. Select a country to filter the page."
 msgstr ""
 "Un color más oscuro indica un valor más alto. Seleccione un país para "
 "filtrar la página."
 
-#: src/hope_live/templates/pages/landing.html:237
+#: src/hope_live/templates/pages/landing.html:242
 msgid "Cash assistance by sector"
 msgstr "Asistencia monetaria por sector"
 
-#: src/hope_live/templates/pages/landing.html:238
+#: src/hope_live/templates/pages/landing.html:243
 msgid "Share of delivered cash by programme sector."
 msgstr ""
 "Proporción de la asistencia monetaria entregada por sector del programa."
 
-#: src/hope_live/templates/pages/landing.html:238
-#: src/hope_live/templates/pages/landing.html:269
+#: src/hope_live/templates/pages/landing.html:243
+#: src/hope_live/templates/pages/landing.html:274
 msgid "Click a slice to filter."
 msgstr "Haga clic en un segmento para filtrar."
 
-#: src/hope_live/templates/pages/landing.html:254
+#: src/hope_live/templates/pages/landing.html:259
 msgid "Trends over time"
 msgstr "Tendencias a lo largo del tiempo"
 
-#: src/hope_live/templates/pages/landing.html:255
+#: src/hope_live/templates/pages/landing.html:260
 msgid ""
 "Children, families, individuals, social workers and cash for the selected "
 "scope."
@@ -964,158 +984,158 @@ msgstr ""
 "Niños, familias, personas, trabajadores sociales y efectivo para el alcance "
 "seleccionado."
 
-#: src/hope_live/templates/pages/landing.html:268
-#: src/hope_live/templates/pages/landing.html:329
+#: src/hope_live/templates/pages/landing.html:273
+#: src/hope_live/templates/pages/landing.html:334
 msgid "Delivery mechanism"
 msgstr "Mecanismo de entrega"
 
-#: src/hope_live/templates/pages/landing.html:269
+#: src/hope_live/templates/pages/landing.html:274
 msgid "How cash reaches people: delivery mechanism share."
 msgstr ""
 "Cómo llega el efectivo a las personas: proporción por mecanismo de entrega."
 
-#: src/hope_live/templates/pages/landing.html:286
+#: src/hope_live/templates/pages/landing.html:291
 msgid "Data protection"
 msgstr "Protección de datos"
 
-#: src/hope_live/templates/pages/landing.html:288
+#: src/hope_live/templates/pages/landing.html:293
 msgid "Read UNICEF's data protection policy."
 msgstr "Lea la política de protección de datos de UNICEF."
 
-#: src/hope_live/templates/pages/landing.html:300
+#: src/hope_live/templates/pages/landing.html:305
 msgid "How HOPE data is produced and the standards applied."
 msgstr "Cómo se producen los datos de HOPE y las normas aplicadas."
 
-#: src/hope_live/templates/pages/landing.html:313
-#: src/hope_live/templates/pages/risk.html:169
+#: src/hope_live/templates/pages/landing.html:318
+#: src/hope_live/templates/pages/risk.html:179
 msgid "No data"
 msgstr "Sin datos"
 
-#: src/hope_live/templates/pages/landing.html:318
+#: src/hope_live/templates/pages/landing.html:323
 msgid "High"
 msgstr "Alto"
 
-#: src/hope_live/templates/pages/landing.html:319
+#: src/hope_live/templates/pages/landing.html:324
 msgid "Low"
 msgstr "Bajo"
 
-#: src/hope_live/templates/pages/landing.html:320
+#: src/hope_live/templates/pages/landing.html:325
 msgid "Reach"
 msgstr "Cobertura"
 
-#: src/hope_live/templates/pages/landing.html:322
+#: src/hope_live/templates/pages/landing.html:327
 msgid "Other"
 msgstr "Otro"
 
-#: src/hope_live/templates/pages/landing.html:324
+#: src/hope_live/templates/pages/landing.html:329
 msgid "Pause"
 msgstr "Pausa"
 
-#: src/hope_live/templates/pages/landing.html:325
+#: src/hope_live/templates/pages/landing.html:330
 msgid "Year animation is disabled by your reduced-motion preference."
 msgstr ""
 
-#: src/hope_live/templates/pages/landing.html:326
+#: src/hope_live/templates/pages/landing.html:331
 msgid "Data could not be loaded. Please refresh."
 msgstr "No se pudieron cargar los datos. Actualice la página."
 
-#: src/hope_live/templates/pages/landing.html:327
+#: src/hope_live/templates/pages/landing.html:332
 msgid "countries selected"
 msgstr "países seleccionados"
 
-#: src/hope_live/templates/pages/landing.html:328
+#: src/hope_live/templates/pages/landing.html:333
 msgid "Sector"
 msgstr "Sector"
 
-#: src/hope_live/templates/pages/landing.html:331
+#: src/hope_live/templates/pages/landing.html:336
 msgid "Remove"
 msgstr "Quitar"
 
-#: src/hope_live/templates/pages/landing.html:332
+#: src/hope_live/templates/pages/landing.html:337
 msgid "Loading..."
 msgstr "Cargando..."
 
-#: src/hope_live/templates/pages/landing.html:333
+#: src/hope_live/templates/pages/landing.html:338
 msgid "years of data available."
 msgstr "años de datos disponibles."
 
-#: src/hope_live/templates/pages/landing.html:334
+#: src/hope_live/templates/pages/landing.html:339
 msgid "Education"
 msgstr "Educación"
 
-#: src/hope_live/templates/pages/landing.html:335
+#: src/hope_live/templates/pages/landing.html:340
 msgid "Health"
 msgstr "Salud"
 
-#: src/hope_live/templates/pages/landing.html:336
+#: src/hope_live/templates/pages/landing.html:341
 msgid "WASH"
 msgstr "Agua, saneamiento e higiene (WASH)"
 
-#: src/hope_live/templates/pages/landing.html:337
+#: src/hope_live/templates/pages/landing.html:342
 msgid "Nutrition"
 msgstr "Nutrición"
 
-#: src/hope_live/templates/pages/landing.html:338
+#: src/hope_live/templates/pages/landing.html:343
 msgid "Child Protection"
 msgstr "Protección de la infancia"
 
-#: src/hope_live/templates/pages/landing.html:339
+#: src/hope_live/templates/pages/landing.html:344
 msgid "Social Protection"
 msgstr "Protección social"
 
-#: src/hope_live/templates/pages/landing.html:340
+#: src/hope_live/templates/pages/landing.html:345
 msgid "Social Policy"
 msgstr "Política social"
 
-#: src/hope_live/templates/pages/landing.html:341
+#: src/hope_live/templates/pages/landing.html:346
 msgid "Multi-purpose Cash"
 msgstr "Efectivo multipropósito"
 
-#: src/hope_live/templates/pages/landing.html:342
+#: src/hope_live/templates/pages/landing.html:347
 msgid "Winterization"
 msgstr "Asistencia de invierno"
 
-#: src/hope_live/templates/pages/landing.html:343
+#: src/hope_live/templates/pages/landing.html:348
 msgid "Mobile Money"
 msgstr "Dinero móvil"
 
-#: src/hope_live/templates/pages/landing.html:344
+#: src/hope_live/templates/pages/landing.html:349
 msgid "Bank Transfer"
 msgstr "Transferencia bancaria"
 
-#: src/hope_live/templates/pages/landing.html:345
+#: src/hope_live/templates/pages/landing.html:350
 msgid "Transfer to Account"
 msgstr "Transferencia a cuenta"
 
-#: src/hope_live/templates/pages/landing.html:346
+#: src/hope_live/templates/pages/landing.html:351
 msgid "Cash in Hand"
 msgstr "Efectivo en mano"
 
-#: src/hope_live/templates/pages/landing.html:347
+#: src/hope_live/templates/pages/landing.html:352
 msgid "Cash on Site"
 msgstr "Efectivo en punto de entrega"
 
-#: src/hope_live/templates/pages/landing.html:348
+#: src/hope_live/templates/pages/landing.html:353
 msgid "Cash Over the Counter"
 msgstr "Efectivo por ventanilla"
 
-#: src/hope_live/templates/pages/landing.html:349
+#: src/hope_live/templates/pages/landing.html:354
 msgid "Paper Voucher"
 msgstr "Cupón impreso"
 
-#: src/hope_live/templates/pages/landing.html:350
+#: src/hope_live/templates/pages/landing.html:355
 msgid "e-Voucher"
 msgstr "Cupón electrónico"
 
-#: src/hope_live/templates/pages/landing.html:351
+#: src/hope_live/templates/pages/landing.html:356
 msgid "Voucher"
 msgstr "Cupón"
 
-#: src/hope_live/templates/pages/landing.html:352
+#: src/hope_live/templates/pages/landing.html:357
 msgid "Prepaid Card"
 msgstr "Tarjeta prepago"
 
-#: src/hope_live/templates/pages/landing.html:353
+#: src/hope_live/templates/pages/landing.html:358
 msgid "ATM Card"
 msgstr "Tarjeta de cajero automático"
 
@@ -1157,175 +1177,183 @@ msgstr ""
 "Indicadores de riesgo operativo, cuellos de botella sistémicos y gestión de "
 "excepciones"
 
-#: src/hope_live/templates/pages/risk.html:24
+#: src/hope_live/templates/pages/risk.html:20
+msgid "Loading risk data…"
+msgstr ""
+
+#: src/hope_live/templates/pages/risk.html:23
+msgid "Retry"
+msgstr ""
+
+#: src/hope_live/templates/pages/risk.html:34
 msgid "All categories"
 msgstr "Todas las categorías"
 
-#: src/hope_live/templates/pages/risk.html:27
+#: src/hope_live/templates/pages/risk.html:37
 msgid "Fiduciary"
 msgstr "Fiduciario"
 
-#: src/hope_live/templates/pages/risk.html:30
+#: src/hope_live/templates/pages/risk.html:40
 msgid "Safeguarding"
 msgstr "Salvaguardia"
 
-#: src/hope_live/templates/pages/risk.html:33
+#: src/hope_live/templates/pages/risk.html:43
 msgid "Programmatic"
 msgstr "Programático"
 
-#: src/hope_live/templates/pages/risk.html:36
+#: src/hope_live/templates/pages/risk.html:46
 msgid "Operational"
 msgstr "Operativo"
 
-#: src/hope_live/templates/pages/risk.html:39
+#: src/hope_live/templates/pages/risk.html:49
 msgid "Compliance"
 msgstr "Cumplimiento"
 
-#: src/hope_live/templates/pages/risk.html:52
+#: src/hope_live/templates/pages/risk.html:62
 msgid "Clear country filter"
 msgstr "Borrar filtro de país"
 
-#: src/hope_live/templates/pages/risk.html:63
+#: src/hope_live/templates/pages/risk.html:73
 msgid "Programme:"
 msgstr "Programa:"
 
-#: src/hope_live/templates/pages/risk.html:67
+#: src/hope_live/templates/pages/risk.html:77
 msgid "All programmes"
 msgstr "Todos los programas"
 
-#: src/hope_live/templates/pages/risk.html:70
+#: src/hope_live/templates/pages/risk.html:80
 msgid "Clear programme filter"
 msgstr "Borrar filtro de programa"
 
-#: src/hope_live/templates/pages/risk.html:88
+#: src/hope_live/templates/pages/risk.html:98
 msgid "Risk indicators"
 msgstr "Indicadores de riesgo"
 
-#: src/hope_live/templates/pages/risk.html:90
+#: src/hope_live/templates/pages/risk.html:100
 msgid "Indicators with an active flag"
 msgstr "Indicadores con una alerta activa"
 
-#: src/hope_live/templates/pages/risk.html:101
+#: src/hope_live/templates/pages/risk.html:111
 msgid "Critical indicators"
 msgstr "Indicadores críticos"
 
-#: src/hope_live/templates/pages/risk.html:103
+#: src/hope_live/templates/pages/risk.html:113
 msgid "Require immediate action"
 msgstr "Requieren acción inmediata"
 
-#: src/hope_live/templates/pages/risk.html:114
-#: src/hope_live/templates/pages/risk.html:118
+#: src/hope_live/templates/pages/risk.html:124
+#: src/hope_live/templates/pages/risk.html:128
 msgid "Risk distribution by status"
 msgstr "Distribución de riesgos por estado"
 
-#: src/hope_live/templates/pages/risk.html:115
+#: src/hope_live/templates/pages/risk.html:125
 msgid "Indicators"
 msgstr "Indicadores"
 
-#: src/hope_live/templates/pages/risk.html:117
+#: src/hope_live/templates/pages/risk.html:127
 msgid "Counts of indicators, not summed affected records"
 msgstr "Recuento de indicadores, no suma de registros afectados"
 
-#: src/hope_live/templates/pages/risk.html:125
+#: src/hope_live/templates/pages/risk.html:135
 msgid "Risk distribution by module"
 msgstr "Distribución de riesgos por módulo"
 
-#: src/hope_live/templates/pages/risk.html:126
+#: src/hope_live/templates/pages/risk.html:136
 msgid "5 modules"
 msgstr "5 módulos"
 
-#: src/hope_live/templates/pages/risk.html:128
+#: src/hope_live/templates/pages/risk.html:138
 msgid "Click any module to filter operational cards"
 msgstr "Haga clic en cualquier módulo para filtrar las tarjetas operativas"
 
-#: src/hope_live/templates/pages/risk.html:137
+#: src/hope_live/templates/pages/risk.html:147
 msgid "Issues timeline"
 msgstr "Cronología de incidencias"
 
-#: src/hope_live/templates/pages/risk.html:138
+#: src/hope_live/templates/pages/risk.html:148
 msgid "Flagged indicators"
 msgstr "Indicadores señalados"
 
-#: src/hope_live/templates/pages/risk.html:149
+#: src/hope_live/templates/pages/risk.html:159
 msgid "Risk status color guide:"
 msgstr "Guía de colores del estado de riesgo:"
 
-#: src/hope_live/templates/pages/risk.html:153
+#: src/hope_live/templates/pages/risk.html:163
 msgid "Critical"
 msgstr "Crítico"
 
-#: src/hope_live/templates/pages/risk.html:157
+#: src/hope_live/templates/pages/risk.html:167
 msgid "Warning"
 msgstr "Advertencia"
 
-#: src/hope_live/templates/pages/risk.html:161
+#: src/hope_live/templates/pages/risk.html:171
 msgid "Caution"
 msgstr "Precaución"
 
-#: src/hope_live/templates/pages/risk.html:165
+#: src/hope_live/templates/pages/risk.html:175
 msgid "Normal"
 msgstr "Normal"
 
-#: src/hope_live/templates/pages/risk.html:172
+#: src/hope_live/templates/pages/risk.html:182
 msgid ""
 "Thresholds vary by indicator; open the indicator info for the exact bands."
 msgstr ""
 "Los umbrales varían según el indicador; abra la información del indicador "
 "para ver las bandas exactas."
 
-#: src/hope_live/templates/pages/risk.html:183
+#: src/hope_live/templates/pages/risk.html:193
 msgid "All risk indicators"
 msgstr "Todos los indicadores de riesgo"
 
-#: src/hope_live/templates/pages/risk.html:184
+#: src/hope_live/templates/pages/risk.html:194
 msgid "Itemized operational metrics by indicator and programme"
 msgstr "Métricas operativas detalladas por indicador y programa"
 
-#: src/hope_live/templates/pages/risk.html:190
+#: src/hope_live/templates/pages/risk.html:200
 msgid "Register"
 msgstr "Registro"
 
-#: src/hope_live/templates/pages/risk.html:191
+#: src/hope_live/templates/pages/risk.html:201
 msgid "Risk Indicator"
 msgstr "Indicador de riesgo"
 
-#: src/hope_live/templates/pages/risk.html:193
+#: src/hope_live/templates/pages/risk.html:203
 msgid "Module"
 msgstr "Módulo"
 
-#: src/hope_live/templates/pages/risk.html:194
+#: src/hope_live/templates/pages/risk.html:204
 msgid "Programme"
 msgstr "Programa"
 
-#: src/hope_live/templates/pages/risk.html:195
+#: src/hope_live/templates/pages/risk.html:205
 msgid "Status"
 msgstr "Estado"
 
-#: src/hope_live/templates/pages/risk.html:196
+#: src/hope_live/templates/pages/risk.html:206
 msgid "Trend"
 msgstr "Tendencia"
 
-#: src/hope_live/templates/pages/risk.html:197
+#: src/hope_live/templates/pages/risk.html:207
 #, fuzzy, python-format
 #| msgid "Weighted %"
 msgid "Weighted %%"
 msgstr "% ponderado"
 
-#: src/hope_live/templates/pages/risk.html:198
+#: src/hope_live/templates/pages/risk.html:208
 msgid "Issues"
 msgstr "Incidencias"
 
-#: src/hope_live/templates/pages/risk.html:200
+#: src/hope_live/templates/pages/risk.html:210
 #, fuzzy
 #| msgid "Issues / denominator"
 msgid "Denominator"
 msgstr "Casos / denominador"
 
-#: src/hope_live/templates/pages/risk.html:201
+#: src/hope_live/templates/pages/risk.html:211
 msgid "Threshold"
 msgstr "Umbral"
 
-#: src/hope_live/templates/pages/risk.html:202
+#: src/hope_live/templates/pages/risk.html:212
 msgid "Recommended action"
 msgstr "Acción recomendada"
 
@@ -3609,29 +3637,14 @@ msgstr ""
 #~ msgid "Sum of ticket_count."
 #~ msgstr "Suma de ticket_count."
 
-#~ msgid "Children Reached"
-#~ msgstr "Niños alcanzados"
-
 #~ msgid "HOPE reach"
 #~ msgstr "Cobertura de HOPE"
-
-#~ msgid "Families Reached"
-#~ msgstr "Familias alcanzadas"
-
-#~ msgid "Individuals Reached"
-#~ msgstr "Personas alcanzadas"
 
 #~ msgid "People reached"
 #~ msgstr "Personas alcanzadas"
 
-#~ msgid "Social Workers Reached"
-#~ msgstr "Trabajadores sociales alcanzados"
-
 #~ msgid "Frontline workforce assisted"
 #~ msgstr "Personal de primera línea asistido"
-
-#~ msgid "Cash Delivered (USD)"
-#~ msgstr "Efectivo entregado (USD)"
 
 #~ msgid "Responsible data"
 #~ msgstr "Gestión responsable de datos"

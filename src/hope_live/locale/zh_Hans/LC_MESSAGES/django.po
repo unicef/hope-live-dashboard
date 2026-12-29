@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 09:45+0000\n"
+"POT-Creation-Date: 2026-12-29 13:55+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,27 +18,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/hope_live/config/settings.py:168
+#: src/hope_live/config/settings.py:173
 msgid "Spanish"
 msgstr "西班牙语"
 
-#: src/hope_live/config/settings.py:169
+#: src/hope_live/config/settings.py:174
 msgid "French"
 msgstr "法语"
 
-#: src/hope_live/config/settings.py:170
+#: src/hope_live/config/settings.py:175
 msgid "English"
 msgstr "英语"
 
-#: src/hope_live/config/settings.py:171
+#: src/hope_live/config/settings.py:176
 msgid "Arabic"
 msgstr "阿拉伯语"
 
-#: src/hope_live/config/settings.py:172
+#: src/hope_live/config/settings.py:177
 msgid "Russian"
 msgstr "俄语"
 
-#: src/hope_live/config/settings.py:173
+#: src/hope_live/config/settings.py:178
 msgid "Chinese"
 msgstr "中文"
 
@@ -80,7 +80,7 @@ msgstr "提交问题"
 #: src/hope_live/templates/includes/chart_info.html:5
 #: src/hope_live/templates/includes/chart_info.html:13
 #: src/hope_live/templates/includes/chart_info.html:15
-#: src/hope_live/templates/pages/landing.html:298
+#: src/hope_live/templates/pages/landing.html:303
 msgid "Methodology"
 msgstr "方法"
 
@@ -273,7 +273,7 @@ msgstr "付款笔数"
 
 #: src/hope_live/templates/pages/completion.html:28
 #: src/hope_live/templates/pages/dashboard.html:25
-#: src/hope_live/templates/pages/risk.html:199
+#: src/hope_live/templates/pages/risk.html:209
 msgid "Amount (USD)"
 msgstr "金额 (美元)"
 
@@ -281,7 +281,7 @@ msgstr "金额 (美元)"
 #: src/hope_live/templates/pages/dashboard.html:48
 #: src/hope_live/templates/pages/demographic.html:55
 #: src/hope_live/templates/pages/grievance.html:32
-#: src/hope_live/templates/pages/risk.html:45
+#: src/hope_live/templates/pages/risk.html:55
 msgid "Country:"
 msgstr "国家："
 
@@ -294,8 +294,8 @@ msgstr "国家："
 #: src/hope_live/templates/pages/grievance.html:33
 #: src/hope_live/templates/pages/grievance.html:34
 #: src/hope_live/templates/pages/landing.html:100
-#: src/hope_live/templates/pages/landing.html:312
-#: src/hope_live/templates/pages/risk.html:49
+#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/risk.html:59
 msgid "All countries"
 msgstr "所有国家"
 
@@ -549,8 +549,8 @@ msgid "View demographic metrics by:"
 msgstr "按以下维度查看人口统计指标："
 
 #: src/hope_live/templates/pages/demographic.html:26
-#: src/hope_live/templates/pages/landing.html:196
-#: src/hope_live/templates/pages/landing.html:316
+#: src/hope_live/templates/pages/landing.html:201
+#: src/hope_live/templates/pages/landing.html:321
 msgid "Individuals"
 msgstr "个人"
 
@@ -559,8 +559,8 @@ msgid "Households"
 msgstr "家庭"
 
 #: src/hope_live/templates/pages/demographic.html:32
-#: src/hope_live/templates/pages/landing.html:194
-#: src/hope_live/templates/pages/landing.html:314
+#: src/hope_live/templates/pages/landing.html:199
+#: src/hope_live/templates/pages/landing.html:319
 msgid "Children"
 msgstr "儿童"
 
@@ -711,7 +711,7 @@ msgid "Closed"
 msgstr "已关闭"
 
 #: src/hope_live/templates/pages/grievance.html:95
-#: src/hope_live/templates/pages/landing.html:321
+#: src/hope_live/templates/pages/landing.html:326
 msgid "Not specified"
 msgstr "未指定"
 
@@ -820,12 +820,12 @@ msgid "Year"
 msgstr "年份"
 
 #: src/hope_live/templates/pages/landing.html:88
-#: src/hope_live/templates/pages/landing.html:311
+#: src/hope_live/templates/pages/landing.html:316
 msgid "All years"
 msgstr "所有年份"
 
 #: src/hope_live/templates/pages/landing.html:93
-#: src/hope_live/templates/pages/risk.html:192
+#: src/hope_live/templates/pages/risk.html:202
 msgid "Country"
 msgstr "国家"
 
@@ -851,236 +851,256 @@ msgid "Reset"
 msgstr "重置"
 
 #: src/hope_live/templates/pages/landing.html:143
-#: src/hope_live/templates/pages/landing.html:323
+#: src/hope_live/templates/pages/landing.html:328
 msgid "Play years"
 msgstr "播放年份"
 
+#: src/hope_live/templates/pages/landing.html:154
+msgid "Children Reached"
+msgstr "受益儿童数"
+
+#: src/hope_live/templates/pages/landing.html:155
+msgid "Families Reached"
+msgstr "受益家庭数"
+
+#: src/hope_live/templates/pages/landing.html:156
+msgid "Individuals Reached"
+msgstr "受益人数"
+
+#: src/hope_live/templates/pages/landing.html:157
+msgid "Social Workers Reached"
+msgstr "受益社会工作者数"
+
 #: src/hope_live/templates/pages/landing.html:158
+msgid "Cash Delivered (USD)"
+msgstr "已发放现金（美元）"
+
+#: src/hope_live/templates/pages/landing.html:163
 msgid "People & Families"
 msgstr "个人与家庭"
 
-#: src/hope_live/templates/pages/landing.html:170
-#: src/hope_live/templates/pages/landing.html:198
-#: src/hope_live/templates/pages/landing.html:317
+#: src/hope_live/templates/pages/landing.html:175
+#: src/hope_live/templates/pages/landing.html:203
+#: src/hope_live/templates/pages/landing.html:322
 msgid "Cash"
 msgstr "现金"
 
-#: src/hope_live/templates/pages/landing.html:186
+#: src/hope_live/templates/pages/landing.html:191
 msgid "Where cash assistance reaches children and families"
 msgstr "现金援助惠及儿童和家庭的地区分布"
 
-#: src/hope_live/templates/pages/landing.html:187
+#: src/hope_live/templates/pages/landing.html:192
 msgid "Country-level reach for the selected year"
 msgstr "所选年份的国家覆盖率"
 
-#: src/hope_live/templates/pages/landing.html:191
+#: src/hope_live/templates/pages/landing.html:196
 msgid "Map metric"
 msgstr "地图指标"
 
-#: src/hope_live/templates/pages/landing.html:195
-#: src/hope_live/templates/pages/landing.html:315
+#: src/hope_live/templates/pages/landing.html:200
+#: src/hope_live/templates/pages/landing.html:320
 msgid "Families"
 msgstr "家庭"
 
-#: src/hope_live/templates/pages/landing.html:197
-#: src/hope_live/templates/pages/landing.html:330
+#: src/hope_live/templates/pages/landing.html:202
+#: src/hope_live/templates/pages/landing.html:335
 msgid "Social Workers"
 msgstr "社会工作者"
 
-#: src/hope_live/templates/pages/landing.html:207
-#: src/hope_live/templates/pages/landing.html:208
+#: src/hope_live/templates/pages/landing.html:212
+#: src/hope_live/templates/pages/landing.html:213
 msgid "Reset view"
 msgstr "重置视图"
 
-#: src/hope_live/templates/pages/landing.html:213
-#: src/hope_live/templates/pages/landing.html:214
+#: src/hope_live/templates/pages/landing.html:218
+#: src/hope_live/templates/pages/landing.html:219
 msgid "Zoom in"
 msgstr "放大"
 
-#: src/hope_live/templates/pages/landing.html:219
-#: src/hope_live/templates/pages/landing.html:220
+#: src/hope_live/templates/pages/landing.html:224
+#: src/hope_live/templates/pages/landing.html:225
 msgid "Zoom out"
 msgstr "缩小"
 
-#: src/hope_live/templates/pages/landing.html:226
+#: src/hope_live/templates/pages/landing.html:231
 msgid ""
 "Darker shading means a higher value. Select a country to filter the page."
 msgstr "颜色越深表示数值越高。选择国家/地区以筛选页面。"
 
-#: src/hope_live/templates/pages/landing.html:237
+#: src/hope_live/templates/pages/landing.html:242
 msgid "Cash assistance by sector"
 msgstr "按部门分列的现金援助"
 
-#: src/hope_live/templates/pages/landing.html:238
+#: src/hope_live/templates/pages/landing.html:243
 msgid "Share of delivered cash by programme sector."
 msgstr "按项目部门分列的已发放现金援助占比。"
 
-#: src/hope_live/templates/pages/landing.html:238
-#: src/hope_live/templates/pages/landing.html:269
+#: src/hope_live/templates/pages/landing.html:243
+#: src/hope_live/templates/pages/landing.html:274
 msgid "Click a slice to filter."
 msgstr "点击扇区进行筛选。"
 
-#: src/hope_live/templates/pages/landing.html:254
+#: src/hope_live/templates/pages/landing.html:259
 msgid "Trends over time"
 msgstr "随时间变化的趋势"
 
-#: src/hope_live/templates/pages/landing.html:255
+#: src/hope_live/templates/pages/landing.html:260
 msgid ""
 "Children, families, individuals, social workers and cash for the selected "
 "scope."
 msgstr "所选范围内的儿童、家庭、个人、社会工作者和现金。"
 
-#: src/hope_live/templates/pages/landing.html:268
-#: src/hope_live/templates/pages/landing.html:329
+#: src/hope_live/templates/pages/landing.html:273
+#: src/hope_live/templates/pages/landing.html:334
 msgid "Delivery mechanism"
 msgstr "发放方式"
 
-#: src/hope_live/templates/pages/landing.html:269
+#: src/hope_live/templates/pages/landing.html:274
 msgid "How cash reaches people: delivery mechanism share."
 msgstr "现金如何送达受益人：各发放方式占比。"
 
-#: src/hope_live/templates/pages/landing.html:286
+#: src/hope_live/templates/pages/landing.html:291
 msgid "Data protection"
 msgstr "数据保护"
 
-#: src/hope_live/templates/pages/landing.html:288
+#: src/hope_live/templates/pages/landing.html:293
 msgid "Read UNICEF's data protection policy."
 msgstr "阅读联合国儿童基金会数据保护政策。"
 
-#: src/hope_live/templates/pages/landing.html:300
+#: src/hope_live/templates/pages/landing.html:305
 msgid "How HOPE data is produced and the standards applied."
 msgstr "HOPE 数据的生成方式及适用标准。"
 
-#: src/hope_live/templates/pages/landing.html:313
-#: src/hope_live/templates/pages/risk.html:169
+#: src/hope_live/templates/pages/landing.html:318
+#: src/hope_live/templates/pages/risk.html:179
 msgid "No data"
 msgstr "无数据"
 
-#: src/hope_live/templates/pages/landing.html:318
+#: src/hope_live/templates/pages/landing.html:323
 msgid "High"
 msgstr "高"
 
-#: src/hope_live/templates/pages/landing.html:319
+#: src/hope_live/templates/pages/landing.html:324
 msgid "Low"
 msgstr "低"
 
-#: src/hope_live/templates/pages/landing.html:320
+#: src/hope_live/templates/pages/landing.html:325
 msgid "Reach"
 msgstr "覆盖"
 
-#: src/hope_live/templates/pages/landing.html:322
+#: src/hope_live/templates/pages/landing.html:327
 msgid "Other"
 msgstr "其他"
 
-#: src/hope_live/templates/pages/landing.html:324
+#: src/hope_live/templates/pages/landing.html:329
 msgid "Pause"
 msgstr "暂停"
 
-#: src/hope_live/templates/pages/landing.html:325
+#: src/hope_live/templates/pages/landing.html:330
 msgid "Year animation is disabled by your reduced-motion preference."
 msgstr ""
 
-#: src/hope_live/templates/pages/landing.html:326
+#: src/hope_live/templates/pages/landing.html:331
 msgid "Data could not be loaded. Please refresh."
 msgstr "无法加载数据。请刷新。"
 
-#: src/hope_live/templates/pages/landing.html:327
+#: src/hope_live/templates/pages/landing.html:332
 msgid "countries selected"
 msgstr "个已选国家"
 
-#: src/hope_live/templates/pages/landing.html:328
+#: src/hope_live/templates/pages/landing.html:333
 msgid "Sector"
 msgstr "部门"
 
-#: src/hope_live/templates/pages/landing.html:331
+#: src/hope_live/templates/pages/landing.html:336
 msgid "Remove"
 msgstr "移除"
 
-#: src/hope_live/templates/pages/landing.html:332
+#: src/hope_live/templates/pages/landing.html:337
 msgid "Loading..."
 msgstr "加载中..."
 
-#: src/hope_live/templates/pages/landing.html:333
+#: src/hope_live/templates/pages/landing.html:338
 msgid "years of data available."
 msgstr "年可用数据。"
 
-#: src/hope_live/templates/pages/landing.html:334
+#: src/hope_live/templates/pages/landing.html:339
 msgid "Education"
 msgstr "教育"
 
-#: src/hope_live/templates/pages/landing.html:335
+#: src/hope_live/templates/pages/landing.html:340
 msgid "Health"
 msgstr "卫生与健康"
 
-#: src/hope_live/templates/pages/landing.html:336
+#: src/hope_live/templates/pages/landing.html:341
 msgid "WASH"
 msgstr "水、环境卫生和个人卫生 (WASH)"
 
-#: src/hope_live/templates/pages/landing.html:337
+#: src/hope_live/templates/pages/landing.html:342
 msgid "Nutrition"
 msgstr "营养"
 
-#: src/hope_live/templates/pages/landing.html:338
+#: src/hope_live/templates/pages/landing.html:343
 msgid "Child Protection"
 msgstr "儿童保护"
 
-#: src/hope_live/templates/pages/landing.html:339
+#: src/hope_live/templates/pages/landing.html:344
 msgid "Social Protection"
 msgstr "社会保护"
 
-#: src/hope_live/templates/pages/landing.html:340
+#: src/hope_live/templates/pages/landing.html:345
 msgid "Social Policy"
 msgstr "社会政策"
 
-#: src/hope_live/templates/pages/landing.html:341
+#: src/hope_live/templates/pages/landing.html:346
 msgid "Multi-purpose Cash"
 msgstr "多用途现金援助"
 
-#: src/hope_live/templates/pages/landing.html:342
+#: src/hope_live/templates/pages/landing.html:347
 msgid "Winterization"
 msgstr "过冬援助"
 
-#: src/hope_live/templates/pages/landing.html:343
+#: src/hope_live/templates/pages/landing.html:348
 msgid "Mobile Money"
 msgstr "移动货币"
 
-#: src/hope_live/templates/pages/landing.html:344
+#: src/hope_live/templates/pages/landing.html:349
 msgid "Bank Transfer"
 msgstr "银行转账"
 
-#: src/hope_live/templates/pages/landing.html:345
+#: src/hope_live/templates/pages/landing.html:350
 msgid "Transfer to Account"
 msgstr "账户转账"
 
-#: src/hope_live/templates/pages/landing.html:346
+#: src/hope_live/templates/pages/landing.html:351
 msgid "Cash in Hand"
 msgstr "直接发放现金"
 
-#: src/hope_live/templates/pages/landing.html:347
+#: src/hope_live/templates/pages/landing.html:352
 msgid "Cash on Site"
 msgstr "现场发放现金"
 
-#: src/hope_live/templates/pages/landing.html:348
+#: src/hope_live/templates/pages/landing.html:353
 msgid "Cash Over the Counter"
 msgstr "柜台现金支取"
 
-#: src/hope_live/templates/pages/landing.html:349
+#: src/hope_live/templates/pages/landing.html:354
 msgid "Paper Voucher"
 msgstr "纸质代金券"
 
-#: src/hope_live/templates/pages/landing.html:350
+#: src/hope_live/templates/pages/landing.html:355
 msgid "e-Voucher"
 msgstr "电子代金券"
 
-#: src/hope_live/templates/pages/landing.html:351
+#: src/hope_live/templates/pages/landing.html:356
 msgid "Voucher"
 msgstr "代金券"
 
-#: src/hope_live/templates/pages/landing.html:352
+#: src/hope_live/templates/pages/landing.html:357
 msgid "Prepaid Card"
 msgstr "预付卡"
 
-#: src/hope_live/templates/pages/landing.html:353
+#: src/hope_live/templates/pages/landing.html:358
 msgid "ATM Card"
 msgstr "ATM 卡"
 
@@ -1120,173 +1140,181 @@ msgid ""
 "Operational risk indicators, systemic bottlenecks & exception management"
 msgstr "运营风险指标、系统性瓶颈与异常管理"
 
-#: src/hope_live/templates/pages/risk.html:24
+#: src/hope_live/templates/pages/risk.html:20
+msgid "Loading risk data…"
+msgstr ""
+
+#: src/hope_live/templates/pages/risk.html:23
+msgid "Retry"
+msgstr ""
+
+#: src/hope_live/templates/pages/risk.html:34
 msgid "All categories"
 msgstr "所有类别"
 
-#: src/hope_live/templates/pages/risk.html:27
+#: src/hope_live/templates/pages/risk.html:37
 msgid "Fiduciary"
 msgstr "受托财务风险"
 
-#: src/hope_live/templates/pages/risk.html:30
+#: src/hope_live/templates/pages/risk.html:40
 msgid "Safeguarding"
 msgstr "保护机制"
 
-#: src/hope_live/templates/pages/risk.html:33
+#: src/hope_live/templates/pages/risk.html:43
 msgid "Programmatic"
 msgstr "项目执行风险"
 
-#: src/hope_live/templates/pages/risk.html:36
+#: src/hope_live/templates/pages/risk.html:46
 msgid "Operational"
 msgstr "运营风险"
 
-#: src/hope_live/templates/pages/risk.html:39
+#: src/hope_live/templates/pages/risk.html:49
 msgid "Compliance"
 msgstr "合规风险"
 
-#: src/hope_live/templates/pages/risk.html:52
+#: src/hope_live/templates/pages/risk.html:62
 msgid "Clear country filter"
 msgstr "清除国家筛选"
 
-#: src/hope_live/templates/pages/risk.html:63
+#: src/hope_live/templates/pages/risk.html:73
 msgid "Programme:"
 msgstr "项目："
 
-#: src/hope_live/templates/pages/risk.html:67
+#: src/hope_live/templates/pages/risk.html:77
 msgid "All programmes"
 msgstr "所有项目"
 
-#: src/hope_live/templates/pages/risk.html:70
+#: src/hope_live/templates/pages/risk.html:80
 msgid "Clear programme filter"
 msgstr "清除项目筛选"
 
-#: src/hope_live/templates/pages/risk.html:88
+#: src/hope_live/templates/pages/risk.html:98
 msgid "Risk indicators"
 msgstr "风险指标"
 
-#: src/hope_live/templates/pages/risk.html:90
+#: src/hope_live/templates/pages/risk.html:100
 msgid "Indicators with an active flag"
 msgstr "有活跃标记的指标"
 
-#: src/hope_live/templates/pages/risk.html:101
+#: src/hope_live/templates/pages/risk.html:111
 msgid "Critical indicators"
 msgstr "严重指标"
 
-#: src/hope_live/templates/pages/risk.html:103
+#: src/hope_live/templates/pages/risk.html:113
 msgid "Require immediate action"
 msgstr "需要立即处理"
 
-#: src/hope_live/templates/pages/risk.html:114
-#: src/hope_live/templates/pages/risk.html:118
+#: src/hope_live/templates/pages/risk.html:124
+#: src/hope_live/templates/pages/risk.html:128
 msgid "Risk distribution by status"
 msgstr "按状态划分的风险分布"
 
-#: src/hope_live/templates/pages/risk.html:115
+#: src/hope_live/templates/pages/risk.html:125
 msgid "Indicators"
 msgstr "指标"
 
-#: src/hope_live/templates/pages/risk.html:117
+#: src/hope_live/templates/pages/risk.html:127
 msgid "Counts of indicators, not summed affected records"
 msgstr "指标数量，而非受影响记录总和"
 
-#: src/hope_live/templates/pages/risk.html:125
+#: src/hope_live/templates/pages/risk.html:135
 msgid "Risk distribution by module"
 msgstr "按模块分列的风险分布"
 
-#: src/hope_live/templates/pages/risk.html:126
+#: src/hope_live/templates/pages/risk.html:136
 msgid "5 modules"
 msgstr "5 个模块"
 
-#: src/hope_live/templates/pages/risk.html:128
+#: src/hope_live/templates/pages/risk.html:138
 msgid "Click any module to filter operational cards"
 msgstr "点击任意模块以筛选运营卡片"
 
-#: src/hope_live/templates/pages/risk.html:137
+#: src/hope_live/templates/pages/risk.html:147
 msgid "Issues timeline"
 msgstr "问题时间线"
 
-#: src/hope_live/templates/pages/risk.html:138
+#: src/hope_live/templates/pages/risk.html:148
 msgid "Flagged indicators"
 msgstr "已标记指标"
 
-#: src/hope_live/templates/pages/risk.html:149
+#: src/hope_live/templates/pages/risk.html:159
 msgid "Risk status color guide:"
 msgstr "风险状态颜色图例："
 
-#: src/hope_live/templates/pages/risk.html:153
+#: src/hope_live/templates/pages/risk.html:163
 msgid "Critical"
 msgstr "严重"
 
-#: src/hope_live/templates/pages/risk.html:157
+#: src/hope_live/templates/pages/risk.html:167
 msgid "Warning"
 msgstr "警告"
 
-#: src/hope_live/templates/pages/risk.html:161
+#: src/hope_live/templates/pages/risk.html:171
 msgid "Caution"
 msgstr "注意"
 
-#: src/hope_live/templates/pages/risk.html:165
+#: src/hope_live/templates/pages/risk.html:175
 msgid "Normal"
 msgstr "正常"
 
-#: src/hope_live/templates/pages/risk.html:172
+#: src/hope_live/templates/pages/risk.html:182
 msgid ""
 "Thresholds vary by indicator; open the indicator info for the exact bands."
 msgstr "阈值因指标而异；打开指标信息以查看具体区间。"
 
-#: src/hope_live/templates/pages/risk.html:183
+#: src/hope_live/templates/pages/risk.html:193
 msgid "All risk indicators"
 msgstr "所有风险指标"
 
-#: src/hope_live/templates/pages/risk.html:184
+#: src/hope_live/templates/pages/risk.html:194
 msgid "Itemized operational metrics by indicator and programme"
 msgstr "按指标和项目分列的运营指标明细"
 
-#: src/hope_live/templates/pages/risk.html:190
+#: src/hope_live/templates/pages/risk.html:200
 msgid "Register"
 msgstr "登记册"
 
-#: src/hope_live/templates/pages/risk.html:191
+#: src/hope_live/templates/pages/risk.html:201
 msgid "Risk Indicator"
 msgstr "风险指标"
 
-#: src/hope_live/templates/pages/risk.html:193
+#: src/hope_live/templates/pages/risk.html:203
 msgid "Module"
 msgstr "模块"
 
-#: src/hope_live/templates/pages/risk.html:194
+#: src/hope_live/templates/pages/risk.html:204
 msgid "Programme"
 msgstr "项目"
 
-#: src/hope_live/templates/pages/risk.html:195
+#: src/hope_live/templates/pages/risk.html:205
 msgid "Status"
 msgstr "状态"
 
-#: src/hope_live/templates/pages/risk.html:196
+#: src/hope_live/templates/pages/risk.html:206
 msgid "Trend"
 msgstr "趋势"
 
-#: src/hope_live/templates/pages/risk.html:197
+#: src/hope_live/templates/pages/risk.html:207
 #, fuzzy, python-format
 #| msgid "Weighted %"
 msgid "Weighted %%"
 msgstr "加权 %"
 
-#: src/hope_live/templates/pages/risk.html:198
+#: src/hope_live/templates/pages/risk.html:208
 msgid "Issues"
 msgstr "问题数"
 
-#: src/hope_live/templates/pages/risk.html:200
+#: src/hope_live/templates/pages/risk.html:210
 #, fuzzy
 #| msgid "Issues / denominator"
 msgid "Denominator"
 msgstr "问题数 / 分母"
 
-#: src/hope_live/templates/pages/risk.html:201
+#: src/hope_live/templates/pages/risk.html:211
 msgid "Threshold"
 msgstr "阈值"
 
-#: src/hope_live/templates/pages/risk.html:202
+#: src/hope_live/templates/pages/risk.html:212
 msgid "Recommended action"
 msgstr "建议措施"
 
@@ -3349,29 +3377,14 @@ msgstr ""
 #~ msgid "Sum of ticket_count."
 #~ msgstr "工单计数 (ticket_count) 的总和。"
 
-#~ msgid "Children Reached"
-#~ msgstr "受益儿童数"
-
 #~ msgid "HOPE reach"
 #~ msgstr "HOPE 覆盖范围"
-
-#~ msgid "Families Reached"
-#~ msgstr "受益家庭数"
-
-#~ msgid "Individuals Reached"
-#~ msgstr "受益人数"
 
 #~ msgid "People reached"
 #~ msgstr "受益人数"
 
-#~ msgid "Social Workers Reached"
-#~ msgstr "受益社会工作者数"
-
 #~ msgid "Frontline workforce assisted"
 #~ msgstr "受援一线工作人员"
-
-#~ msgid "Cash Delivered (USD)"
-#~ msgstr "已发放现金（美元）"
 
 #~ msgid "Responsible data"
 #~ msgstr "负责任的数据管理"
