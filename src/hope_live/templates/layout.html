@@ -8,9 +8,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% translate "HOPE Dashboard" %}</title>
+    <link rel="preload"
+          href="{% static 'fonts/NotoSans-Regular.woff2' %}"
+          as="font"
+          type="font/woff2"
+          crossorigin />
+    <link rel="preload" href="{% static 'fonts/NotoSans-Bold.woff2' %}" as="font" type="font/woff2" crossorigin />
     <script src="{% static 'js/d3.min.js' %}"></script>
     <script src="{% static 'js/topojson-client.min.js' %}"></script>
     <script src="{% static_js 'js/theme.js' %}"></script>
+    <script src="{% static_js 'js/chart_helpers.js' %}"></script>
     <script src="{% url 'javascript-catalog' %}"></script>
     {% if ENABLE_WEBSOCKETS %}
     <script src="{% static_js 'js/ws.js' %}"></script>
@@ -19,40 +26,6 @@
     {% issues_tags %}
 
     <style>
-        /* 1. Sidebar styling overrides to match image1.png */
-        aside {
-            background-color: #00adef !important;
-            color: #ffffff !important;
-        }
-
-        aside span {
-            color: inherit !important;
-            font-weight: inherit !important;
-        }
-
-        aside nav a,
-        aside ul li a,
-        aside ul li button {
-            background-color: transparent !important;
-            color: rgba(255, 255, 255, 0.8) !important;
-            padding: 10px 16px !important;
-            border-radius: 8px !important;
-            font-weight: 500 !important;
-        }
-
-        aside nav a:hover,
-        aside ul li a:hover,
-        aside ul li button:hover {
-            background-color: rgba(255, 255, 255, 0.1) !important;
-            color: #ffffff !important;
-        }
-
-        aside nav a.bg-white\/20 {
-            background-color: rgba(255, 255, 255, 0.2) !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-        }
-
         /* Sidebar collapse display controls */
         #nav-toggle:not(:checked) ~ aside span,
         #nav-toggle:not(:checked) ~ aside .peer-checked\:block {
@@ -69,16 +42,21 @@
     </style>
 </head>
 
-<body class="flex min-h-screen bg-gray-50">
+<body class="flex min-h-screen bg-white text-black antialiased font-sans">
+    <div id="global-loading-bar" class="fixed inset-x-0 top-0 z-[100] h-0.5 bg-transparent opacity-0 transition-opacity duration-150 pointer-events-none" aria-hidden="true">
+        <div id="global-loading-bar-fill" class="h-full w-0 bg-unicef-blue transition-all duration-300"></div>
+    </div>
+    <div id="global-loading-status" class="sr-only" role="status" aria-live="polite"></div>
+    {% include "includes/icons_sprite.html" %}
     {% block menu %}
         {% include "menu.html" %}
     {% endblock menu %}
-    <div class="flex flex-col flex-grow">
+    <div class="flex flex-col flex-grow min-w-0">
         {% block header %}
             {% include "header.html" %}
         {% endblock header %}
 
-        <main class="flex-grow p-6">
+        <main class="flex-grow p-4 lg:p-6">
             {% block content %}{% endblock %}
         </main>
 
@@ -87,6 +65,66 @@
         {% endblock footer %}
     </div>
 
+    <script>
+        (function () {
+            var bar = document.getElementById('global-loading-bar');
+            var fill = document.getElementById('global-loading-bar-fill');
+            var status = document.getElementById('global-loading-status');
+            var main = document.querySelector('main');
+            var originalFetch = window.fetch;
+            var pending = 0;
+            var resetTimer = null;
+
+            if (!originalFetch) return;
+
+            function setLoading(active) {
+                if (active) {
+                    pending += 1;
+                    if (resetTimer) {
+                        window.clearTimeout(resetTimer);
+                        resetTimer = null;
+                    }
+                    if (bar) {
+                        bar.classList.remove('opacity-0');
+                        bar.classList.add('opacity-100');
+                    }
+                    if (fill) fill.style.width = '65%';
+                    if (main) main.setAttribute('aria-busy', 'true');
+                    if (status) {
+                        status.textContent = typeof gettext === 'function'
+                            ? gettext('Loading dashboard data…')
+                            : 'Loading dashboard data…';
+                    }
+                    return;
+                }
+
+                pending = Math.max(0, pending - 1);
+                if (pending > 0) return;
+                if (fill) fill.style.width = '100%';
+                if (main) main.removeAttribute('aria-busy');
+                if (status) status.textContent = '';
+                resetTimer = window.setTimeout(function () {
+                    if (bar) {
+                        bar.classList.add('opacity-0');
+                        bar.classList.remove('opacity-100');
+                    }
+                    if (fill) fill.style.width = '0';
+                }, 250);
+            }
+
+            window.fetch = function () {
+                var input = arguments[0];
+                var url = typeof input === 'string' ? input : (input && input.url) || '';
+                if (url.indexOf('/api/analysis/daily-aggregates') === -1) {
+                    return originalFetch.apply(this, arguments);
+                }
+                setLoading(true);
+                return originalFetch.apply(this, arguments).finally(function () {
+                    setLoading(false);
+                });
+            };
+        })();
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 

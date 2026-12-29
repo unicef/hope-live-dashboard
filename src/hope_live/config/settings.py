@@ -71,6 +71,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django.middleware.gzip.GZipMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
@@ -132,6 +133,10 @@ CACHE_URL = env("CACHE_URL")
 CACHES = {
     "default": env.cache("CACHE_URL", default="locmemcache://"),
 }
+# Aggregate API responses are large but only change after a sync. Keep the
+# server/browser cache short enough that dashboards never show stale data for
+# long, while avoiding a full rebuild on every page load.
+AGGREGATE_CACHE_SECONDS = env.int("AGGREGATE_CACHE_SECONDS", 60 * 15)
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators

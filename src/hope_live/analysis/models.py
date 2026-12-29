@@ -13,6 +13,7 @@ class ProgramType(models.TextChoices):
 
     STANDARD = "STANDARD", "Standard programmes"
     SOCIAL = "SOCIAL", "Social workers"
+    UNSPECIFIED = "UNSPECIFIED", "Unspecified payee type"
 
 
 class BaseAggregate(models.Model):
@@ -55,6 +56,7 @@ class BaseAggregate(models.Model):
 
 class FinancialAggregate(BaseAggregate):
     total_usd = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    entitlement_usd = models.DecimalField(max_digits=20, decimal_places=2, default=0)
     total_qty = models.DecimalField(max_digits=20, decimal_places=2, default=0)
     payment_count = models.IntegerField(default=0)
 
@@ -71,8 +73,32 @@ class CompletionAggregate(BaseAggregate):
     total_usd = models.DecimalField(max_digits=20, decimal_places=2, default=0)
 
 
+class GrievanceSource(models.TextChoices):
+    GRIEVANCE = "GRIEVANCE", "Grievance"
+    SYSTEM_FLAG = "SYSTEM_FLAG", "System flag"
+
+
 class GrievanceAggregate(BaseAggregate):
     ticket_count = models.IntegerField(default=0)
+    avg_resolution_days = models.FloatField(default=0)
+    ticket_source = models.CharField(
+        max_length=20,
+        choices=GrievanceSource.choices,
+        default=GrievanceSource.GRIEVANCE,
+        db_index=True,
+    )
+
+    class Meta(BaseAggregate.Meta):
+        abstract = False
+        unique_together = (
+            "date",
+            "time_grain",
+            "country_slug",
+            "dimension_type",
+            "dimension_value",
+            "program_type",
+            "ticket_source",
+        )
 
 
 class RiskSeverity(models.TextChoices):
@@ -107,6 +133,7 @@ class RiskAggregate(BaseAggregate):
 
     module = models.CharField(max_length=50, db_index=True)
     risk_code = models.CharField(max_length=100, db_index=True)
+    register_risk_id = models.CharField(max_length=20, blank=True, default="", db_index=True)
     risk_name = models.CharField(max_length=255)
     description = models.TextField(blank=True, default="")
 
@@ -114,8 +141,20 @@ class RiskAggregate(BaseAggregate):
     category = models.CharField(max_length=20, choices=RiskCategory.choices, blank=True, default="", db_index=True)
 
     issue_count = models.IntegerField(default=0)
+    amount_usd = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    numerator = models.DecimalField(max_digits=20, decimal_places=2, default=0)
+    denominator = models.DecimalField(max_digits=20, decimal_places=2, default=0)
     percentage = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True)
+    caution_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    warning_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    critical_threshold = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True)
+    severity_mode = models.CharField(
+        max_length=20,
+        choices=(("percentage", "Percentage"), ("amount", "Amount"), ("count", "Count")),
+        default="percentage",
+    )
     unit_label = models.CharField(max_length=50, default="payments")
+    action = models.TextField(blank=True, default="")
 
     severity = models.CharField(max_length=20, choices=RiskSeverity.choices, default=RiskSeverity.NORMAL, db_index=True)
     trend = models.CharField(max_length=20, choices=RiskTrend.choices, default=RiskTrend.NEUTRAL)
@@ -147,6 +186,7 @@ class RiskDefinition(models.Model):
     """Catalog of risk indicators (metadata) referenced by RiskAggregate via risk_code."""
 
     risk_code = models.CharField(max_length=100, unique=True)
+    register_risk_id = models.CharField(max_length=20, blank=True, default="")
     module = models.CharField(max_length=50, blank=True, default="")
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, default="")

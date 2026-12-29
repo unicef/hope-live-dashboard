@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-22 08:51+0000\n"
+"POT-Creation-Date: 2026-12-08 09:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,283 +17,396 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:205
-#: src/hope_live/theme/static/js/completion_visuals.js:208
+#: src/hope_live/theme/static/js/completion_visuals.js:293
+#: src/hope_live/theme/static/js/completion_visuals.js:296
+#: src/hope_live/theme/static/js/completion_visuals.js:301
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 #, javascript-format
 msgid "%s out of %s total"
 msgstr "在总共 %s 中占 %s"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:252
+#: src/hope_live/theme/static/js/completion_visuals.js:309
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Partial remainder"
+msgstr "部分未发放余额"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:311
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful"
+msgstr "发放失败"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:312
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Not delivered"
+msgstr "未发放"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:396
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "payments"
 msgstr "付款"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:278
-#: src/hope_live/theme/static/js/completion_visuals.js:302
-#: src/hope_live/theme/static/js/completion_visuals.js:370
-#: src/hope_live/theme/static/js/completion_visuals.js:395
-#: src/hope_live/theme/static/js/dashboard_visuals.js:643
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:451
+#: src/hope_live/theme/static/js/completion_visuals.js:588
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:627
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled"
 msgstr "已对账"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:278
-#: src/hope_live/theme/static/js/completion_visuals.js:310
-#: src/hope_live/theme/static/js/completion_visuals.js:370
-#: src/hope_live/theme/static/js/completion_visuals.js:403
-msgid "Still opened"
-msgstr "仍在营业"
-
-#: src/hope_live/theme/static/js/completion_visuals.js:532
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:459
+#: src/hope_live/theme/static/js/completion_visuals.js:589
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:636
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
-#, fuzzy
-#| msgid "Reconciliation Timeline"
-msgid "Reconciliation rate"
-msgstr "和解时间表"
+msgid "Pending Reconciliation"
+msgstr "待对账"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:533
+#: src/hope_live/theme/static/js/completion_visuals.js:426
+#: src/hope_live/theme/static/js/completion_visuals.js:467
+#: src/hope_live/theme/static/js/completion_visuals.js:590
+#: src/hope_live/theme/static/js/completion_visuals.js:602
+#: src/hope_live/theme/static/js/completion_visuals.js:645
+#: src/hope_live/theme/static/js/completion_visuals.js:926
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery"
+msgstr "未成功发放"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:498
+#: src/hope_live/theme/static/js/completion_visuals.js:729
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/dashboard_visuals.js:495
+#: src/hope_live/theme/static/js/dashboard_visuals.js:648
+#: src/hope_live/theme/static/js/dashboard_visuals.js:667
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:264
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+#: src/hope_live/theme/static/js/grievance_visuals.js:621
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Other"
+msgstr "其他"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:591
+#: src/hope_live/theme/static/js/completion_visuals.js:596
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+#: src/hope_live/theme/static/js/demographic_visuals.js:417
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Total"
+msgstr "总计"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:750
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "No country has both completion and financial data for this period."
+msgstr "本期没有国家同时具备完成情况和财务数据。"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:769
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:804
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Reconciliation rate"
+msgstr "对账率"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:771
+#: src/hope_live/theme/static/js/completion_visuals.js:776
+#: src/hope_live/theme/static/js/completion_visuals.js:834
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Delivery success rate"
-msgstr ""
+msgstr "发放成功率"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:534
+#: src/hope_live/theme/static/js/completion_visuals.js:824
 #: src/hope_live/theme/static/js/completion_visuals.min.js:1
-#, fuzzy
-#| msgid "Reconciled"
-msgid "Reconciled volume"
-msgstr "已对账"
+msgid "80% reference"
+msgstr "80% 参考线"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:542
-#, fuzzy
-#| msgid "Reconciliation Timeline"
-msgid "Reconciliation rate (%)"
-msgstr "和解时间表"
-
-#: src/hope_live/theme/static/js/completion_visuals.js:553
-msgid "Delivery success rate (%)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/completion_visuals.js:657
+#: src/hope_live/theme/static/js/completion_visuals.js:918
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled amount (USD)"
 msgstr "已对账金额 (美元)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:658
-msgid "Still opened amount (USD)"
-msgstr "未清金额 (美元)"
+#: src/hope_live/theme/static/js/completion_visuals.js:919
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Pending Reconciliation amount (USD)"
+msgstr "待对账金额（美元）"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:659
+#: src/hope_live/theme/static/js/completion_visuals.js:920
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Unsuccessful delivery (USD)"
+msgstr "未成功发放（美元）"
+
+#: src/hope_live/theme/static/js/completion_visuals.js:921
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline (USD)"
 msgstr "对账时间线 (美元)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:660
+#: src/hope_live/theme/static/js/completion_visuals.js:922
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country (USD)"
 msgstr "各国对账状态 (美元)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:662
+#: src/hope_live/theme/static/js/completion_visuals.js:924
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciled payments"
-msgstr "核对付款"
+msgstr "已对账付款"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:663
-msgid "Still opened payments"
-msgstr "未清付款"
+#: src/hope_live/theme/static/js/completion_visuals.js:925
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
+msgid "Pending Reconciliation payments"
+msgstr "待对账付款"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:664
-#, fuzzy
-#| msgid "Reconciliation Timeline (USD)"
+#: src/hope_live/theme/static/js/completion_visuals.js:927
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation timeline"
-msgstr "对账时间线 (美元)"
+msgstr "对账时间线"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:665
+#: src/hope_live/theme/static/js/completion_visuals.js:928
+#: src/hope_live/theme/static/js/completion_visuals.min.js:1
 msgid "Reconciliation status by country"
 msgstr "各国对账状态"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:671
-#: src/hope_live/theme/static/js/dashboard_visuals.js:731
-msgid "Cash disbursed by beneficiary group"
-msgstr ""
+#: src/hope_live/theme/static/js/dashboard_visuals.js:67
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Middle East and North Africa (MENA)"
+msgstr "中东和北非 (MENA)"
 
-#: src/hope_live/theme/static/js/completion_visuals.js:672
-#: src/hope_live/theme/static/js/dashboard_visuals.js:732
-msgid "Payments by beneficiary group"
-msgstr ""
+#: src/hope_live/theme/static/js/dashboard_visuals.js:68
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Eastern and Southern Africa (ESA)"
+msgstr "东部和南部非洲 (ESA)"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:69
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Europe and Central Asia (ECA)"
+msgstr "欧洲和中亚 (ECA)"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:70
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "West and Central Africa (WCA)"
+msgstr "西部和中部非洲 (WCA)"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:71
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Latin America and Caribbean (LAC)"
+msgstr "拉丁美洲和加勒比地区 (LAC)"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:72
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "East Asia and Pacific (EAP)"
+msgstr "东亚和太平洋地区 (EAP)"
 
 #: src/hope_live/theme/static/js/dashboard_visuals.js:73
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Middle East and North Africa (MENA)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:74
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Eastern and Southern Africa (ESA)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:75
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Europe and Central Asia (ECA)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:76
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "West and Central Africa (WCA)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:77
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "Latin America and Caribbean (LAC)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:78
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-msgid "East Asia and Pacific (EAP)"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:79
-#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "South Asia (SA)"
-msgstr ""
+msgstr "南亚 (SA)"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:291
+#: src/hope_live/theme/static/js/dashboard_visuals.js:315
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Spending timeline"
+msgstr "支出时间表"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:316
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed by sector"
+msgstr "按部门分列的已发放现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:317
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed by delivery type"
+msgstr "按发放方式分列的已发放现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:318
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed by region"
+msgstr "按地区分列的已发放现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:319
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed (paid) by country"
+msgstr "按国家分列的已发放（已支付）现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:320
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed by programme"
+msgstr "按项目分列的已发放现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:321
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Cash disbursed by financial service provider (FSP)"
+msgstr "按金融服务提供商 (FSP) 分列的已发放现金"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:323
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments timeline"
+msgstr "付款时间线"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:324
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by sector"
+msgstr "按部门分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:325
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by delivery type"
+msgstr "按发放方式分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:326
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by region"
+msgstr "按地区分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:327
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by country"
+msgstr "按国家分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:328
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by programme"
+msgstr "按项目分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:329
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+msgid "Payments by financial service provider (FSP)"
+msgstr "按金融服务提供商 (FSP) 分列的付款"
+
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Spending"
 msgstr "支出"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:291
+#: src/hope_live/theme/static/js/dashboard_visuals.js:359
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
 msgid "Payments"
 msgstr "付款"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:641
-#, fuzzy
-#| msgid "Spending Timeline"
-msgid "In pipeline"
-msgstr "支出时间表"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:642
-msgid "Delivered"
-msgstr ""
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:684
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
 #: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
-#, fuzzy
-#| msgid "Spending Timeline"
-msgid "Pending in pipeline"
-msgstr "支出时间表"
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Show top 10"
+msgstr "显示前 10 项"
 
-#: src/hope_live/theme/static/js/dashboard_visuals.js:725
-msgid "Spending timeline"
-msgstr "支出时间表"
-
-#: src/hope_live/theme/static/js/dashboard_visuals.js:726
-msgid "Payments timeline"
-msgstr "付款时间线"
+#: src/hope_live/theme/static/js/dashboard_visuals.js:778
+#: src/hope_live/theme/static/js/dashboard_visuals.min.js:1
+#: src/hope_live/theme/static/js/grievance_visuals.js:740
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Show all"
+msgstr "显示全部"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:16
-#: src/hope_live/theme/static/js/demographic_visuals.js:463
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals reached"
-msgstr "覆盖人数"
+msgstr "受益人数"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:17
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Households reached"
-msgstr "覆盖家庭"
+msgstr "受益家庭数"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:18
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Children reached"
-msgstr "儿童到达"
+msgstr "受益儿童数"
 
 #: src/hope_live/theme/static/js/demographic_visuals.js:19
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
-msgid "PWD reached"
-msgstr "覆盖残疾人数"
+msgid "Persons with disabilities reached"
+msgstr "受益残障人士数"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:421
+#: src/hope_live/theme/static/js/demographic_visuals.js:402
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
-#, fuzzy
-#| msgid "Spending Timeline"
-msgid "Timeline"
-msgstr "支出时间表"
+msgid "No age/gender composition data for the selected period."
+msgstr ""
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:424
+#: src/hope_live/theme/static/js/demographic_visuals.js:412
+#: src/hope_live/theme/static/js/demographic_visuals.js:415
+#: src/hope_live/theme/static/js/demographic_visuals.js:435
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Female"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:413
+#: src/hope_live/theme/static/js/demographic_visuals.js:416
+#: src/hope_live/theme/static/js/demographic_visuals.js:450
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Male"
+msgstr ""
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:529
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
+msgid "Timeline"
+msgstr "时间线"
+
+#: src/hope_live/theme/static/js/demographic_visuals.js:532
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Sector share of"
-msgstr ""
+msgstr "各部门占比："
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:427
+#: src/hope_live/theme/static/js/demographic_visuals.js:535
 #: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Country share of"
-msgstr ""
+msgstr "各国家占比："
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:430
-#, fuzzy
-#| msgid "Individuals Reached"
-msgid "Individuals reached by beneficiary group"
-msgstr "覆盖人数"
-
-#: src/hope_live/theme/static/js/demographic_visuals.js:431
-msgid "Households reached by beneficiary group"
-msgstr ""
-
-#: src/hope_live/theme/static/js/demographic_visuals.js:432
-msgid "Children reached by beneficiary group"
-msgstr ""
-
-#: src/hope_live/theme/static/js/demographic_visuals.js:433
-msgid "PWD reached by beneficiary group"
-msgstr ""
-
-#: src/hope_live/theme/static/js/demographic_visuals.js:463
-#, fuzzy
-#| msgid "PWD Reached"
+#: src/hope_live/theme/static/js/demographic_visuals.js:563
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers reached"
-msgstr "覆盖残疾人数"
+msgstr "受益工作人员数"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:466
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Workers"
-msgstr ""
+msgstr "工作人员"
 
-#: src/hope_live/theme/static/js/demographic_visuals.js:466
+#: src/hope_live/theme/static/js/demographic_visuals.js:566
+#: src/hope_live/theme/static/js/demographic_visuals.min.js:1
 msgid "Individuals"
 msgstr "个人"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:6
+#: src/hope_live/theme/static/js/grievance_visuals.js:241
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
-msgid "New"
-msgstr "新建"
+msgid "New (Not Assigned)"
+msgstr "新建（未分配）"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:7
+#: src/hope_live/theme/static/js/grievance_visuals.js:242
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Assigned"
 msgstr "已分配"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:8
+#: src/hope_live/theme/static/js/grievance_visuals.js:243
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "In Progress"
 msgstr "进行中"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:9
+#: src/hope_live/theme/static/js/grievance_visuals.js:244
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "On Hold"
 msgstr "挂起"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:10
+#: src/hope_live/theme/static/js/grievance_visuals.js:245
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "For Approval"
 msgstr "待审批"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:11
-#: src/hope_live/theme/static/js/grievance_visuals.js:214
-#: src/hope_live/theme/static/js/grievance_visuals.js:233
-#: src/hope_live/theme/static/js/grievance_visuals.js:454
-#: src/hope_live/theme/static/js/grievance_visuals.js:471
+#: src/hope_live/theme/static/js/grievance_visuals.js:246
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:315
+#: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:704
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Closed"
 msgstr "已关闭"
 
 #: src/hope_live/theme/static/js/grievance_visuals.js:15
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
-#: src/hope_live/theme/static/js/risk_visuals.js:47
+#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:84
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment Verification"
 msgstr "付款验证"
@@ -493,203 +606,319 @@ msgstr "生物识别相似度"
 msgid "Update Delegate"
 msgstr "更新代表"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:208
-#: src/hope_live/theme/static/js/grievance_visuals.js:448
+#: src/hope_live/theme/static/js/grievance_visuals.js:247
+#: src/hope_live/theme/static/js/grievance_visuals.js:861
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "Not specified"
+msgstr "未指定"
+
+#: src/hope_live/theme/static/js/grievance_visuals.js:289
+#: src/hope_live/theme/static/js/grievance_visuals.js:676
 #: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "tickets"
 msgstr "工单"
 
-#: src/hope_live/theme/static/js/grievance_visuals.js:214
-#: src/hope_live/theme/static/js/grievance_visuals.js:248
-#: src/hope_live/theme/static/js/grievance_visuals.js:454
-#: src/hope_live/theme/static/js/grievance_visuals.js:479
+#: src/hope_live/theme/static/js/grievance_visuals.js:295
+#: src/hope_live/theme/static/js/grievance_visuals.js:331
+#: src/hope_live/theme/static/js/grievance_visuals.js:684
+#: src/hope_live/theme/static/js/grievance_visuals.js:712
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
 msgid "Open & Active"
 msgstr "打开并活跃"
+
+#: src/hope_live/theme/static/js/grievance_visuals.js:398
+#: src/hope_live/theme/static/js/grievance_visuals.js:436
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "days"
+msgstr "天"
+
+#: src/hope_live/theme/static/js/grievance_visuals.js:399
+#: src/hope_live/theme/static/js/grievance_visuals.min.js:1
+msgid "closed tickets"
+msgstr "已结案工单"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:6
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Critical"
-msgstr ""
+msgstr "严重"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:7
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Warning"
-msgstr ""
+msgstr "警告"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:8
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Caution"
-msgstr ""
+msgstr "注意"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:9
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Normal"
-msgstr ""
+msgstr "正常"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:12
-#: src/hope_live/theme/static/js/risk_visuals.js:161
-#: src/hope_live/theme/static/js/risk_visuals.js:284
+#: src/hope_live/theme/static/js/risk_visuals.js:10
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Increasing"
+msgid "No data"
 msgstr ""
 
 #: src/hope_live/theme/static/js/risk_visuals.js:13
-#: src/hope_live/theme/static/js/risk_visuals.js:164
-#: src/hope_live/theme/static/js/risk_visuals.js:286
+#: src/hope_live/theme/static/js/risk_visuals.js:419
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Decreasing"
-msgstr ""
+msgid "Increasing"
+msgstr "上升"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:14
-#: src/hope_live/theme/static/js/risk_visuals.js:166
+#: src/hope_live/theme/static/js/risk_visuals.js:422
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Decreasing"
+msgstr "下降"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:15
+#: src/hope_live/theme/static/js/risk_visuals.js:424
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Neutral"
-msgstr ""
+msgstr "持平"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:19
-#: src/hope_live/theme/static/js/risk_visuals.js:26
+#: src/hope_live/theme/static/js/risk_visuals.js:24
+#: src/hope_live/theme/static/js/risk_visuals.js:30
+#: src/hope_live/theme/static/js/risk_visuals.js:72
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-#, fuzzy
-#| msgid "Payment Verification"
 msgid "Payment Operations"
-msgstr "付款验证"
+msgstr "支付运营"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:20
-#: src/hope_live/theme/static/js/risk_visuals.js:27
+#: src/hope_live/theme/static/js/risk_visuals.js:25
+#: src/hope_live/theme/static/js/risk_visuals.js:31
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Payment, Reconciliation & Verification bottlenecks"
-msgstr ""
+msgstr "支付、对账与核验瓶颈"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:33
+#: src/hope_live/theme/static/js/risk_visuals.js:36
+#: src/hope_live/theme/static/js/risk_visuals.js:90
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-#, fuzzy
-#| msgid "Registration Related Complaint"
 msgid "Registration & Population"
-msgstr "注册相关申诉"
+msgstr "登记与人口数据"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:34
+#: src/hope_live/theme/static/js/risk_visuals.js:37
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "KYC, Identity documents & Geographic verification"
-msgstr ""
+msgstr "身份核验 (KYC)、身份证件与地理核实"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:40
+#: src/hope_live/theme/static/js/risk_visuals.js:42
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-#, fuzzy
-#| msgid "Needs Adjudication"
 msgid "Deduplication & Adjudication"
-msgstr "需裁决"
+msgstr "查重与裁决"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:41
+#: src/hope_live/theme/static/js/risk_visuals.js:43
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Biometric, Needs-Adjudication & Cross-channel duplicate issues"
-msgstr ""
+msgstr "生物识别、待裁决及跨渠道重复问题"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:48
+#: src/hope_live/theme/static/js/risk_visuals.js:49
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "PVP execution, overdue tickets & high failure rates"
-msgstr ""
+msgstr "支付后核验 (PVP) 执行、逾期工单与高失败率"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:54
-#: src/hope_live/theme/static/js/risk_visuals.js:61
+#: src/hope_live/theme/static/js/risk_visuals.js:60
+#: src/hope_live/theme/static/js/risk_visuals.js:96
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Grievances & Safeguarding"
-msgstr ""
+msgstr "申诉与保护机制"
 
 #: src/hope_live/theme/static/js/risk_visuals.js:55
-#: src/hope_live/theme/static/js/risk_visuals.js:62
+#: src/hope_live/theme/static/js/risk_visuals.js:61
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Sensitive complaints, zero-reporting & FSP concentrations"
-msgstr ""
+msgstr "敏感申诉、零报告与金融服务提供商集中度"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:68
+#: src/hope_live/theme/static/js/risk_visuals.js:66
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Targeting & Eligibility"
-msgstr ""
+msgstr "目标瞄准与资格审查"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:69
+#: src/hope_live/theme/static/js/risk_visuals.js:67
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Vulnerability criteria & payment readiness anomalies"
-msgstr ""
+msgstr "脆弱性标准与支付就绪异常"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:161
+#: src/hope_live/theme/static/js/risk_visuals.js:73
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Fund commitments, needs adjudication and payment readiness"
+msgstr "资金承诺、需求裁定和付款准备情况"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:78
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Payment Reconciliation"
+msgstr "付款对账"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:79
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Unreconciled amounts and reconciliation performance"
+msgstr "未对账金额和对账表现"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:85
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Verification coverage and overdue tickets"
+msgstr "验证覆盖率和逾期工单"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:91
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Minimum identity data completeness"
+msgstr "最低身份数据完整性"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:97
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Grievance reporting and safeguarding signals"
+msgstr "申诉报告和保护信号"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:383
+#: src/hope_live/theme/static/js/risk_visuals.js:487
+#: src/hope_live/theme/static/js/risk_visuals.js:590
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "indicators"
+msgstr "指标"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:419
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Up"
-msgstr ""
+msgstr "上升"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:164
+#: src/hope_live/theme/static/js/risk_visuals.js:422
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Down"
-msgstr ""
+msgstr "下降"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:166
-#: src/hope_live/theme/static/js/risk_visuals.js:282
+#: src/hope_live/theme/static/js/risk_visuals.js:424
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Stable"
-msgstr ""
+msgstr "稳定"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:180
+#: src/hope_live/theme/static/js/risk_visuals.js:444
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "modules"
-msgstr ""
+msgstr "个模块"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:184
+#: src/hope_live/theme/static/js/risk_visuals.js:448
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "No active module issues"
-msgstr ""
+msgstr "无活跃模块问题"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:243
+#: src/hope_live/theme/static/js/risk_visuals.js:493
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "No Operational Risk Anomalies"
-msgstr ""
+msgid "flagged"
+msgstr "已标记"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:244
+#: src/hope_live/theme/static/js/risk_visuals.js:493
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "normal or no data"
+msgstr "正常或无数据"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:522
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No flagged operational risks"
+msgstr "没有已标记的运营风险"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:523
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid ""
-"All operational thresholds are within normal tolerances for the selected "
-"filters."
+"All indicators with data are within normal tolerances for the selected "
+"filters. Indicators without data are shown in the status distribution."
 msgstr ""
+"所有有数据的指标均在所选筛选条件的正常范围内。无数据指标显示在状态分布中。"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:260
+#: src/hope_live/theme/static/js/risk_visuals.js:538
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Operational metrics and bottlenecks"
-msgstr ""
+msgstr "运营指标与瓶颈"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:289
-#: src/hope_live/theme/static/js/risk_visuals.js:374
+#: src/hope_live/theme/static/js/risk_visuals.js:545
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "issues"
-msgstr ""
+msgstr "项问题"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:322
-#: src/hope_live/theme/static/js/risk_visuals.js:399
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "Issues"
-msgstr ""
+msgid "Count bands are used when the denominator is below 30"
+msgstr "当分母小于 30 时使用计数区间"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:384
+#: src/hope_live/theme/static/js/risk_visuals.js:559
+#: src/hope_live/theme/static/js/risk_visuals.js:620
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Small sample"
+msgstr "小样本"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:573
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Threshold"
+msgstr "阈值"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:574
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "Action"
+msgstr "措施"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:667
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "indicators flagged"
+msgstr "已标记指标"
+
+#: src/hope_live/theme/static/js/risk_visuals.js:677
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
 msgid "Download PNG"
-msgstr ""
+msgstr "下载 PNG"
 
-#: src/hope_live/theme/static/js/risk_visuals.js:502
+#: src/hope_live/theme/static/js/risk_visuals.js:692
 #: src/hope_live/theme/static/js/risk_visuals.min.js:1
-msgid "All programmes"
-msgstr ""
+msgid "Indicators"
+msgstr "指标"
 
-#~ msgid "Quantity"
-#~ msgstr "数量"
+#: src/hope_live/theme/static/js/risk_visuals.js:853
+#: src/hope_live/theme/static/js/risk_visuals.min.js:1
+msgid "No matching results"
+msgstr "无匹配结果"
 
-#~ msgid "Quantity Distribution Timeline"
-#~ msgstr "数量分布时间线"
+#~ msgid "In pipeline"
+#~ msgstr "处理中"
 
-#~ msgid "Households"
-#~ msgstr "家庭"
+#~ msgid "Delivered"
+#~ msgstr "已发放"
 
-#~ msgid "Children"
-#~ msgstr "儿童"
+#~ msgid "Pending in pipeline"
+#~ msgstr "待处理"
 
-#~ msgid "PWD"
-#~ msgstr "残疾人"
+#~ msgid "No Operational Risk Anomalies"
+#~ msgstr "无运营风险异常"
 
-#~ msgid "Resolved & Closed"
-#~ msgstr "已解决并关闭"
+#~ msgid ""
+#~ "All operational thresholds are within normal tolerances for the selected "
+#~ "filters."
+#~ msgstr "所选筛选条件下的所有运营指标均在正常容差范围内。"
+
+#~ msgid "Issues"
+#~ msgstr "问题"
+
+#~ msgid "Risk distribution by status"
+#~ msgstr "按状态划分的风险分布"
+
+#~ msgid "Counts of indicators, not summed affected records"
+#~ msgstr "指标数量，而非受影响记录总和"
+
+#~ msgid "Flagged indicators"
+#~ msgstr "已标记指标"
+
+#~ msgid "Register"
+#~ msgstr "登记册"
+
+#~ msgid "Status"
+#~ msgstr "状态"
+
+#~ msgid "Weighted %"
+#~ msgstr "加权 %"
+
+#~ msgid "Issues / denominator"
+#~ msgstr "问题数 / 分母"
+
+#~ msgid "Recommended action"
+#~ msgstr "建议措施"

@@ -18,6 +18,7 @@ DEFAULTS = {
     "AZURE_CLIENT_SECRET": (str, "", "", "", ""),
     "AZURE_TENANT_ID": (str, "", "", "", ""),
     "ALLOWED_HOSTS": (list, [], ["*"], False, ""),
+    "AGGREGATE_CACHE_SECONDS": (int, 900, 900, False, "Aggregate API cache TTL in seconds"),
     "CACHE_URL": (str, "", "", True, setting("cache-url")),
     "CELERY_TASK_DEFAULT_QUEUE": (str, "celery", "celery", False, "Default Celery queue"),
     "CELERY_TASK_REVOKED_QUEUE": (str, "revoked", "revoked", False, "Celery revoked tasks queue"),
